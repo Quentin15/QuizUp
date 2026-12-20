@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>QuizUp - Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/utils.js"></script>
+  <script src="js/zelda.js"></script>
+  <script src="js/pays.js"></script>
+  <script src="js/quizzes-data.js" defer></script>
+  <script src="js/showQuizPreparation.js" defer></script>
+  <script src="js/quizLoader.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <link rel="icon" type="image/x-icon" href="images/quizup.webp">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <!-- Navigation -->
+  <script src="js/nav.js"></script>
+  <main>
+    <!-- Barre de chargement du quiz (préchargement médias) -->
+    <div id="quiz-preload-bar" style="
+      width: 100%; 
+      max-width: 400px; 
+      height: 16px; 
+      background: #eee; 
+      border-radius: 8px; 
+      margin: 2em auto; 
+      overflow: hidden; 
+      display: none;">
+      <div id="quiz-preload-progress" style="
+        height: 100%; 
+        width: 0%; 
+        background: linear-gradient(90deg, #4a90e2, #7ed957); 
+        transition: width 0.2s;">
+      </div>
+    </div>
+    <div id="quiz-preload-text" style="text-align:center; color:#4a90e2; margin-bottom:2em; display:none;">
+      Chargement du quiz…
+    </div>
+    <!-- Fin barre de chargement -->
+
+    <div id="quiz-questions"></div>
+    <audio id="quiz-ambiance" src="sounds/solo_theme.opus" loop></audio>
+  </main>
+   <script>
+    function toggleMenu() {
+    var nav = document.getElementById("myTopnav");
+    nav.classList.toggle("responsive");
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Galerie Zelda - Personnages/Ennemis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      padding: 32px 0;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      width: 130px;
+      padding: 12px 8px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+    }
+    .card img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      background: #f3f3f3;
+      border-radius: 6px;
+    }
+    .card .name {
+      font-weight: bold;
+      text-align: center;
+      font-size: 1em;
+      color: #333;
+      margin-bottom: 2px;
+    }
+    .card.selected {
+      background: #ffb74d !important; /* orange soutenu */
+      border: 2px solid #ff9800;
+      box-shadow: 0 4px 16px rgba(255, 152, 0, 0.2);
+    }
+    .card.good {
+      background: #acff4d !important; /* orange soutenu */
+      border: 2px solid #22ff00;
+      box-shadow: 0 4px 16px rgba(255, 152, 0, 0.2);
+    }
+    .card .name-link {
+      color: #1976d2;
+      text-decoration: underline;
+      cursor: pointer;
+      display: block;
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center; margin-top:24px;">Galerie Zelda<br>
+    <span style="font-size:0.6em; font-weight:normal;">
+      (Affichez vos personnages ou ennemis favoris)
+    </span>
+  </h1>
+  <div class="container" id="zelda-container"></div>
+
+  <script>
+    const mesZeldas = [
+    { type: "", nom: "Colosse masqué", image: "e/e4/Masked_Muscleman_%28Spotlight%29.png" },
+  { type: "", nom: "Alma§", image: "d/d9/Alma_Spotlight_%28Ghost_Trick%29.png" },
+  { type: "", nom: "Amélie§", image: "9/97/Ghost_Trick-Amelie-Spotlight.jpg" },
+  { type: "", nom: "Barman§", image: "9/9c/Bartender.png" },
+  { type: "", nom: "Beauty§", image: "3/3b/Beauty_model.jpg" },
+  { type: "", nom: "Cabanela§", image: "a/af/Cabanela_model.jpg" },
+  { type: "", nom: "Cuistot§", image: "1/16/Chicken_Kitchen_Chef_model.jpg" },
+  { type: "", nom: "Chef de la Section d'enquête spéciale§", image: "d/d7/Chief-model.jpg" },
+  { type: "", nom: "Méchant sourcilleux (Commander Sith ?)", image: "6/69/Sith_%28Spotlight%29.png" },
+  { type: "", nom: "Gardien du parc", image: "b/b3/Guardian_of_the_Park_model.jpg" },
+  { type: "", nom: "Type bleu au cœur sombre", image: "9/9b/Dandy_model.jpg" },
+  { type: "", nom: "Détective en bleu", image: "4/4d/The_Blue_Detective_model.jpg" },
+  { type: "", nom: "Détective McCaw§", image: "d/df/The_Green_Detective_model.jpg" },
+  { type: "", nom: "Detective Rindge§", image: "8/86/Detective_Rindge.png" },
+  { type: "", nom: "Emma§", image: "f/f2/Emma_model.jpg" },
+  { type: "", nom: "Guard", image: "9/90/Bailey%27s_Friend_%28Spotlight%29.png" },
+  { type: "", nom: "Jeego§", image: "3/31/Jeego_model.jpg" },
+  { type: "", nom: "Jowd§", image: "4/41/Jowd_Spotlight_%28Ghost_Trick%29.png" },
+  { type: "", nom: "Ministre de la Justice§", image: "2/2a/Justice_Minister_model.jpg" },
+  { type: "", nom: "Kamila§", image: "3/37/Kamila_model.jpg" },
+  { type: "", nom: "Lynne§", image: "4/4b/Lynne_model.jpg" },
+  { type: "", nom: "Étrange toubib bleu", image: "b/bf/Fakemed-model.jpg" },
+  { type: "", nom: "Memry§", image: "9/94/Memry_model.jpg" },
+  { type: "", nom: "Missile§", image: "4/42/Missile_model.jpg" },
+  { type: "", nom: "Gardien un peu coincé", image: "b/b1/Bailey_%28Spotlight%29.png" },
+  { type: "", nom: "Prisonnier C38", image: "1/18/Rockin%27_Jailbird_%28Spotlight%29.png" },
+  { type: "", nom: "Prisonnier C74", image: "d/da/Curry-Loving_Jailbird_model.jpg" },
+  { type: "", nom: "Ray§", image: "5/55/Ray_%28Spotlight%29.png" },
+  { type: "", nom: "Rock Dove", image: "b/b8/Lovey-Dove_model.jpg" },
+  { type: "", nom: "Sissel§", image: "5/5f/Sissel_cat_sprite.png" },
+  { type: "", nom: "Pigeonneau", image: "d/d1/Pigeon_Man_model.jpg" },
+  { type: "", nom: "Tengo§", image: "d/d8/Tengo_Spotlight_%28Ghost_Trick%29.png" },
+  { type: "", nom: "Policier", image: "9/92/GT_-_Police_Officer_2_Spotlight.jpg" },
+  { type: "", nom: "Yomiel§", image: "1/13/Yomiel_model_2.jpg" },
+  { type: "", nom: "Yonoa crew", image:"img/Ghost Trick/Yonoa crew.png"}
+  ]
+
+    // On complète l'URL de l'image si elle existe
+    mesZeldas.forEach(objet => {
+      if (objet.image) objet.image = objet.image.startsWith('img') ? objet.image : `https://static.wikia.nocookie.net/ghosttrick/images/${objet.image}`;
+
+    });
+
+    const container = document.getElementById('zelda-container');
+
+    mesZeldas.forEach(objet => {
+      if (!objet.nom) return;
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      // Afficher l'image si elle existe
+      if (objet.image) {
+        const img = document.createElement('img');
+        img.src = objet.image;
+        img.alt = objet.nom;
+        card.appendChild(img);
+      } else {
+        // Si pas d'image, on colore la card en orange dès le départ
+        card.classList.add('selected');
+      }
+
+      if (objet.nom.includes('§')) card.classList.add('good');
+
+
+      // Nom : lien cliquable si pas d'image et lien présent, sinon simple div
+      let name;
+      if (!objet.image && objet.lien) {
+        name = document.createElement('a');
+        name.href = objet.lien;
+        name.target = '_blank';
+        name.rel = 'noopener noreferrer';
+        name.className = 'name name-link';
+        name.innerHTML = objet.nom + "<br>" + (objet.jeux ? objet.jeux.join(", ") : "Jeux non spécifiés");
+      } else {
+        name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = objet.nom.replace('§', '') + "\n" + (objet.jeux ? objet.jeux.join(", ") : "Jeux non spécifiés");
+        name.style.whiteSpace = "pre-line";
+      }
+
+      card.appendChild(name);
+
+      // Toggle indépendant sur chaque carte
+      card.addEventListener('click', function() {
+        card.classList.toggle('selected');
+      });
+
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>

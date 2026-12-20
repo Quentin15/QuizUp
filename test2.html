@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Galerie Zelda - Personnages/Ennemis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      padding: 32px 0;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      width: 160px;
+      padding: 12px 8px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.15s;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+    }
+    .card .name {
+      font-weight: bold;
+      text-align: center;
+      font-size: 1em;
+      color: #333;
+      margin-bottom: 2px;
+    }
+    .card.selected {
+      background: #ffb74d !important;
+      border: 2px solid #ff9800;
+      box-shadow: 0 4px 16px rgba(255, 152, 0, 0.2);
+    }
+    .music-controls {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      justify-content: center;
+    }
+    .music-btn {
+      background: #1976d2;
+      border: none;
+      color: white;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .music-btn:hover { background: #1565c0; }
+    .music-title {
+      font-size: 0.93em;
+      color: #444;
+      margin-left: 4px;
+      flex: 1;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center; margin-top:24px;">Galerie Zelda<br>
+    <span style="font-size:0.6em; font-weight:normal;">
+      (Affichez vos personnages ou ennemis favoris)
+    </span>
+  </h1>
+  <div class="container" id="zelda-container"></div>
+
+  <script>
+    // Nouveau préfixe demandé
+    const BASE_MUSIC_URL = "https://eta.vgmtreasurechest.com/soundtracks/legend-of-zelda-the-majora-s-mask-3d-original-sound-track/";
+
+    const mesZeldas = [
+  { nom: "À plein gaz", music: "http://generation4.free.fr/generiques/a-plein-gaz.mp3", start: "" },
+  { nom: "Ace Ventura", music: "http://generation4.free.fr/generiques/aceventura.mp3", start: "" },
+  //{ nom: "Achille Talon", music: "http://generation4.free.fr/generiques/achilletalon.mp3", start: "" },
+  { nom: "Adrien sauveur du monde", music: "http://generation4.free.fr/generiques/adrien-sauveur-du-monde.mp3", start: "" },
+  { nom: "Aglaé et Sidonie", music: "http://generation4.free.fr/generiques/Aglae-et-Sidonie.mp3", start: "" },
+  { nom: "Aladdin", music: "http://generation4.free.fr/generiques/revebleu.mp3", start: "" },
+  { nom: "Albator 84", music: "http://generation4.free.fr/generiques/Albator-84.mp3", start: "" },
+  { nom: "Albatros", music: "http://generation4.free.fr/generiques/albatros.mp3", start: "" },
+  { nom: "Albert le 5e mousquetaire", music: "http://generation4.free.fr/generiques/albertle5em.mp3", start: "" },
+  { nom: "Alice au pays des merveilles", music: "http://generation4.free.fr/generiques/alice.mp3", start: "" },
+  { nom: "Alien bazar", music: "http://generation4.free.fr/generiques/Alien-bazar.mp3", start: "" },
+  { nom: "Alvin et les Chipmunks", music: "http://generation4.free.fr/generiques/alvin-et-les-chipmunks.mp3", start: "" },
+  { nom: "American Dragon : Jake Long", music: "http://generation4.free.fr/generiques/Jake_Long_(American_Dragon).mp3", start: "" },
+  { nom: "Angie détective en herbe", music: "http://generation4.free.fr/generiques/angie-detective-en-herbe.mp3", start: "" },
+  { nom: "Arok le barbare", music: "http://generation4.free.fr/generiques/aroklebarbarefin.mp3", start: "" },
+  { nom: "Arthur", music: "http://generation4.free.fr/generiques/arthur.mp3", start: "" },
+  { nom: "Astérix et Cléopâtre (le bain de Cléopâtre)", music: "http://generation4.free.fr/generiques/asterixbaincleo.mp3", start: "" },
+  { nom: "Astérix et Cléopâtre (Le pudding à l'arsenic)", music: "http://generation4.free.fr/generiques/asterixpudding.mp3", start: "" },
+  { nom: "Astérix et Cléopâtre (Quand l'appétit va, tout va !)", music: "http://generation4.free.fr/generiques/asterixappetit.mp3", start: "" },
+  { nom: "Astérix et la surprise de césar (Astérix est là !)", music: "http://generation4.free.fr/generiques/asterix_et_la_surprise_de_cesar.mp3", start: "" },
+  { nom: "Astérix et la surprise de César (La course de chars)", music: "http://generation4.free.fr/generiques/asterixcoursedechar.mp3", start: "" },
+  { nom: "Astérix et les indiens (Au revoir)", music: "http://generation4.free.fr/generiques/asterixaurevoir.mp3", start: "" },
+  { nom: "Astérix et les indiens (On vit ensemble)", music: "http://generation4.free.fr/generiques/asterixetlesindiens-onvitensemble.mp3", start: "" },
+  { nom: "Astérix le gaulois", music: "http://generation4.free.fr/generiques/Asterix.mp3", start: "" },
+  { nom: "Astro boy", music: "http://generation4.free.fr/generiques/astroboy.mp3", start: "" },
+  { nom: "Astro le petit robot", music: "http://generation4.free.fr/generiques/Astro-le-petit-robot.mp3", start: "" },
+  { nom: "Atomas la fourmi atomique", music: "http://generation4.free.fr/generiques/atomaslafourmiatomique.mp3", start: "" },
+  { nom: "Avatar", music: "http://generation4.free.fr/generiques/avatar.mp3", start: "" },
+  { nom: "Babar (1)", music: "http://generation4.free.fr/generiques/Babar.mp3", start: "" },
+  { nom: "Babar (2)", music: "http://generation4.free.fr/generiques/babar2.mp3", start: "" },
+  { nom: "Batman, la relève", music: "http://generation4.free.fr/generiques/Batman_la_releve.mp3", start: "" },
+  { nom: "BCBG", music: "http://generiquestvseries.free.fr/bcbg.mp3", start: "" },
+  { nom: "Bécassine", music: "http://generation4.free.fr/generiques/becassine.mp3", start: "" },
+  { nom: "Belle et Sebastien", music: "http://generation4.free.fr/generiques/Belle-et-Sebastien.mp3", start: "" },
+  { nom: "Ben 10", music: "http://generation4.free.fr/generiques/ben10.mp3", start: "" },
+  { nom: "Bêtes à craquer", music: "http://generation4.free.fr/generiques/betesacraquer.mp3", start: "" },
+  { nom: "Beyblade", music: "http://generation4.free.fr/generiques/beyblade.mp3", start: "" },
+  { nom: "Bibifoc", music: "http://generation4.free.fr/generiques/Bibifoc.mp3", start: "" },
+  { nom: "Bill junior", music: "http://generation4.free.fr/generiques/Bill-junior.mp3", start: "" },
+  { nom: "Billy et Mandy (aventuriers de l'au-delà)", music: "http://generation4.free.fr/generiques/billymandy.mp3", start: "" },
+  { nom: "Biniky le dragon rose", music: "http://generation4.free.fr/generiques/biniky-le-dragon-rose.mp3", start: "" },
+  { nom: "Biomega (medley remixe)", music: "http://generation4.free.fr/generiques/Biomega-(medley-remixe).mp3", start: "" },
+  { nom: "Bisounours (bisou bisou)", music: "http://generation4.free.fr/generiques/Bisounours-(bisou-bisou).mp3", start: "" },
+  { nom: "Bisounours (je veux être un bisounours)", music: "http://generation4.free.fr/generiques/Bisounours-(je-veux-etre).mp3", start: "" },
+  { nom: "Bisounours (mon ami)", music: "http://generation4.free.fr/generiques/Bisounours-(mon-ami).mp3", start: "" },
+  { nom: "Blackstar", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/blackstar.mp3", start: "" },
+  { nom: "Blake et Mortimer", music: "http://generation4.free.fr/generiques/black_et_mortimer.mp3", start: "" },
+  { nom: "Blanche-neige et les 7 nains (Siffler en travaillant)", music: "http://generation4.free.fr/generiques/blancheneigesiffler.mp3", start: "" },
+  { nom: "Bleu (l'enfant de la Terre)", music: "http://generation4.free.fr/generiques/bleuenfant.mp3", start: "" },
+  { nom: "Blondine au pays de l'arc en ciel", music: "http://generation4.free.fr/generiques/blondinearcenciel.mp3", start: "" },
+  { nom: "Blue Gender (1)", music: "http://generation4.free.fr/generiques/bluegenderdebut.mp3", start: "" },
+  { nom: "Blue Gender (2)", music: "http://generation4.free.fr/generiques/bluegenderfin.mp3", start: "" },
+  { nom: "Bob l'éponge", music: "http://generation4.free.fr/generiques/Bob-l-eponge.mp3", start: "" },
+  { nom: "Bob Morane", music: "http://generation4.free.fr/generiques/bobmorane.mp3", start: "" },
+  { nom: "Boff !", music: "http://generation4.free.fr/generiques/boff.mp3", start: "" },
+  { nom: "Bonjour les bébés !", music: "http://generation4.free.fr/generiques/bonjourlesbebes.mp3", start: "" },
+  { nom: "Bonjour les grands-parents !", music: "http://generation4.free.fr/generiques/bonjourgrandsparents.mp3", start: "" },
+  { nom: "Bonjour les mamans !", music: "http://generation4.free.fr/generiques/bonjourlesmamans.mp3", start: "" },
+  { nom: "Boo", music: "http://generation4.free.fr/generiques/boo.mp3", start: "" },
+  { nom: "Boomer", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/boomer.mp3", start: "" },
+  { nom: "Bosco", music: "http://generation4.free.fr/generiques/bosco.mp3", start: "" },
+  { nom: "Bouba", music: "http://generation4.free.fr/generiques/Bouba.mp3", start: "" },
+  { nom: "Boule et Bill (1)", music: "http://generation4.free.fr/generiques/Boule_et_Bill(generique_original).mp3", start: "" },
+  { nom: "Boule et Bill (2)", music: "http://generation4.free.fr/generiques/Boule-et-Bill.mp3", start: "" },
+  { nom: "Bouli", music: "http://generation4.free.fr/generiques/Bouli.mp3", start: "" },
+  { nom: "Boumbo l'automobile", music: "http://generation4.free.fr/generiques/Boumbo-l-automobile.mp3", start: "" },
+  { nom: "Bravestarr", music: "http://generation4.free.fr/generiques/bravestarr.mp3", start: "" },
+  { nom: "Bravo Gudule", music: "http://generation4.free.fr/generiques/gudule.mp3", start: "" },
+  { nom: "Bucky O'Hare", music: "http://generation4.free.fr/generiques/buckyohare.mp3", start: "" },
+  { nom: "But pour Rudy", music: "http://generation4.free.fr/generiques/But-pour-Rudy.mp3", start: "" },
+  { nom: "Caliméro (1)", music: "http://generation4.free.fr/generiques/calimerodorothee.mp3", start: "" },
+  { nom: "Caliméro (2)", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/calimerodorothee.mp3", start: "" },
+  { nom: "Candy (au pays de Candy)", music: "http://generation4.free.fr/generiques/Candy-(au-pays-de-Candy).mp3", start: "" },
+  { nom: "Candy (Candy s'endort)", music: "http://generation4.free.fr/generiques/candysendort.mp3", start: "" },
+  { nom: "Candy (La chanson de Candy)", music: "http://generation4.free.fr/generiques/Candy.mp3", start: "" },
+  { nom: "Candy (Le rêve de Candy)", music: "http://generation4.free.fr/generiques/candyrevedecandy.mp3", start: "" },
+  { nom: "Capitaine caverne", music: "http://generation4.free.fr/generiques/Capitaine-caverne.mp3", start: "" },
+  { nom: "Capitaine Flam", music: "http://generation4.free.fr/generiques/Capitaine-Flam.mp3", start: "" },
+  { nom: "Capitaine Flam (décollage Cyberlab)", music: "http://generation4.free.fr/generiques/capitaineflamdecollage.mp3", start: "" },
+  { nom: "Captain Planet", music: "http://generation4.free.fr/generiques/captainplanet.mp3", start: "" },
+  { nom: "Captain X", music: "http://generation4.free.fr/generiques/captainx.mp3", start: "" },
+  { nom: "Carmen Sandiego", music: "http://generiquestvseries.free.fr/carmen_sandiego.mp3", start: "" },
+  { nom: "Caroline", music: "http://generation4.free.fr/generiques/caroline.mp3", start: "" },
+  { nom: "Caroyage", music: "http://generation4.free.fr/generiques/caroyage.mp3", start: "" },
+  { nom: "Cascadogs", music: "http://generation4.free.fr/generiques/cascadogs.mp3", start: "" },
+  { nom: "Cat's eyes", music: "http://generation4.free.fr/generiques/Cat-s-eyes.mp3", start: "" },
+  { nom: "Cathy la petite fermière", music: "http://generation4.free.fr/generiques/cathylapetitefermiere.mp3", start: "" },
+  { nom: "Cédric", music: "http://generation4.free.fr/generiques/cedric.mp3", start: "" },
+  { nom: "Célestin", music: "http://generation4.free.fr/generiques/celestin.mp3", start: "" },
+  { nom: "Cendrillon", music: "http://generation4.free.fr/generiques/cendrillon-anime.mp3", start: "" },
+  { nom: "Cendrillon (la chanson des souris)", music: "http://generation4.free.fr/generiques/cendrillonchansonsouris.mp3", start: "" },
+  { nom: "Chapi chapo", music: "http://generation4.free.fr/generiques/Chapi-chapo.mp3", start: "" },
+  { nom: "Chapi Chapo (Cubes multicolores)", music: "http://generation4.free.fr/generiques/chapichapocubes.mp3", start: "" },
+  { nom: "Charlotte", music: "http://generation4.free.fr/generiques/charlotte.mp3", start: "" },
+  { nom: "Charlotte aux fraises (1985)", music: "http://generation4.free.fr/generiques/charlotte-aux-fraises.mp3", start: "" },
+  { nom: "Charlotte aux fraises (2003)", music: "http://generation4.free.fr/generiques/charlotteauxfraises2003.mp3", start: "" },
+  { nom: "Charlotte aux fraises (2003) (Moi je suis)", music: "http://generation4.free.fr/generiques/charlotteauxfraises2003moi.mp3", start: "" },
+  { nom: "Cherry Miel", music: "http://generation4.free.fr/generiques/cherry-miel.mp3", start: "" },
+  { nom: "Chip et Charly", music: "http://generation4.free.fr/generiques/chipetcharly.mp3", start: "" },
+  { nom: "Chocola et Vanilla", music: "http://generation4.free.fr/generiques/chocolaetvanilla.mp3", start: "" },
+  { nom: "Christophe Colomb l'aventurier", music: "http://generation4.free.fr/generiques/christophecolomblaventurier.mp3", start: "" },
+  { nom: "Clair de lune", music: "http://generation4.free.fr/generiques/clair-de-lune.mp3", start: "" },
+  { nom: "Claire et Tipoune", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/claire-et-tipoune.mp3", start: "" },
+  { nom: "Clémentine", music: "http://generation4.free.fr/generiques/Clementine.mp3", start: "" },
+  { nom: "Clifford le chien rouge", music: "http://generation4.free.fr/generiques/Clifford-le-chien-rouge.mp3", start: "" },
+  { nom: "Clone Wars", music: "http://generation4.free.fr/generiques/clonewarsfin.mp3", start: "" },
+  { nom: "Cobra", music: "http://generation4.free.fr/generiques/Cobra.mp3", start: "" },
+  { nom: "Cobra (2)", music: "http://generation4.free.fr/generiques/cobratheme1.mp3", start: "" },
+  { nom: "Cobra (3)", music: "http://generation4.free.fr/generiques/cobratheme2.mp3", start: "" },
+  { nom: "Cococinel", music: "http://generation4.free.fr/generiques/cococinelle.mp3", start: "" },
+  { nom: "Cocoshaker", music: "http://generation4.free.fr/generiques/Cocoshaker.mp3", start: "" },
+  { nom: "Code Lyoko", music: "http://generation4.free.fr/generiques/code_lyoco.mp3", start: "" },
+  { nom: "Code Lyoko Evolution", music: "http://generation4.free.fr/generiques/Code_Lyoko_Evolution.mp3", start: "" },
+  { nom: "Coeur", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/coeur.mp3", start: "" },
+  { nom: "Colargol", music: "http://generation4.free.fr/generiques/Colargol.mp3", start: "" },
+  { nom: "Comte Mordicus", music: "http://generation4.free.fr/generiques/comtemordicus.mp3", start: "" },
+  { nom: "Conan l'aventurier", music: "http://generation4.free.fr/generiques/conan-aventurier.mp3", start: "" },
+  { nom: "Conan le fils du futur", music: "http://generation4.free.fr/generiques/conanlefilsdufutur.mp3", start: "" },
+  { nom: "COPS", music: "http://generation4.free.fr/generiques/cops.mp3", start: "" },
+  { nom: "Corentin", music: "http://generation4.free.fr/generiques/Corentin.mp3", start: "" },
+  { nom: "Corneil et Bernie", music: "http://generation4.free.fr/generiques/corneiletbernie.mp3", start: "" },
+  { nom: "Cosmocats", music: "http://generation4.free.fr/generiques/Cosmocats.mp3", start: "" },
+  { nom: "Cosmocats (2)", music: "http://generation4.free.fr/generiques/cosmocatstheme.mp3", start: "" },
+  { nom: "Creamy (merveilleuse Creamy)", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/creamy.mp3", start: "" },
+  { nom: "Creamy (merveilleuse Creamy) (le bonheur)", music: "http://generation4.free.fr/generiques/creamymerveilleusebonheur.mp3", start: "" },
+  { nom: "Croc note show", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/croc_note_show.mp3", start: "" },
+  { nom: "Crocus", music: "http://generation4.free.fr/generiques/da_crocus.mp3", start: "" },
+  { nom: "Croque Monstres show", music: "http://generation4.free.fr/generiques/croque-monstres-show.mp3", start: "" },
+  { nom: "Croque soleil", music: "http://generation4.free.fr/generiques/croque-soleil.mp3", start: "" },
+  { nom: "Crying Freeman", music: "http://generation4.free.fr/generiques/da_cryingfreeman.mp3", start: "" },
+  { nom: "Crypte Show (les contes de la crypte)", music: "http://generation4.free.fr/generiques/crypteshow.mp3", start: "" },
+  { nom: "Cubitus", music: "http://generation4.free.fr/generiques/Cubitus.mp3", start: "" },
+  { nom: "Cynthia ou le rythme de la vie", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/cynthia.mp3", start: "" },
+  { nom: "Dame Boucleline et les minicouettes (1)", music: "http://generation4.free.fr/generiques/damebouclelineetles1.mp3", start: "" },
+  { nom: "Dame Boucleline et les minicouettes (2)", music: "http://generation4.free.fr/generiques/damebouclelineetles2.mp3", start: "" },
+  { nom: "Dan et Dany", music: "http://generation4.free.fr/generiques/dan-et-dany.mp3", start: "" },
+  { nom: "Dancougar", music: "http://generation4.free.fr/generiques/Dancougar.mp3", start: "" },
+  { nom: "Dans les Alpes avec Annette", music: "http://generation4.free.fr/generiques/danslesalpesavecannette.mp3", start: "" },
+  { nom: "Dare dare motus", music: "http://generation4.free.fr/generiques/dare-dare-motus.mp3", start: "" },
+  { nom: "Daria (1)", music: "http://generation4.free.fr/generiques/Daria.mp3", start: "" },
+  { nom: "Daria (2)", music: "http://generation4.free.fr/generiques/dariagenfin.mp3", start: "" },
+  { nom: "David le gnôme", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/david-le-gnome.mp3", start: "" },
+  { nom: "Delta state", music: "http://generation1.free.fr/generiques/Delta-state.mp3", start: "" },
+  { nom: "Démétan", music: "http://generation4.free.fr/generiques/demetan.mp3", start: "" },
+  { nom: "Denis la malice", music: "http://generation4.free.fr/generiques/denis.mp3", start: "" },
+  { nom: "Dennis the menace (Denis la malice)", music: "http://generation4.free.fr/generiques/dennisthemennace.mp3", start: "" },
+  { nom: "Denver le dernier dinosaure", music: "http://generation4.free.fr/generiques/Denver-le-dernier-dinosaure.mp3", start: "" },
+  { nom: "Des épinards dans les baskets", music: "http://generation4.free.fr/generiques/epinardsbaskets.mp3", start: "" },
+  { nom: "Détective Conan (1)", music: "http://generation4.free.fr/generiques/detectiveconan.mp3", start: "" },
+  { nom: "Détective Conan (2)", music: "http://generation4.free.fr/generiques/detectiveconan2.mp3", start: "" },
+  { nom: "Diabolik", music: "http://generation4.free.fr/generiques/diabolik.mp3", start: "" },
+  { nom: "Digimon (Digital Monsters)", music: "http://generation4.free.fr/generiques/digimondigitalmonster.mp3", start: "" },
+  { nom: "Dino Riders", music: "http://generation4.free.fr/generiques/dinosriders.mp3", start: "" },
+  { nom: "Diplodo", music: "http://generation4.free.fr/generiques/diplodo.mp3", start: "" },
+  { nom: "Docteur Slump", music: "http://generation4.free.fr/generiques/Docteur-Slump.mp3", start: "" },
+  { nom: "Docteur Snuggles", music: "http://generation4.free.fr/generiques/docteursnuggles.mp3", start: "" },
+  { nom: "Donkey Kong", music: "http://generation4.free.fr/generiques/Donkey-Kong.mp3", start: "" },
+  { nom: "Donquichote", music: "http://generation4.free.fr/generiques/donquichote.mp3", start: "" },
+  { nom: "Dora l'exploratrice", music: "http://generation4.free.fr/generiques/doralexploratrice.mp3", start: "" },
+  { nom: "Dora l'exploratrice (thème du sac à dos)", music: "http://generation4.free.fr/generiques/Dora-l-exploratrice-(theme-du-sac-a-dos).mp3", start: "" },
+  { nom: "Dora l'exploratrice (Youhou)", music: "http://generation4.free.fr/generiques/doralexploratriceyouhou.mp3", start: "" },
+  { nom: "Double dragon", music: "http://generation4.free.fr/generiques/double-dragon.mp3", start: "" },
+  { nom: "Doug", music: "http://generation4.free.fr/generiques/Doug.mp3", start: "" },
+  { nom: "Draculito", music: "http://generation4.free.fr/generiques/draculito.mp3", start: "" },
+  { nom: "Dragon ball", music: "http://generation4.free.fr/generiques/Dragon-ball.mp3", start: "" },
+  { nom: "Dragon Ball (nuage magique theme)", music: "http://generation4.free.fr/generiques/dragonballnuagesongoku.mp3", start: "" },
+  { nom: "Dragon Ball (Sanctuaire theme)", music: "http://generation4.free.fr/generiques/dragonballlesanctuaire.mp3", start: "" },
+  { nom: "Dragon ball Z", music: "http://generation4.free.fr/generiques/Dragon-ball-Z.mp3", start: "" },
+  { nom: "Dragon Ball Z (Bojack theme)", music: "http://generation4.free.fr/generiques/dbzbojack.mp3", start: "" },
+  { nom: "Dragon ball Z (Tapion theme)", music: "http://generation4.free.fr/generiques/dragonballztapion.mp3", start: "" },
+  { nom: "Dragon Ball Z (Trunks theme)", music: "http://generation4.free.fr/generiques/dbztrunk.mp3", start: "" },
+  { nom: "Dragon ball Z (We gotta power)", music: "http://generation4.free.fr/generiques/dragonballzwegottapower.mp3", start: "" },
+  { nom: "Duflair", music: "http://generation4.free.fr/generiques/duflair.mp3", start: "" },
+  { nom: "Dumbo (mon tout petit)", music: "http://generation4.free.fr/generiques/dumbomontoutpetit.mp3", start: "" },
+  { nom: "Edgar détective cambrioleur", music: "http://generation4.free.fr/generiques/edgar-detective-cambrioleur.mp3", start: "" },
+  { nom: "Emi magique", music: "http://generation4.free.fr/generiques/emi-magique.mp3", start: "" },
+  { nom: "Emi magique (2)", music: "http://generation4.free.fr/generiques/emimagiquetheme.mp3", start: "" },
+  { nom: "Enigma", music: "http://generation4.free.fr/generiques/enigma.mp3", start: "" },
+  { nom: "Equipières de choc", music: "http://generation4.free.fr/generiques/equipieresdechoctv.mp3", start: "" },
+  { nom: "Erika", music: "http://generation4.free.fr/generiques/erika.mp3", start: "" },
+  { nom: "Fantôme 2040", music: "http://generation4.free.fr/generiques/fantome2040.mp3", start: "" },
+  { nom: "Félix le chat", music: "http://generation4.free.fr/generiques/Felixlechat-fr.mp3", start: "" },
+  { nom: "Felix the cat (Felix le chat)", music: "http://generation4.free.fr/generiques/felixlechat.mp3", start: "" },
+  { nom: "Ferdy", music: "http://generation4.free.fr/generiques/ferdy.mp3", start: "" },
+  { nom: "Fifi et les floramis", music: "http://generation4.free.fr/generiques/fifietlesfloramis.mp3", start: "" },
+  { nom: "Flash Gordon", music: "http://generation4.free.fr/generiques/flashgordon.mp3", start: "" },
+  { nom: "Flo et les robinsons suisses", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/flo.mp3", start: "" },
+  { nom: "Fly", music: "http://generation4.free.fr/generiques/fly.mp3", start: "" },
+  { nom: "Foot2rue", music: "http://generation4.free.fr/generiques/foot2rue.mp3", start: "" },
+  { nom: "Foot2rue (comme un rêve)", music: "http://generation4.free.fr/generiques/foot2ruecommeunreve.mp3", start: "" },
+  { nom: "Foster (la maison des amis imaginaires)", music: "http://generation4.free.fr/generiques/fostermaisonamis.mp3", start: "" },
+  { nom: "Franklin", music: "http://generation4.free.fr/generiques/Franklin.mp3", start: "" },
+  { nom: "Franklin (Arnaud l'escargot)", music: "http://generation4.free.fr/generiques/franklinescargot.mp3", start: "" },
+  { nom: "Franklin (la chanson des frères et soeurs)", music: "http://generation4.free.fr/generiques/franklinfreresetsoeurs.mp3", start: "" },
+  { nom: "Franklin (la Franklin samba)", music: "http://generation4.free.fr/generiques/franklinsamba.mp3", start: "" },
+  { nom: "Freakazoid !", music: "http://generation4.free.fr/generiques/freakazoid%20.mp3", start: "" },
+  { nom: "Frog et Fou Furet", music: "http://generation4.free.fr/generiques/Frog et fou furet.mp3", start: "" },
+  { nom: "Gadget boy", music: "http://generation4.free.fr/generiques/gadgetboy.mp3", start: "" },
+  { nom: "Galactik football", music: "http://generation4.free.fr/generiques/galactikfootball.mp3", start: "" },
+  { nom: "Galaxy express 999", music: "http://generation4.free.fr/generiques/galaxy-express-999.mp3", start: "" },
+  { nom: "Galaxy rangers", music: "http://generation4.free.fr/generiques/galaxy-ranger.mp3", start: "" },
+  { nom: "Gargoyles", music: "http://generation4.free.fr/generiques/gargoyles.mp3", start: "" },
+  { nom: "Gédéon", music: "http://generation4.free.fr/generiques/gedeon.mp3", start: "" },
+  { nom: "Georgie", music: "http://generation4.free.fr/generiques/Georgie.mp3", start: "" },
+  { nom: "Ghostbusters", music: "http://generation4.free.fr/generiques/ghostbusters.mp3", start: "" },
+  { nom: "GI Joe", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/gi-joe.mp3", start: "" },
+  { nom: "GI Joe (va toujours au combat)", music: "http://generation4.free.fr/generiques/gi-joe.mp3", start: "" },
+  { nom: "Gigi (1984)", music: "http://generation4.free.fr/generiques/Gigi.mp3", start: "" },
+  { nom: "Gigi (1986)", music: "http://generation4.free.fr/generiques/Gigi.mp3", start: "" },
+  { nom: "Gil et Julie (les recettes)", music: "http://generation4.free.fr/generiques/giletjulielesrecettes.mp3", start: "" },
+  { nom: "Goldorak (Accours vers nous)", music: "http://generation4.free.fr/generiques/goldorakaccoursversnous.mp3", start: "" },
+  { nom: "Goldorak (Et l'aventure continue)", music: "http://generation4.free.fr/generiques/Goldorak.mp3", start: "" },
+  { nom: "Goldorak (Goldorak c'est son nom)", music: "http://generation4.free.fr/generiques/goldorakcestsonnom.mp3", start: "" },
+  { nom: "Goldorak (Goldorak le grand)", music: "http://generation4.free.fr/generiques/goldoraklegrand.mp3", start: "" },
+  { nom: "Goldorak (Guitare)", music: "http://generation4.free.fr/generiques/goldorakguitare.mp3", start: "" },
+  { nom: "Goldorak (La ballade d'Actarus)", music: "http://generation4.free.fr/generiques/goldorakballadedactarus.mp3", start: "" },
+  { nom: "Goldorak (la légende d'Actarus)", music: "http://generation4.free.fr/generiques/actarus.mp3", start: "" },
+  { nom: "Goldorak (Le plus grand des héros)", music: "http://generation4.free.fr/generiques/goldorakleplusgranddesheros.mp3", start: "" },
+  { nom: "Goldorak (Le retour de Goldorak - Goldorak go)", music: "http://generation4.free.fr/generiques/Goldorak-(Goldorak-go).mp3", start: "" },
+  { nom: "Goldorak (Métamorphose)", music: "http://generation4.free.fr/generiques/goldorakthememetamorphose.mp3", start: "" },
+  { nom: "Goldorak (Robot robot)", music: "http://generation4.free.fr/generiques/goldorakrobotrobot.mp3", start: "" },
+  { nom: "Goldorak (Uchuu no ooja Grendizer!)", music: "http://generation4.free.fr/generiques/goldorakuchuu.mp3", start: "" },
+  { nom: "Goldorak (va combattre ton ennemi)", music: "http://generation4.free.fr/generiques/goldorakvacombattre.mp3", start: "" },
+  { nom: "Graine de champion", music: "http://generation4.free.fr/generiques/graine-de-champion.mp3", start: "" },
+  { nom: "Gu gu Ganmo", music: "http://generation4.free.fr/generiques/gu-gu-ganmo.mp3", start: "" },
+  { nom: "Guerres secrètes", music: "http://generation4.free.fr/generiques/guerressecretes.mp3", start: "" },
+  { nom: "Gundam wing", music: "http://generation4.free.fr/generiques/gundamwing.mp3", start: "" },
+  { nom: "Gwendoline", music: "http://generation4.free.fr/generiques/gwendoline.mp3", start: "" },
+  { nom: "Hacou", music: "http://generation4.free.fr/generiques/hacou.mp3", start: "" },
+  { nom: "Hamtaro", music: "http://generation4.free.fr/generiques/hamtaro.mp3", start: "" },
+  { nom: "Happy tree friends", music: "http://generation4.free.fr/generiques/happytreefirends.mp3", start: "" },
+  { nom: "Hé Arnold !", music: "http://generation4.free.fr/generiques/hearnold.mp3", start: "" },
+  { nom: "He-man et les maîtres de l'univers (1984)", music: "http://generation4.free.fr/generiques/Les-maitres-de-l-univers.mp3", start: "" },
+  { nom: "Heat Guy J (Vivre sans toi)", music: "http://generation4.free.fr/generiques/heatguyjvivre.mp3", start: "" },
+  { nom: "Heckle et Jeckle", music: "http://generation4.free.fr/generiques/heckle-et-jeckle.mp3", start: "" },
+  { nom: "Heidi", music: "http://generation4.free.fr/generiques/heidi.mp3", start: "" },
+  { nom: "Hikaru no go (Je dois gagner)", music: "http://generation4.free.fr/generiques/hikarugagner.mp3", start: "" },
+  { nom: "Hikaru no go (Vivre enfin)", music: "http://generation4.free.fr/generiques/hikarunogovivre.mp3", start: "" },
+  { nom: "Hong Kong fou fou", music: "http://generation4.free.fr/generiques/hongkongfoufou.mp3", start: "" },
+  { nom: "Hotel Bordemer", music: "http://generation4.free.fr/generiques/Hotel-Bordemer.mp3", start: "" },
+  { nom: "Hurricans", music: "http://generation4.free.fr/generiques/hurricans.mp3", start: "" },
+  { nom: "Il était une fois l'espace", music: "http://generation4.free.fr/generiques/Il-etait-une-fois-l-espace.mp3", start: "" },
+  { nom: "Il était une fois l'Espace (l'hyper-espace)", music: "http://generation4.free.fr/generiques/iletaitunefoisespacehyperespace.mp3", start: "" },
+  { nom: "Il était une fois l'Homme", music: "http://generation4.free.fr/generiques/Il-etait-une-fois-l-Homme.mp3", start: "" },
+  { nom: "Il était une fois la Vie", music: "http://generation4.free.fr/generiques/Il-etait-une-fois-la-Vie.mp3", start: "" },
+  { nom: "Il était une fois la Vie (thème)", music: "http://generation4.free.fr/generiques/iletaitunefoislavietheme.mp3", start: "" },
+  { nom: "Il était une fois les Amériques", music: "http://generation4.free.fr/generiques/iletaitunefoisameriques.mp3", start: "" },
+  { nom: "Il était une fois les découvreurs", music: "http://generation4.free.fr/generiques/Il-etait-une-fois-les-decouvreurs.mp3", start: "" },
+  { nom: "Il était une fois les explorateurs", music: "http://generation4.free.fr/generiques/Il-etait-une-fois-les-explorateurs.mp3", start: "" },
+  { nom: "Insektors", music: "http://generation4.free.fr/generiques/insektors.mp3", start: "" },
+  { nom: "Inspecteur Gadget", music: "http://generation4.free.fr/generiques/Inspecteur-Gadget.mp3", start: "" },
+  { nom: "Iron Man", music: "http://generation4.free.fr/generiques/ironman.mp3", start: "" },
+  { nom: "Isabelle de Paris", music: "http://generation4.free.fr/generiques/isabelledeparis.mp3", start: "" },
+  { nom: "Iznogoud", music: "http://generation4.free.fr/generiques/iznogoud.mp3", start: "" },
+  { nom: "Jane de la jungle", music: "http://generation4.free.fr/generiques/janedelajungle.mp3", start: "" },
+  { nom: "Jane de la jungle (2)", music: "http://generation4.free.fr/generiques/janedelajungleamericain.mp3", start: "" },
+  { nom: "Jay Jay", music: "http://generation4.free.fr/generiques/jayjay.mp3", start: "" },
+  { nom: "Jay Jay (La bang supersonique)", music: "http://generation4.free.fr/generiques/jayjaybangsupersonique.mp3", start: "" },
+  { nom: "Jay Jay (Les contraires)", music: "http://generation4.free.fr/generiques/jayjaycontraires.mp3", start: "" },
+  { nom: "Jay Jay (Merveilleuse journée)", music: "http://generation4.free.fr/generiques/jayjaymerveilleusejournee.mp3", start: "" },
+  { nom: "Jay Jay (Mon monde à moi)", music: "http://generation4.free.fr/generiques/jayjaymonmonde.mp3", start: "" },
+  { nom: "Jayce et les conquerants de la lumiere", music: "http://generation4.free.fr/generiques/Jayce-et-les-conquerants-de-la-lumiere.mp3", start: "" },
+  { nom: "Jayce et les conquérants de la lumière (theme)", music: "http://generation4.free.fr/generiques/jaycetheme.mp3", start: "" },
+  { nom: "Jeanne et Serge", music: "http://generation4.free.fr/generiques/Jeanne-et-Serge.mp3", start: "" },
+  { nom: "Jem et les hologrammes", music: "http://generation4.free.fr/generiques/Jem.mp3", start: "" },
+  { nom: "Jeu set et match", music: "http://generation4.free.fr/generiques/jeu_set_et_match.mp3", start: "" },
+  { nom: "Jimmy Neutron", music: "http://generation4.free.fr/generiques/Jimmy-Neutron.mp3", start: "" },
+  { nom: "Jingle Kangoo Junior", music: "http://generation4.free.fr/generiques/0(Jingle_KangooJuniors).mp3", start: "" },
+  { nom: "Joe 2", music: "http://generation4.free.fr/generiques/joe2.mp3", start: "" },
+  { nom: "Johan et Pirlouit", music: "http://generation4.free.fr/generiques/johan-et-pirlouit.mp3", start: "" },
+  { nom: "Johnny Quest", music: "http://generation4.free.fr/generiques/Johnny-Quest.mp3", start: "" },
+  { nom: "Jonny Quest (The Real Adventures of Jonny Quest)", music: "http://generation4.free.fr/generiques/Jonny_Quest_(The_Real_Adventures_of_Jonny_Quest).mp3", start: "" },
+  { nom: "Judoboy", music: "http://generation4.free.fr/generiques/Judoboy.mp3", start: "" },
+  { nom: "Julie et Stéphane", music: "http://generation4.free.fr/generiques/julie-et-stephane.mp3", start: "" },
+  { nom: "Juliette je t'aime", music: "http://generation4.free.fr/generiques/Juliette-je-t-aime.mp3", start: "" },
+  { nom: "Jumanji", music: "http://generation4.free.fr/generiques/Jumanji.mp3", start: "" },
+  { nom: "Kangoo", music: "http://generation4.free.fr/generiques/Kangoo.mp3", start: "" },
+  { nom: "Kangoo (bande-annonce)", music: "http://generation4.free.fr/generiques/2(Kangoo_BA).mp3", start: "" },
+  { nom: "Kangoo Junior", music: "http://generation4.free.fr/generiques/1(KangooJR).mp3", start: "" },
+  { nom: "Karine l'aventure du nouveau monde", music: "http://generation4.free.fr/generiques/karine-aventure-du-nouveau-monde.mp3", start: "" },
+  { nom: "Ken le survivant", music: "http://generation4.free.fr/generiques/Ken-le-survivant.mp3", start: "" },
+  { nom: "Kid Paddle", music: "http://generation4.free.fr/generiques/kidpaddle.mp3", start: "" },
+  { nom: "Kiki", music: "http://generation4.free.fr/generiques/Kiki.mp3", start: "" },
+  { nom: "Kim Possible", music: "http://generation4.free.fr/generiques/kimpossible.mp3", start: "" },
+  { nom: "Kitou Scrogneugneu", music: "http://generation4.free.fr/generiques/Kitou-Scrogneugneu.mp3", start: "" },
+  { nom: "Kum Kum", music: "http://generation4.free.fr/generiques/kumkum.mp3", start: "" },
+  { nom: "L'académie des ninjas", music: "http://generation4.free.fr/generiques/academie-des-ninjas.mp3", start: "" },
+  { nom: "L'âne Trotro", music: "http://generation4.free.fr/generiques/L-ane-Trotro.mp3", start: "" },
+  { nom: "L'Araignée (Spider-Man) (1967)", music: "http://generation4.free.fr/generiques/L_Araignee.mp3", start: "" },
+  { nom: "L'école des champions", music: "http://generation4.free.fr/generiques/L-ecole-des-champions.mp3", start: "" },
+  { nom: "L'empire des 5", music: "http://generation4.free.fr/generiques/empire-des-cinq.mp3", start: "" },
+  { nom: "L'histoire du père Noël", music: "http://generation4.free.fr/generiques/histoireperenoel.mp3", start: "" },
+  { nom: "L'histoire sans fin", music: "http://generation4.free.fr/generiques/histoiresansfin.mp3", start: "" },
+  { nom: "L'île au trésor", music: "http://generation4.free.fr/generiques/ile-au-tresor.mp3", start: "" },
+  { nom: "L'inspecteur Gadget (Fais gaffe !)", music: "http://generation4.free.fr/generiques/inspegadgetfaisgaffe.mp3", start: "" },
+  { nom: "L'inspecteur Gadget (l'usine de chocolat)", music: "http://generation4.free.fr/generiques/inspegadgetusinechocolat.mp3", start: "" },
+  { nom: "L'inspecteur Gadget (thème de Finot)", music: "http://generation4.free.fr/generiques/inspegadgetfinot.mp3", start: "" },
+  { nom: "L'inspecteur Gadget (thème de Sophie)", music: "http://generation4.free.fr/generiques/inspegadgetsophie.mp3", start: "" },
+  { nom: "L'inspecteur Gadget (theme)", music: "http://generation4.free.fr/generiques/inspegadgettheme.mp3", start: "" },
+  { nom: "L'odyssée", music: "http://mp3.centerblog.net/l/leroidukitch/b29708c1.mp3", start: "" },
+  { nom: "L'oiseau bleu", music: "http://generation4.free.fr/generiques/oiseau-bleu.mp3", start: "" },
+  { nom: "L'oiseau des mers", music: "http://generation4.free.fr/generiques/oiseau-des-mers.mp3", start: "" },
+  { nom: "L'ours Benjamin", music: "http://generation4.free.fr/generiques/oursbenjamin.mp3", start: "" },
+  { nom: "La bande à Bédé", music: "http://generation4.free.fr/generiques/bande-a-bede.mp3", start: "" },
+  { nom: "La bande a Dingo", music: "http://generation4.free.fr/generiques/La-bande-a-Dingo.mp3", start: "" },
+  { nom: "La bande a Picsou", music: "http://generation4.free.fr/generiques/La-bande-a-Picsou.mp3", start: "" },
+  { nom: "La bande des Crados", music: "http://generation4.free.fr/generiques/da_crados.mp3", start: "" },
+  { nom: "La bataille des planètes", music: "http://generation4.free.fr/generiques/La-bataille-des-planetes.mp3", start: "" },
+  { nom: "La belle au bois dormant", music: "http://generation4.free.fr/generiques/labelleauboisdormant.mp3", start: "" },
+  { nom: "La belle et la bête (Histoire éternelle)", music: "http://generation4.free.fr/generiques/labelleetlabete.mp3", start: "" },
+  { nom: "La belle et le clochard (Bella note)", music: "http://generation4.free.fr/generiques/belleclochardbellanote.mp3", start: "" },
+  { nom: "La belle et le clochard (chanson des siamois)", music: "http://generation4.free.fr/generiques/belleclohardsiamois.mp3", start: "" },
+  { nom: "La dernière licorne", music: "http://generation4.free.fr/generiques/dernierelicorne.mp3", start: "" },
+  { nom: "La famille Delajungle", music: "http://generation4.free.fr/generiques/lafamilledelajungle.mp3", start: "" },
+  { nom: "La famille Pirate", music: "http://generation4.free.fr/generiques/lafamillepirate.mp3", start: "" },
+  { nom: "La légende de Blanche-neige", music: "http://generation4.free.fr/generiques/blancheneigelegende.mp3", start: "" },
+  { nom: "La légende de Croc-Blanc (1)", music: "http://generation4.free.fr/generiques/legendecrocblanc.mp3", start: "" },
+  { nom: "La légende de Croc-Blanc (2)", music: "http://generation4.free.fr/generiques/legendecrocblancfin.mp3", start: "" },
+  { nom: "La légende de Zorro", music: "http://generation4.free.fr/generiques/lalegendedezorro.mp3", start: "" },
+  { nom: "La ligue des justiciers", music: "http://generation4.free.fr/generiques/liguejusticiers.mp3", start: "" },
+  { nom: "La linéa (Baiubadu)", music: "http://generation4.free.fr/generiques/lalineabaiubadu.mp3", start: "" },
+  { nom: "La linéa (Tre Jazz Rapido)", music: "http://generation4.free.fr/generiques/lalineatrejazzrapido.mp3", start: "" },
+  { nom: "La nouvelle ligue des justiciers", music: "http://generation4.free.fr/generiques/Justice_League_Unlimited.mp3", start: "" },
+  { nom: "La panthère rose", music: "http://generation4.free.fr/generiques/La-panthere-rose.mp3", start: "" },
+  { nom: "La petite Olympe et les dieux", music: "http://generation4.free.fr/generiques/La-petite-Olympe-et-les-dieux.mp3", start: "" },
+  { nom: "La Petite Sirène (série animée)", music: "http://generation4.free.fr/generiques/La_Petite_Sirene.mp3", start: "" },
+  { nom: "La petite sirène (sous l'océan)", music: "http://generation4.free.fr/generiques/petitesireneocean.mp3", start: "" },
+  { nom: "La reine du fond des temps", music: "http://generation4.free.fr/generiques/reine-du-fond-des-temps.mp3", start: "" },
+  { nom: "La revanche des Gobots", music: "http://generation4.free.fr/generiques/gobotsrevanche.mp3", start: "" },
+  { nom: "La tulipe noire", music: "http://generation4.free.fr/generiques/tulipe-noire.mp3", start: "" },
+  { nom: "La vache le chat et l'océan (1)", music: "http://generation4.free.fr/generiques/vachechatocean.mp3", start: "" },
+  { nom: "La vache le chat et l'océan (2)", music: "http://generation4.free.fr/generiques/vachechatocean2.mp3", start: "" },
+  { nom: "Lady Oscar", music: "http://generation4.free.fr/generiques/ladyoscarjaponais.mp3", start: "" },
+  { nom: "Lady Oscar", music: "http://generation4.free.fr/generiques/Lady-Oscar.mp3", start: "" },
+  { nom: "Lalabel", music: "http://generation4.free.fr/generiques/lalabel.mp3", start: "" },
+  { nom: "Lamu", music: "http://generation4.free.fr/generiques/Lamu.mp3", start: "" },
+  { nom: "Last Exile (Au delà du ciel)", music: "http://generation4.free.fr/generiques/lastexileaudeladuciel.mp3", start: "" },
+  { nom: "Last Exile (la symphonie des nuages)", music: "http://generation4.free.fr/generiques/lastexilesymphonienuages.mp3", start: "" },
+  { nom: "Laura ou la passion du théâtre", music: "http://generation4.free.fr/generiques/laura-ou-la-passion-du-theatre.mp3", start: "" },
+  { nom: "Laurel et Hardy", music: "http://generation4.free.fr/generiques/laurelethardy.mp3", start: "" },
+  { nom: "Le bus magique", music: "http://generiquestvseries.free.fr/busmagique.mp3", start: "" },
+  { nom: "Le défi des Gobots (Go gobots)", music: "http://generation4.free.fr/generiques/Go-gobots.mp3", start: "" },
+  { nom: "Le fantôme de l'espace", music: "http://generation4.free.fr/generiques/fantomedelespace.mp3", start: "" },
+  { nom: "Le grand prix", music: "http://generation4.free.fr/generiques/grand-prix.mp3", start: "" },
+  { nom: "Le laboratoire de Dexter", music: "http://generation4.free.fr/generiques/Le laboratoire de Dexter.mp3", start: "" },
+  { nom: "Le livre de la jungle", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/le-livre-de-la-jungle.mp3", start: "" },
+  { nom: "Le magicien d'Oz", music: "http://generation4.free.fr/generiques/Le-magicien-d-Oz.mp3", start: "" },
+  { nom: "Le manège enchanté", music: "http://generation4.free.fr/generiques/Le-manege-enchante.mp3", start: "" },
+  { nom: "Le monde des petits lutins", music: "http://generation4.free.fr/generiques/mondedespetitslutins.mp3", start: "" },
+  { nom: "Le petit lord", music: "http://generation4.free.fr/generiques/Le-petit-lord.mp3", start: "" },
+  { nom: "Le petit Lord (thème de la flûte)", music: "http://generation4.free.fr/generiques/le-petit-lord-flute.mp3", start: "" },
+  { nom: "Le piaf", music: "http://generation4.free.fr/generiques/piaf.mp3", start: "" },
+  { nom: "Le roi Arthur", music: "http://generation4.free.fr/generiques/le-roi-arthur.mp3", start: "" },
+  { nom: "Le roi Léo", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/le-roi-leo.mp3", start: "" },
+  { nom: "Le roi lion (Hakuna Matata)", music: "http://generation4.free.fr/generiques/roilionhakunamatata.mp3", start: "" },
+  { nom: "Le roi lion (Je voudrais déjà être roi)", music: "http://generation4.free.fr/generiques/roilionjevoudraisdejaetreroi.mp3", start: "" },
+  { nom: "Le roi lion (l'amour brille sous les étoiles)", music: "http://generation4.free.fr/generiques/roilionlamourbrillesouslesetoiles.mp3", start: "" },
+  { nom: "Le roi lion (L'histoire de la vie)", music: "http://generation4.free.fr/generiques/roilionlhistoiredelavie.mp3", start: "" },
+  { nom: "Le roi lion (Soyez prêtes !)", music: "http://generation4.free.fr/generiques/roilionsoyezpretes.mp3", start: "" },
+  { nom: "Le secret des Sélénites", music: "http://generation4.free.fr/generiques/secret-des-selenites.mp3", start: "" },
+  { nom: "Le sourire du dragon", music: "http://generation4.free.fr/generiques/Le-sourire-du-dragon.mp3", start: "" },
+  { nom: "Le tour du Monde en 80 jours", music: "http://generation4.free.fr/generiques/Le-tour-du-Monde-en-80-jours.mp3", start: "" },
+  { nom: "Le village dans les nuages", music: "http://generation4.free.fr/generiques/Le-village-dans-les-nuages.mp3", start: "" },
+  { nom: "Léo et Popi", music: "http://generation4.free.fr/generiques/leoetpopi.mp3", start: "" },
+  { nom: "Léonard", music: "http://generation4.free.fr/generiques/Leonard.mp3", start: "" },
+  { nom: "Les 12 travaux d'Astérix", music: "http://generation4.free.fr/generiques/asterix12travaux.mp3", start: "" },
+  { nom: "Les 3 mousquetaires", music: "http://generation4.free.fr/generiques/Les-3-mousquetaires.mp3", start: "" },
+  { nom: "Les 4 fantastiques", music: "http://generation4.free.fr/generiques/quatre-fantastiques.mp3", start: "" },
+  { nom: "Les amichaines", music: "http://generation4.free.fr/generiques/amichaines.mp3", start: "" },
+  { nom: "Les animaniacs", music: "http://generation4.free.fr/generiques/animaniacs.mp3", start: "" },
+  { nom: "Les animaux du bois de Quat'sous", music: "http://generation4.free.fr/generiques/bois.mp3", start: "" },
+  { nom: "Les aristochats (Des gammes et des arpèges)", music: "http://generation4.free.fr/generiques/aristochatsgammesarpeges.mp3", start: "" },
+  { nom: "Les aristochats (Thomas O'Malley)", music: "http://generation4.free.fr/generiques/aristochatsthomas.mp3", start: "" },
+  { nom: "Les aristochats (Tout le monde veut devenir un cat)", music: "http://generation4.free.fr/generiques/aristochatstoutlemonde.mp3", start: "" },
+  { nom: "Les attaquantes", music: "http://generation4.free.fr/generiques/attaquantes.mp3", start: "" },
+  { nom: "Les aventures de Carlos", music: "http://generation4.free.fr/generiques/Les-aventures-de-Carlos.mp3", start: "" },
+  { nom: "Les aventures de Gulliver", music: "http://generation4.free.fr/generiques/gulliveraventures.mp3", start: "" },
+  { nom: "Les aventures de Huckleberry Finn", music: "http://generation4.free.fr/generiques/hukleberryfinn.mp3", start: "" },
+  { nom: "Les aventures de Tintin", music: "http://generation4.free.fr/generiques/Les-aventures-de-Tintin.mp3", start: "" },
+  { nom: "Les babalous", music: "http://generation4.free.fr/generiques/babalous.mp3", start: "" },
+  { nom: "Les babies", music: "http://generation4.free.fr/generiques/Les-babies.mp3", start: "" },
+  { nom: "Les barbapapa", music: "http://generation4.free.fr/generiques/barbapapa.mp3", start: "" },
+  { nom: "Les bioniques", music: "http://generation4.free.fr/generiques/Les-Bioniques.mp3", start: "" },
+  { nom: "Les biskitts", music: "http://generation4.free.fr/generiques/biskitts.mp3", start: "" },
+  { nom: "Les calinours", music: "http://generation4.free.fr/generiques/calinours.mp3", start: "" },
+  { nom: "Les catcheurs du Rock", music: "http://generation4.free.fr/generiques/catcheursdurock.mp3", start: "" },
+  { nom: "Les chevaliers du zodiaque (1)", music: "http://generation4.free.fr/generiques/Les-chevaliers-du-zodiaque.mp3", start: "" },
+  { nom: "Les chevaliers du zodiaque (2) (La chanson des chevaliers)", music: "http://generation4.free.fr/generiques/Les-chevaliers-du-zodiaque-la-chanson-des-chevaliers.mp3", start: "" },
+  { nom: "Les contes de Grimm", music: "http://generation4.free.fr/generiques/contesdegrimm.mp3", start: "" },
+  { nom: "Les contes de la forêt verte", music: "http://generation4.free.fr/generiques/contesforetverte.mp3", start: "" },
+  { nom: "Les contes de la rue Broca", music: "http://generation4.free.fr/generiques/contesdelaruebroca.mp3", start: "" },
+  { nom: "Les cotoons", music: "http://generation4.free.fr/generiques/lescotoons.mp3", start: "" },
+  { nom: "Les devinettes d'Epinal", music: "http://generiquestvseries.free.fr/imagesdepinal.mp3", start: "" },
+  { nom: "les enfants de la liberté", music: "http://generation4.free.fr/generiques/enfantsdelaliberte.mp3", start: "" },
+  { nom: "Les enfants du capitaine Trapp", music: "http://generation4.free.fr/generiques/enfantscapitainetrapp.mp3", start: "" },
+  { nom: "Les entrechats", music: "http://generation4.free.fr/generiques/entrechats.mp3", start: "" },
+  { nom: "Les entrechats (la chanson des entrechats)", music: "http://generation4.free.fr/generiques/entrechatschanson.mp3", start: "" },
+  { nom: "Les Ewoks", music: "http://generation4.free.fr/generiques/L-aventure-des-Ewoks.mp3", start: "" },
+  { nom: "Les Ewoks (la chanson des Ewoks)", music: "http://generation4.free.fr/generiques/ewokschanson.mp3", start: "" },
+  { nom: "Les exploits d'Arsène Lupin", music: "http://generation4.free.fr/generiques/Exploits_Arsene_Lupin.mp3", start: "" },
+  { nom: "Les fables géométriques", music: "http://generation4.free.fr/generiques/fablesgeo.mp3", start: "" },
+  { nom: "Les familles Sylvanians", music: "http://generation4.free.fr/generiques/famillessylvanians.mp3", start: "" },
+  { nom: "Les fous du volant (1)", music: "http://generation4.free.fr/generiques/Les-fous-du-volant.mp3", start: "" },
+  { nom: "Les fous du volant (2)", music: "http://generation4.free.fr/generiques/fousduvolantamericain.mp3", start: "" },
+  { nom: "Les frères koala", music: "http://generation4.free.fr/generiques/Les-freres-koala.mp3", start: "" },
+  { nom: "les fruitties", music: "http://generation4.free.fr/generiques/frutties.mp3", start: "" },
+  { nom: "Les gummi", music: "http://generation4.free.fr/generiques/gummies.mp3", start: "" },
+  { nom: "Les histoires du père Castor", music: "http://generation4.free.fr/generiques/Les-histoires-du-pere-Castor.mp3", start: "" },
+  { nom: "Les jumeaux du bout du monde", music: "http://generation4.free.fr/generiques/jumeaux-du-bout-du-monde.mp3", start: "" },
+  { nom: "Les Looney Tunes", music: "http://generation4.free.fr/generiques/looneytoons.mp3", start: "" },
+  { nom: "Les luxioles", music: "http://generation4.free.fr/generiques/luxioles.mp3", start: "" },
+  { nom: "Les minipouss", music: "http://generation4.free.fr/generiques/Les-minipouss.mp3", start: "" },
+  { nom: "Les misérables", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/les-miserables.mp3", start: "" },
+  { nom: "Les mondes engloutis", music: "http://generation4.free.fr/generiques/Les-mondes-engloutis.mp3", start: "" },
+  { nom: "Les Monsieurs Madame", music: "http://generation4.free.fr/generiques/Les_Monsieurs_Madame.mp3", start: "" },
+  { nom: "Les moomins", music: "http://generation4.free.fr/generiques/moomins.mp3", start: "" },
+  { nom: "Les Muppet babies", music: "http://generation4.free.fr/generiques/muppet-babies.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or", music: "http://generation4.free.fr/generiques/Les-mysterieuses-cites-d-Or.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (En naviguant)", music: "http://www.tzone.org/~pat/anime/mco/mcob10.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Esteban dans la ville)", music: "http://www.tzone.org/~pat/anime/mco/mcob12.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Heureux Esteban)", music: "http://generation4.free.fr/generiques/mysterieusescitesdor-heureuxesteban.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (L'attaque du fort)", music: "http://generation4.free.fr/generiques/mysterieusescitesdor-attaquedufort.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (L'aventure continue)", music: "http://generation4.free.fr/generiques/mysterieusescitesdor-aventurecontinue.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (L'aventure d'Esteban)", music: "http://www.tzone.org/~pat/anime/mco/mcob8.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (L'aventure de Tao)", music: "http://www.tzone.org/~pat/anime/mco/mcob5.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'or (L'Esperanza à la dérive)", music: "http://www.lescitesdor.com/musiques/lesperanzaaladerive.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (La tempête)", music: "http://www.tzone.org/~pat/anime/mco/mcob13.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Le bouclier fumant)", music: "http://generation4.free.fr/generiques/mysterieusescitesdor-bouclierbrule.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Le documentaire)", music: "http://generation4.free.fr/generiques/mysterieusescitesdor-documentaire.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Le masque de jade)", music: "http://generation4.free.fr/generiques/mysterieusescitesdor-lemasquedejade.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Le vol du Condor)", music: "http://www.tzone.org/~pat/anime/mco/mcob6.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Les aventures électroniques)", music: "http://www.tzone.org/~pat/anime/mco/mcob15.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Les Dieux des Incas)", music: "http://www.tzone.org/~pat/anime/mco/mcob14.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Les Espagnols)", music: "http://generation4.free.fr/generiques/mysterieusescitesdor-lesespagnols.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Les Incas)", music: "http://www.tzone.org/~pat/anime/mco/mcob11.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Les Olmèques)", music: "http://generation4.free.fr/generiques/mysterieusescitesdor-lesolmeques.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (thème d'Esteban)", music: "http://www.tzone.org/~pat/anime/mco/mcob4.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (thème de Tao)", music: "http://www.tzone.org/~pat/anime/mco/mcob3.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (thème de Zia)", music: "http://www.tzone.org/~pat/anime/mco/mcob2.mp3", start: "" },
+  { nom: "Les mystérieuses cités d'Or (Tristes cités d'Or)", music: "http://www.tzone.org/~pat/anime/mco/mcob9.mp3", start: "" },
+  { nom: "Les petites sorcières", music: "http://generation4.free.fr/generiques/Les_petites_sorcieres.mp3", start: "" },
+  { nom: "Les petits malins", music: "http://generation4.free.fr/generiques/Les-petits-malins.mp3", start: "" },
+  { nom: "Les popples", music: "http://generation4.free.fr/generiques/Les-popples.mp3", start: "" },
+  { nom: "Les poupies", music: "http://generation4.free.fr/generiques/poupies.mp3", start: "" },
+  { nom: "Les quatre filles du docteur March", music: "http://generation4.free.fr/generiques/Les-quatre-filles-du-docteur-March.mp3", start: "" },
+  { nom: "Les Razmokets", music: "http://generation4.free.fr/generiques/razmoket.mp3", start: "" },
+  { nom: "Les samouraïs de l'éternel", music: "http://generation4.free.fr/generiques/Les-samourais-de-l-eternel.mp3", start: "" },
+  { nom: "Les schtroumpfs (1)", music: "http://generation4.free.fr/generiques/Les-schtroumpfs-(1).mp3", start: "" },
+  { nom: "Les schtroumpfs (2)", music: "http://generation4.free.fr/generiques/Les-schtroumpfs-(2).mp3", start: "" },
+  { nom: "Les shadocks", music: "http://generation4.free.fr/generiques/shadocks.mp3", start: "" },
+  { nom: "Les simpsons", music: "http://generation4.free.fr/generiques/Les-simpsons.mp3", start: "" },
+  { nom: "Les snorky", music: "http://generation4.free.fr/generiques/Les-snorkies.mp3", start: "" },
+  { nom: "Les tiny toons", music: "http://generation4.free.fr/generiques/lestinytoons.mp3", start: "" },
+  { nom: "Les visionnaires", music: "http://generation4.free.fr/generiques/visionnaires.mp3", start: "" },
+  { nom: "Les voyages de Gulliver", music: "http://generation4.free.fr/generiques/gullivervoyage.mp3", start: "" },
+  { nom: "Lilo et Stitch", music: "http://generation4.free.fr/generiques/Lilo-et-Stitch.mp3", start: "" },
+  { nom: "Love Hina (Il suffit que tu sois là)", music: "http://generation4.free.fr/generiques/lovehinailsuffittusoisla.mp3", start: "" },
+  { nom: "Love Hina (L'eau est bonne)", music: "http://generation4.free.fr/generiques/lovehinaeauestbonne.mp3", start: "" },
+  { nom: "Love Hina (Le début c'est maintenant)", music: "http://generation4.free.fr/generiques/lovehinadebutmaintenant.mp3", start: "" },
+  { nom: "Love Hina (Les cerisiers fleurissent)", music: "http://generation4.free.fr/generiques/lovehinacerisiersfleurissent.mp3", start: "" },
+  { nom: "Love Hina (Sweet Blues day)", music: "http://generation4.free.fr/generiques/lovehinasweetbluesday.mp3", start: "" },
+  { nom: "Lucile amour et rock'n roll (Baby I love you)", music: "http://generation4.free.fr/generiques/lucilebabyiloveyou.mp3", start: "" },
+  { nom: "Lucile amour et rock'n roll (Benjamin et Roméo)", music: "http://generation4.free.fr/generiques/lucilebenjaminetromeo.mp3", start: "" },
+  { nom: "Lucile amour et rock'n roll (Embrasse-moi Lucile)", music: "http://generation4.free.fr/generiques/Lucile-embrasse-moi.mp3", start: "" },
+  { nom: "Lucile amour et rock'n roll (Freeway)", music: "http://generation4.free.fr/generiques/lucilefreeway.mp3", start: "" },
+  { nom: "Lucile amour et rock'n roll (Je suis tout seul sans toi)", music: "http://generation4.free.fr/generiques/lucilettseulsanstoi.mp3", start: "" },
+  { nom: "Lucile amour et rock'n roll (Lorsque tu comprendras)", music: "http://generation4.free.fr/generiques/lucilelorsquetucomprendras.mp3", start: "" },
+  { nom: "Lucile amour et rock'n roll (Mon Roméo)", music: "http://generation4.free.fr/generiques/lucilemonromeo.mp3", start: "" },
+  { nom: "Lucile amour et rock'n roll (Tu es ma seule amie)", music: "http://generation4.free.fr/generiques/lucilemonromeo.mp3", start: "" },
+  { nom: "Lucky Luke (bang Bang Lucky Luke)", music: "http://generation4.free.fr/generiques/Lucky-Luke-(1).mp3", start: "" },
+  { nom: "Lucky Luke (Daisy Town)", music: "http://generation4.free.fr/generiques/luckylukedaisytowntheme.mp3", start: "" },
+  { nom: "Lucky Luke (Il a pas peur de personne)", music: "http://generation4.free.fr/generiques/Lucky-Luke-(2).mp3", start: "" },
+  { nom: "Lucky Luke (La ballade des Dalton)", music: "http://generation4.free.fr/generiques/luckylukeballadedalton.mp3", start: "" },
+  { nom: "Lucky Luke (Sam game saloon)", music: "http://generation4.free.fr/generiques/luckylukesamgamesaloon.mp3", start: "" },
+  { nom: "Lutinette et Lutinou", music: "http://generation4.free.fr/generiques/Lutinette-et-Lutinou.mp3", start: "" },
+  { nom: "Madame Pepperpote", music: "http://generation4.free.fr/generiques/madamepepperpote.mp3", start: "" },
+  { nom: "Mafalda", music: "http://generation4.free.fr/generiques/mafalda.mp3", start: "" },
+  { nom: "Magical Dorémi (1)", music: "http://generation4.free.fr/generiques/magicaldoremi1.mp3", start: "" },
+  { nom: "Magical Dorémi (2)", music: "http://generation4.free.fr/generiques/magicaldoremi2.mp3", start: "" },
+  { nom: "Magical Dorémi (3)", music: "http://generation4.free.fr/generiques/magicaldoremi3.mp3", start: "" },
+  { nom: "Magical Dorémi (4)", music: "http://generation4.free.fr/generiques/magicaldoremi4.mp3", start: "" },
+  { nom: "Magie bleue", music: "http://generation4.free.fr/generiques/magie-bleue.mp3", start: "" },
+  { nom: "Makko", music: "http://generation4.free.fr/generiques/makko.mp3", start: "" },
+  { nom: "Malicieuse Kiki", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/malicieuse-kiki.mp3", start: "" },
+  { nom: "Marc et Marie", music: "http://generation4.free.fr/generiques/marcetmarie.mp3", start: "" },
+  { nom: "Marcelino", music: "http://generation4.free.fr/generiques/Marcelino.mp3", start: "" },
+  { nom: "Martin Matin", music: "http://generation4.free.fr/generiques/Martin_Matin.mp3", start: "" },
+  { nom: "Martin Mystère", music: "http://generation4.free.fr/generiques/martinmystere.mp3", start: "" },
+  { nom: "Mask", music: "http://generation4.free.fr/generiques/Mask.mp3", start: "" },
+  { nom: "Max et compagnie", music: "http://generation4.free.fr/generiques/max-et-compagnie.mp3", start: "" },
+  { nom: "Maya l'abeille", music: "http://generation4.free.fr/generiques/Maya-l-abeille.mp3", start: "" },
+  { nom: "Maya l'abeille (la chanson de Flip)", music: "http://generation4.free.fr/generiques/mayaflip.mp3", start: "" },
+  { nom: "Mazinger Z", music: "http://generation4.free.fr/generiques/mazinger-z.mp3", start: "" },
+  { nom: "Merrie Melodies", music: "http://generation4.free.fr/generiques/merrymelodies.mp3", start: "" },
+  { nom: "Mes tendres annees", music: "http://generation4.free.fr/generiques/Mes-tendres-annees.mp3", start: "" },
+  { nom: "Mightor", music: "http://generation4.free.fr/generiques/mightor.mp3", start: "" },
+  { nom: "Milo", music: "http://generation4.free.fr/generiques/milo.mp3", start: "" },
+  { nom: "Mimi", music: "http://generation4.free.fr/generiques/mimi.mp3", start: "" },
+  { nom: "Mimi Cracra", music: "http://generation4.free.fr/generiques/Mimi-Cracra.mp3", start: "" },
+  { nom: "Minifée", music: "http://generation4.free.fr/generiques/minifee.mp3", start: "" },
+  { nom: "Minus et Cortex", music: "http://generation4.free.fr/generiques/Minus-et-Cortex.mp3", start: "" },
+  { nom: "Mister Magoo", music: "http://generation4.free.fr/generiques/mistermagoo.mp3", start: "" },
+  { nom: "Moi Renart", music: "http://generation4.free.fr/generiques/Moi-Renart.mp3", start: "" },
+  { nom: "Molierissimo", music: "http://generation4.free.fr/generiques/molierissimo.mp3", start: "" },
+  { nom: "Momie au pair", music: "http://generation4.free.fr/generiques/Momie-au-pair.mp3", start: "" },
+  { nom: "Mon ami marsupilami (1)", music: "http://generation4.free.fr/generiques/marsupilami1.mp3", start: "" },
+  { nom: "Mon ami marsupilami (2)", music: "http://generation4.free.fr/generiques/marsupilami.mp3", start: "" },
+  { nom: "Mon p'tit monstre", music: "http://generation4.free.fr/generiques/monptimonstre.mp3", start: "" },
+  { nom: "Mon petit poney", music: "http://generation4.free.fr/generiques/Mon-petit-poney.mp3", start: "" },
+  { nom: "Mon petit poney (Dors mon petit poney)", music: "http://generation4.free.fr/generiques/monpetitponeydors.mp3", start: "" },
+  { nom: "Monsieur Bonhomme", music: "http://generation4.free.fr/generiques/monsieurbonhomme.mp3", start: "" },
+  { nom: "Monster", music: "http://generation4.free.fr/generiques/Monster.mp3", start: "" },
+  { nom: "Mot", music: "http://generation4.free.fr/generiques/Mot.mp3", start: "" },
+  { nom: "Mowgli", music: "http://generation4.free.fr/generiques/mowgli.mp3", start: "" },
+  { nom: "Muscleman", music: "http://generation4.free.fr/generiques/Muscle-man.mp3", start: "" },
+  { nom: "Myster Mask", music: "http://generation4.free.fr/generiques/Myster-Mask.mp3", start: "" },
+  { nom: "Nadia le secret de l'eau bleue", music: "http://generation4.free.fr/generiques/Nadia-ou-le-secret-de-l-eau-bleue.mp3", start: "" },
+  { nom: "Nadja Applefield", music: "http://generation4.free.fr/generiques/nadja.mp3", start: "" },
+  { nom: "Nathalie et ses amis", music: "http://generation4.free.fr/generiques/nathalie-et-ses-amis.mp3", start: "" },
+  { nom: "Nell", music: "http://generation4.free.fr/generiques/nell.mp3", start: "" },
+  { nom: "Némo", music: "http://generation4.free.fr/generiques/nemo.mp3", start: "" },
+  { nom: "Nicky Larson", music: "http://generation4.free.fr/generiques/Nicky-Larson.mp3", start: "" },
+  { nom: "Nils Holgersson", music: "http://generation4.free.fr/generiques/Nils-Holgersson.mp3", start: "" },
+  { nom: "Nils Holgersson (Tu es si petit)", music: "http://generation4.free.fr/generiques/nilsholgersson-tuessipetit.mp3", start: "" },
+  { nom: "Nolan l'enfant des cavernes", music: "http://generation4.free.fr/generiques/nolan-enfant-des-cavernes.mp3", start: "" },
+  { nom: "Nono le petit robot (C'est moi Nono)", music: "http://generation4.free.fr/generiques/nonolepetitrobot.mp3", start: "" },
+  { nom: "Norman normal", music: "http://generation4.free.fr/generiques/Norman-normal.mp3", start: "" },
+  { nom: "Oban star racer", music: "http://generation4.free.fr/generiques/obanstarracer.mp3", start: "" },
+  { nom: "Oggy et les cafards", music: "http://generation4.free.fr/generiques/Oggy_Et_Les_Cafards.mp3", start: "" },
+  { nom: "Olive et Tom", music: "http://generation4.free.fr/generiques/Olive-et-Tom.mp3", start: "" },
+  { nom: "Olive et Tom (Thème 1)", music: "http://generation4.free.fr/generiques/oliveettom-theme1.mp3", start: "" },
+  { nom: "Olive et Tom (Thème 2)", music: "http://generation4.free.fr/generiques/oliveettom-theme2.mp3", start: "" },
+  { nom: "Oliver et compagnie", music: "http://generation4.free.fr/generiques/Oliver-et-compagnie.mp3", start: "" },
+  { nom: "Omer et le fils de l'étoile", music: "http://generation4.free.fr/generiques/omer-et-le-fils-de-etoile.mp3", start: "" },
+  { nom: "Omer le ver de terre (1)", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/omer-le-ver-de-terre.mp3", start: "" },
+  { nom: "Omer le ver de terre (2) (rap)", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/omer-le-ver-de-terre-rap-omer.mp3", start: "" },
+  { nom: "Onze pour une coupe", music: "http://generation4.free.fr/generiques/Onze-pour-une-coupe.mp3", start: "" },
+  { nom: "Ordy ou les grandes découvertes", music: "http://generation4.free.fr/generiques/ordy-ou-les-grandes-decouvertes.mp3", start: "" },
+  { nom: "Orson et Olivia", music: "http://generation4.free.fr/generiques/OrsonetOlivia.mp3", start: "" },
+  { nom: "Oscar orchestra", music: "http://generation4.free.fr/generiques/Oscar-orchestra.mp3", start: "" },
+  { nom: "Où est Charlie ?", music: "http://generation4.free.fr/generiques/ouestcharlie.mp3", start: "" },
+  { nom: "Oui Oui", music: "http://generation4.free.fr/generiques/Oui-Oui.mp3", start: "" },
+  { nom: "Oum le dauphin blanc", music: "http://generiquestvseries.free.fr/oumledauphin.mp3", start: "" },
+  { nom: "Oups et Houpla", music: "http://generation4.free.fr/generiques/oupsethoupla.mp3", start: "" },
+  { nom: "Pacman", music: "http://generation4.free.fr/generiques/Pac-man.mp3", start: "" },
+  { nom: "Papa longues jambes", music: "http://generation4.free.fr/generiques/papa-longues-jambes.mp3", start: "" },
+  { nom: "Papyrus", music: "http://generation4.free.fr/generiques/Papyrus.mp3", start: "" },
+  { nom: "Patlabor", music: "http://generation4.free.fr/generiques/Patlabor.mp3", start: "" },
+  { nom: "Paul le pêcheur", music: "http://generation4.free.fr/generiques/paul-le-pecheur.mp3", start: "" },
+  { nom: "Petit castor", music: "http://generation4.free.fr/generiques/petit-castor.mp3", start: "" },
+  { nom: "Petit chef", music: "http://generation4.free.fr/generiques/petit-chef.mp3", start: "" },
+  { nom: "Petit ours brun", music: "http://generation4.free.fr/generiques/Petit-ours-brun.mp3", start: "" },
+  { nom: "Pif et Hercule", music: "http://generation4.free.fr/generiques/Pif-et-Hercule.mp3", start: "" },
+  { nom: "Pingu", music: "http://generation4.free.fr/generiques/Pingu.mp3", start: "" },
+  { nom: "Poil de carotte", music: "http://generation4.free.fr/generiques/Poil-de-carotte.mp3", start: "" },
+  { nom: "Pokémon", music: "http://generation4.free.fr/generiques/Pokemon.mp3", start: "" },
+  { nom: "Pokemon jotho", music: "http://mp3.centerblog.net/l/leroidukitch/645de500.mp3", start: "" },
+  { nom: "Pole position", music: "http://generation4.free.fr/generiques/pole-position.mp3", start: "" },
+  { nom: "Pollyanna", music: "http://generation4.free.fr/generiques/pollyanna.mp3", start: "" },
+  { nom: "Pourquoi pas Mimi", music: "http://generation4.free.fr/generiques/Pourquoi-pas-Mimi.mp3", start: "" },
+  { nom: "Prince Vaillant", music: "http://generation4.free.fr/generiques/prince-vaillant.mp3", start: "" },
+  { nom: "Princesse Saphir", music: "http://generation4.free.fr/generiques/princesse-saphir.mp3", start: "" },
+  { nom: "Princesse Sarah (1)", music: "http://generation4.free.fr/generiques/Princesse-Sarah.mp3", start: "" },
+  { nom: "Princesse Sarah (2)", music: "http://generation4.free.fr/generiques/princesse-sarah-theme triste.mp3", start: "" },
+  { nom: "Princesse Shéhérazade", music: "http://generation4.free.fr/generiques/princessesheherazade.mp3", start: "" },
+  { nom: "Princesse Sissi (Rien ni personne)", music: "http://generation4.free.fr/generiques/princessesissiriennipersonne.mp3", start: "" },
+  { nom: "Princesse Sissi (Simplement Sissi)", music: "http://generation4.free.fr/generiques/princessesissisimplementsissi.mp3", start: "" },
+  { nom: "Princesse Starla et les joyaux magiques", music: "http://generation4.free.fr/generiques/princesse-starla-et-les-joyaux-magiques.mp3", start: "" },
+  { nom: "Profession critique", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/profession-critique.mp3", start: "" },
+  { nom: "Prostars", music: "http://generation4.free.fr/generiques/prostars.mp3", start: "" },
+  { nom: "Prudence PetitsPas", music: "http://generation4.free.fr/generiques/PrudencePetitpas.mp3", start: "" },
+  { nom: "Quaq Quao", music: "http://generation4.free.fr/generiques/Quaq_Quao.mp3", start: "" },
+  { nom: "Raconte moi une histoire", music: "http://generation4.free.fr/generiques/raconte-moi-une-histoire.mp3", start: "" },
+  { nom: "Rahan", music: "http://generation4.free.fr/generiques/Rahan.mp3", start: "" },
+  { nom: "Ranma un demi", music: "http://generation4.free.fr/generiques/Ranma-un-demi.mp3", start: "" },
+  { nom: "Ratz", music: "http://generation4.free.fr/generiques/Ratz.mp3", start: "" },
+  { nom: "Rémi sans famille", music: "http://generation4.free.fr/generiques/Remi-sans-famille.mp3", start: "" },
+  { nom: "Reporter Blues", music: "http://generation4.free.fr/generiques/ReporterBlues.mp3", start: "" },
+  { nom: "Robin des bois", music: "http://generation4.free.fr/generiques/robindesbois.mp3", start: "" },
+  { nom: "Robin des bois (Oo-de-Lally)", music: "http://generation4.free.fr/generiques/robindesboisodelally.mp3", start: "" },
+  { nom: "Robin des bois (roi de mauvais aloi)", music: "http://generation4.free.fr/generiques/robindesboisroi.mp3", start: "" },
+  { nom: "Robostory", music: "http://generation4.free.fr/generiques/robostory.mp3", start: "" },
+  { nom: "Robotech", music: "http://generation4.free.fr/generiques/Robotech.mp3", start: "" },
+  { nom: "Rocket power", music: "http://generation4.free.fr/generiques/Rocket-power.mp3", start: "" },
+  { nom: "Rody le petit cid", music: "http://generation4.free.fr/generiques/Rody-le-petit-cid.mp3", start: "" },
+  { nom: "Sablotin", music: "http://generation4.free.fr/generiques/sablotin.mp3", start: "" },
+  { nom: "Sabrider", music: "http://generation4.free.fr/generiques/sabrider.mp3", start: "" },
+  { nom: "Sailor moon", music: "http://generation4.free.fr/generiques/Sailor-moon.mp3", start: "" },
+  { nom: "Sally la petite sorcière", music: "http://generation4.free.fr/generiques/sally-la-petite-sorciere.mp3", start: "" },
+  { nom: "Sammy et Scooby en folie !", music: "http://generation4.free.fr/generiques/Sammy_et_Scooby_en_folie.mp3", start: "" },
+  { nom: "Samouraï pizza cats", music: "http://generation4.free.fr/generiques/samourai-pizza-cats.mp3", start: "" },
+  { nom: "Samurai Jack", music: "http://generation4.free.fr/generiques/Samurai_Jack.mp3", start: "" },
+  { nom: "Sandy Jonquille", music: "http://generation4.free.fr/generiques/sandy-jonquille.mp3", start: "" },
+  { nom: "Scooby Doo, où es-tu ?", music: "http://generation4.free.fr/generiques/Scooby_Doo_ou_es-tu.mp3", start: "" },
+  { nom: "Scooby Doo: Agence Toutou Risques", music: "http://generation4.free.fr/generiques/Scooby_Doo_-_Lagence_toutou_risques.mp3", start: "" },
+  { nom: "Scoubidou", music: "http://generation4.free.fr/generiques/Scoubidou-(francais).mp3", start: "" },
+  { nom: "She Ra", music: "http://generation4.free.fr/generiques/she-ra.mp3", start: "" },
+  { nom: "Sherlock Holmes", music: "http://generation4.free.fr/generiques/Sherlock-Holmes.mp3", start: "" },
+  { nom: "Shurato", music: "http://generation4.free.fr/generiques/shurato.mp3", start: "" },
+  { nom: "Silverhawks", music: "http://generation4.free.fr/generiques/silverhawks.mp3", start: "" },
+  { nom: "Smash", music: "http://generation4.free.fr/generiques/smash.mp3", start: "" },
+  { nom: "Snoopy", music: "http://generation4.free.fr/generiques/snoopy.mp3", start: "" },
+  { nom: "Sonic Boom", music: "http://generation4.free.fr/generiques/Sonic_Boom.mp3", start: "" },
+  { nom: "Sonic le hérisson", music: "http://generation4.free.fr/generiques/sonic.mp3", start: "" },
+  { nom: "Sonic le Hérisson (Sonic the Hedgehog)", music: "http://generation4.free.fr/generiques/Sonic_le_Herisson_(Sonic_the_Hedgehog).mp3", start: "" },
+  { nom: "Sonic le rebelle", music: "http://generation4.free.fr/generiques/Sonic_le_rebelle(debutetfin).mp3", start: "" },
+  { nom: "Sophie et Virginie", music: "http://generation4.free.fr/generiques/Sophie-et-Virginie.mp3", start: "" },
+  { nom: "SOS Crocos (1)", music: "http://generation4.free.fr/generiques/SOS_Crocos.mp3", start: "" },
+  { nom: "SOS Crocos (2)", music: "http://generation4.free.fr/generiques/Soscrocos2.mp3", start: "" },
+  { nom: "SOS Polluards", music: "http://generation4.free.fr/generiques/sos-polluards.mp3", start: "" },
+  { nom: "South park", music: "http://generation4.free.fr/generiques/South-park.mp3", start: "" },
+  { nom: "Spiderman (1)", music: "http://generation4.free.fr/generiques/spidermanDA.mp3", start: "" },
+  { nom: "Spiderman (2)", music: "http://generation4.free.fr/generiques/SpiderMan.mp3", start: "" },
+  { nom: "Spirou", music: "http://generation4.free.fr/generiques/Spirou.mp3", start: "" },
+  { nom: "Sport Billy", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/sport-billy.mp3", start: "" },
+  { nom: "Super Baloo", music: "http://generation4.free.fr/generiques/Super-Baloo.mp3", start: "" },
+  { nom: "Super Durand", music: "http://generation4.free.fr/generiques/super-durand.mp3", start: "" },
+  { nom: "Super Mario bros", music: "http://sd-2.archive-host.com/membres/playlist/7258311395747909/super-mario-bros.mp3", start: "" },
+  { nom: "Super Mario Bros. (The Super Mario Bros. Super Show !)", music: "http://generation4.free.fr/generiques/Super_Mario_Bros._(The_Super_Mario_Bros._Super_Show_!).mp3", start: "" },
+  { nom: "Super Ted", music: "http://generation4.free.fr/generiques/super-ted.mp3", start: "" },
+  { nom: "Superman (1942)", music: "http://generation4.free.fr/generiques/supermanDA.mp3", start: "" },
+  { nom: "Supernana", music: "http://generation4.free.fr/generiques/Supernana.mp3", start: "" },
+  { nom: "Susy aux fleurs magiques", music: "http://generation4.free.fr/generiques/susy-aux-fleurs-magiques.mp3", start: "" },
+  { nom: "Tao tao", music: "http://generation4.free.fr/generiques/tao-tao.mp3", start: "" },
+  { nom: "Taram et le chaudron magique", music: "http://generiquestvseries.free.fr/taram.mp3", start: "" },
+  { nom: "Tchaou et Grodo", music: "http://generation4.free.fr/generiques/tchaou-et-grodo.mp3", start: "" },
+  { nom: "Teddy Ruxpin", music: "http://generation4.free.fr/generiques/teddy-ruxpin.mp3", start: "" },
+  { nom: "Télétactica", music: "http://generation4.free.fr/generiques/teletactica.mp3", start: "" },
+  { nom: "Théo ou la batte de la victoire", music: "http://generation4.free.fr/generiques/theo-ou-la-batte-de-la-victoire.mp3", start: "" },
+  { nom: "Tic et Tac, Rangers du risque", music: "http://generation4.free.fr/generiques/Tic-et-Tac.mp3", start: "" },
+  { nom: "Tico et ses amis", music: "http://generation4.free.fr/generiques/tico-et-ses-amis.mp3", start: "" },
+  { nom: "Timon et Pumba", music: "http://generation4.free.fr/generiques/Timon-et-Pumba.mp3", start: "" },
+  { nom: "Titeuf", music: "http://generation4.free.fr/generiques/Titeuf.mp3", start: "" },
+  { nom: "Toffsy et l'herbe musicale", music: "http://generation4.free.fr/generiques/toffsy-et-herbe-magique.mp3", start: "" },
+  { nom: "Tom Sawyer (1)", music: "http://generation4.free.fr/generiques/Tom-Sawyer.mp3", start: "" },
+  { nom: "Tom Sawyer (2)", music: "http://generation4.free.fr/generiques/Tomsawyer2.mp3", start: "" },
+  { nom: "Tommy et Magalie", music: "http://generation4.free.fr/generiques/tommy-et-magalie.mp3", start: "" },
+  { nom: "Tortues ninja", music: "http://generation4.free.fr/generiques/Tortues-ninja.mp3", start: "" },
+  { nom: "Tortues Ninja (2003)", music: "http://generation4.free.fr/generiques/Tortues_Ninja_(2003).mp3", start: "" },
+  { nom: "Tortues Ninja: les Chevaliers d'écaille", music: "http://generation4.free.fr/generiques/Tortues_Ninja_les_Chevaliers_decaille.mp3", start: "" },
+  { nom: "Totally spies (2)", music: "http://generation4.free.fr/generiques/Totally-spies-(2).mp3", start: "" },
+  { nom: "Transformers", music: "http://generation4.free.fr/generiques/Transformers.mp3", start: "" },
+  { nom: "Triple Z", music: "http://generation4.free.fr/generiques/TripleZ.mp3", start: "" },
+  { nom: "Ty et Wan", music: "http://generation4.free.fr/generiques/ty-et-wan.mp3", start: "" },
+  { nom: "Ulysse 31 (1979)", music: "http://generation4.free.fr/generiques/Ulysse31.mp3", start: "" },
+  { nom: "Ulysse 31 (2)", music: "http://generation4.free.fr/generiques/ulysse31fin.mp3", start: "" },
+  { nom: "Ulysse 31 (Télémaque)", music: "http://generation4.free.fr/generiques/ulysse31telemaque.mp3", start: "" },
+  { nom: "Ulysse 31 (Ulysse revient) (1981)", music: "http://generation4.free.fr/generiques/ulysse31ulysserevient.mp3", start: "" },
+  { nom: "Un chien des Flandres", music: "http://generation4.free.fr/generiques/chiendesflandres.mp3", start: "" },
+  { nom: "Un collège fou fou fou", music: "http://generation4.free.fr/generiques/Un-college-fou-fou-fou.mp3", start: "" },
+  { nom: "Une vie nouvelle", music: "http://generation4.free.fr/generiques/unevienouvelle.mp3", start: "" },
+  { nom: "Vanessa et la magie des rêves", music: "http://generation4.free.fr/generiques/vanessa-et-la-magie-des-reves.mp3", start: "" },
+  { nom: "Vas-y Julie", music: "http://generation4.free.fr/generiques/vas-y-julie.mp3", start: "" },
+  { nom: "Vic le viking", music: "http://generation4.free.fr/generiques/vicleviking1.mp3", start: "" },
+  { nom: "Vic le viking (fin)", music: "http://generation4.free.fr/generiques/vicleviking2.mp3", start: "" },
+  { nom: "Voltron", music: "http://generiquestvseries.free.fr/voltron.mp3", start: "" },
+  { nom: "Voyage au centre de la Terre", music: "http://generation4.free.fr/generiques/voyageaucentredelaterre.mp3", start: "" },
+  { nom: "Wally Gator", music: "http://generation4.free.fr/generiques/wally-gator.mp3", start: "" },
+  { nom: "Wattoo Wattoo (Vol sidéral)", music: "http://generation4.free.fr/generiques/Wattoo-wattoo.mp3", start: "" },
+  { nom: "Wattoo Wattoo (Wattoo voit tout)", music: "http://generation4.free.fr/generiques/wattoovoittout.mp3", start: "" },
+  { nom: "Widget", music: "http://generation4.free.fr/generiques/Widget.mp3", start: "" },
+  { nom: "Willy boy", music: "http://generation4.free.fr/generiques/willyboy.mp3", start: "" },
+  { nom: "Wingman", music: "http://generation4.free.fr/generiques/Wingman.mp3", start: "" },
+  { nom: "Wingman (Blue sunset)", music: "http://generation4.free.fr/generiques/wingmanbluesunset.mp3", start: "" },
+  { nom: "Winnie l'ourson", music: "http://generation4.free.fr/generiques/Winnie-l-ourson.mp3", start: "" },
+  { nom: "WinX Club", music: "http://generation4.free.fr/generiques/winxclub.mp3", start: "" },
+  { nom: "Wish kid", music: "http://generation4.free.fr/generiques/wish-kid.mp3", start: "" },
+  { nom: "Witch", music: "http://generation4.free.fr/generiques/witchanglais.mp3", start: "" },
+  { nom: "Witch", music: "http://generation4.free.fr/generiques/Witch.mp3", start: "" },
+  { nom: "Witch (2)", music: "http://generation4.free.fr/generiques/witch2.mp3", start: "" },
+  { nom: "Woody Woodpecker", music: "http://generation4.free.fr/generiques/woodywoodpecker.mp3", start: "" },
+  { nom: "Wuzzles", music: "http://generation4.free.fr/generiques/wuzzles.mp3", start: "" },
+  { nom: "X-men", music: "http://generation4.free.fr/generiques/xmen.mp3", start: "" },
+  { nom: "X-men evolution", music: "http://generation4.free.fr/generiques/xmenevo.mp3", start: "" },
+  { nom: "Yakari", music: "http://generation4.free.fr/generiques/Yakari.mp3", start: "" },
+  { nom: "Yu-Gi-Oh ! (A toi de jouer)", music: "http://generation4.free.fr/generiques/yugioh.mp3", start: "" },
+  { nom: "Zeltron", music: "http://generation4.free.fr/generiques/zeltron.mp3", start: "" }
+];
+//http://generation1.free.fr/index.php?rub=ecoute&numero=&moteur=categories&choix=emissions
+// https://albator.com.fr/AlWebSite/desliste.php
+    const container = document.getElementById('zelda-container');
+
+    // Une seule musique à la fois
+    let currentAudio = null;
+    let currentBtn = null;
+
+    mesZeldas.forEach(item => {
+      //if (!item.nom) return;
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      // Nom
+      const name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = item.nom;
+      card.appendChild(name);
+
+      // Musique (si présente)
+      if (item.music) {
+        const controls = document.createElement('div');
+        controls.className = 'music-controls';
+
+        // Bouton play/pause
+        const btn = document.createElement('button');
+        btn.className = 'music-btn';
+        btn.innerHTML = '►';
+
+        // Titre musique (par défaut, nom du personnage)
+        const titre = document.createElement('span');
+        titre.className = 'music-title';
+
+        // Audio (caché)
+        const audio = document.createElement('audio');
+        // Si le chemin n'est pas une URL complète, on ajoute le préfixe
+        audio.src = item.music.startsWith("http") ? item.music : BASE_MUSIC_URL + item.music;
+        audio.preload = "none";
+
+        // Gestion du bouton play/pause
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (currentAudio && currentAudio !== audio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            if (currentBtn) currentBtn.innerHTML = '►';
+          }
+          if (audio.paused) {
+            audio.play();
+            btn.innerHTML = '❚❚';
+            currentAudio = audio;
+            currentBtn = btn;
+          } else {
+            audio.pause();
+            btn.innerHTML = '►';
+            currentAudio = null;
+            currentBtn = null;
+          }
+        });
+
+        // Quand la musique s'arrête naturellement
+        audio.addEventListener('ended', function() {
+          btn.innerHTML = '►';
+          currentAudio = null;
+          currentBtn = null;
+        });
+
+        controls.appendChild(btn);
+        controls.appendChild(titre);
+        card.appendChild(controls);
+        card.appendChild(audio);
+      }
+
+      // Toggle sélection sur la carte
+      card.addEventListener('click', function() {
+        card.classList.toggle('selected');
+      });
+
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>QuizUp - Accueil</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="images/quizup.webp">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <!-- Navigation -->
+  <script src="js/nav.js"></script>
+
+  <main>
+    <h1>Bienvenue sur <span style="color:#4a90e2;">QuizUp</span></h1>
+    <p>
+      Des quiz chronométrés sur la musique, le jeu vidéo et la culture générale, avec suivi des records en local.
+    </p>
+
+    <div style="margin: 2em 0;">
+      <ul style="list-style: none; padding: 0; color: #333; line-height: 1.8;">
+        <li>10 secondes par question pour répondre ou écouter l'extrait</li>
+        <li>Pochettes et aperçus audio chargés depuis iTunes pour les artistes</li>
+        <li>Records enregistrés pour pouvoir se challenger et battre ses scores</li>
+      </ul>
+    </div>
+
+    <p>
+      <a href="categories.html" class="cta-btn" style="
+        display:inline-block;
+        font-size:1.1em;
+        padding:0.8em 2em;
+        background:#4a90e2;
+        color:#fff;
+        border-radius:30px;
+        text-decoration:none;
+        box-shadow:0 2px 8px #0002;
+        transition: background 0.2s;
+      " onmouseover="this.style.background='#357ab8'" onmouseout="this.style.background='#4a90e2'">
+        Voir les catégories
+      </a>
+    </p>
+
+    <!-- Ressources API -->
+    <section style="margin-top:3em; padding:1em; background:#f6f8fa; border-radius:12px; font-size:0.95em; color:#555;">
+      <strong>Ressources utilisées :</strong>
+      <ul style="margin:0.5em 0 0; padding-left:1.2em;">
+        <li>
+          <a href="https://opentdb.com/" target="_blank" rel="noopener" style="color:#4a90e2;">Open Trivia DB</a> – base de questions ouverte
+        </li>
+        <li>
+          <a href="https://gadhagod.github.io/Hyrule-Compendium-API/#/compendium-api" target="_blank" rel="noopener" style="color:#4a90e2;">Hyrule Compendium API</a> – données Zelda (BotW / TotK)
+        </li>
+      </ul>
+    </section>
+
+    <!-- Mention Zelda Wiki -->
+    <section style="margin-top:1.5em; padding:0.8em; background:#eef6fa; border-radius:10px; font-size:0.93em; color:#456;">
+      <strong>Sources Zelda :</strong> images issues de <a href="https://fr.zeldawiki.wiki/wiki/Zelda_Wiki" target="_blank" rel="noopener" style="color:#4a90e2;">Zelda Wiki</a>, bandes-son issues de <a href="https://downloads.khinsider.com/game-soundtracks/album/legend-of-zelda-the-ocarina-of-time-original-sound-track-1998" target="_blank" rel="noopener" style="color:#4a90e2;">KHInsider</a>.
+    </section>
+
+    <!-- Pense-bête -->
+    <section style="margin-top:1.5em; padding:0.8em; background:#eef6fa; border-radius:10px; font-size:0.93em; color:#456;">
+      <details>
+        <summary style="cursor:pointer;"><strong>Idées &amp; TODO</strong></summary>
+        <ul style="margin:0.6em 0 0; padding-left:1.2em;">
+          <li>Mode difficile : disparition de l'image ou extrait musical après une seconde</li>
+          <li>Questions aléatoires en réponse manuscrite et liste déroulante parmi les propositions possibles</li>
+          <li>Réparer le déplacement de l'image à l'affichage des réponses (<code>gd-img</code>)</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Boîte à outils dev (repliable) -->
+    <hr>
+    <details style="margin:2em 0; background:#f6f8fa; border-radius:8px; padding:1em;">
+      <summary style="cursor:pointer; font-size:1.05em;">
+        <strong>Scripts utiles (console navigateur)</strong>
+      </summary>
+
+      <details style="margin-top:1em;">
+        <summary style="cursor:pointer;"><strong>Zelda : récupérer les liens des personnages</strong></summary>
+        <button type="button" class="copy-script-btn" style="margin-top:0.5em;">Copier</button>
+        <pre style="overflow-x:auto; background:#222; color:#fafafa; padding:1em; border-radius:6px; font-size:0.97em;"><code>const images = Array.from(document.querySelectorAll('img[alt][src]'));
+const results = images
+  .filter(img =&gt; img.alt &amp;&amp; img.src.includes('zeldawiki'))
+  .map(img =&gt; {
+    let src = img.src.startsWith('http') ? img.src : 'https:' + img.src;
+    let chemin = '';
+    if (src.includes('/thumb/')) {
+      let match = src.match(/\/thumb\/(.+?)\/[^/]+$/);
+      chemin = match ? match[1] : src;
+    } else if (src.includes('/images/')) {
+      let match = src.match(/\/images\/(.+)$/);
+      chemin = match ? match[1] : src;
+    } else {
+      chemin = src.split('/').slice(-1)[0];
+    }
+    return {type: "personnage", nom: img.alt, image: chemin};
+  });
+
+const output = results
+  .map((obj, i) =&gt; {
+    const comma = (i === results.length - 1) ? '' : ',';
+    return `{type:"${obj.type}", nom:"${obj.nom}", image:"${obj.image}"}${comma}`;
+  })
+  .join('\n');
+
+console.log(output);</code></pre>
+        <div style="color:#888; font-size:0.92em; margin-top:0.5em;">
+          À coller dans la console sur une page ZeldaWiki.
+        </div>
+      </details>
+
+      <details style="margin-top:1em;">
+        <summary style="cursor:pointer;"><strong>Trier un tableau JS (type puis nom)</strong></summary>
+        <button type="button" class="copy-script-btn" style="margin-top:0.5em;">Copier</button>
+        <pre style="overflow-x:auto; background:#222; color:#fafafa; padding:1em; border-radius:6px; font-size:0.97em;"><code>// Remplace ce tableau par le tien si besoin
+let tableau = [
+  { type: "ennemi", nom: "Tetdoss Blanche", image: "https://cdn.wikimg.net/en/zeldawiki/images/f/fe/OoT3D_White_Bubble_Model.webp" },
+  { type: "ami", nom: "Link", image: "image_locale.webp", question: "Qui es-tu ?", lang: "fr" },
+  { type: "ennemi", nom: "Gobelin", lang: "en" },
+  { type: "ami", nom: "Zelda", image: "image_locale2.webp" }
+];
+
+// Tri par type puis nom
+let resultat = tableau.slice().sort((a, b) =&gt; {
+  if (a.type &lt; b.type) return -1;
+  if (a.type &gt; b.type) return 1;
+  if (a.nom &lt; b.nom) return -1;
+  if (a.nom &gt; b.nom) return 1;
+  return 0;
+});
+
+// Ordre des propriétés à afficher
+const ordreProps = ["type", "question", "nom", "image", "lang"];
+
+// Construction du message unique
+let message = resultat.map(obj =&gt; {
+  let props = ordreProps
+    .filter(key =&gt; obj.hasOwnProperty(key))
+    .map(key =&gt; `${key}: "${obj[key]}"`)
+    .join(', ');
+  return `{ ${props} }`;
+}).join(',\n');
+
+// Affichage dans la console en un seul message
+console.log(message);</code></pre>
+        <div style="color:#888; font-size:0.92em; margin-top:0.5em;">
+          À coller dans la console pour trier un tableau d'objets.
+        </div>
+      </details>
+
+      <details style="margin-top:1em;">
+        <summary style="cursor:pointer;"><strong>Récupérer les liens MP3 (KHInsider)</strong></summary>
+        <button type="button" class="copy-script-btn" style="margin-top:0.5em;">Copier</button>
+        <pre style="overflow-x:auto; background:#222; color:#fafafa; padding:1em; border-radius:6px; font-size:0.97em;"><code>(async () =&gt; {
+  // 1. Récupérer tous les liens vers les sous-pages des pistes
+  const rows = Array.from(document.querySelectorAll("#songlist tr"));
+  const subLinks = rows
+    .map(row =&gt; row.querySelector("a"))
+    .filter(a =&gt; a &amp;&amp; a.href.includes("/game-soundtracks/album/"))
+    .map(a =&gt; a.href);
+
+  // 2. Pour chaque sous-page, récupérer le lien direct du MP3
+  const getMp3Link = async (url) =&gt; {
+    const resp = await fetch(url);
+    const html = await resp.text();
+    const match = html.match(/href="(https:\/\/[^"]+\.mp3)"/);
+    return match ? match[1] : null;
+  };
+
+  // 3. Boucle sur tous les liens et collecte les liens MP3
+  const mp3Links = [];
+  for (let i = 0; i &lt; subLinks.length; i++) {
+    const link = await getMp3Link(subLinks[i]);
+    if (link) mp3Links.push(link);
+    await new Promise(r =&gt; setTimeout(r, 500)); // Pause pour ne pas spammer le serveur
+  }
+
+  // 4. Génère le tableau formaté avec '' pour type et nom, et lien entre apostrophes
+  const tableau = "[\n" + mp3Links.map(l =&gt; `  { type: '', nom: '', music: '${l}'  },`).join('\n') + "\n]";
+
+  // 5. Affiche le tableau dans un seul message, prêt à copier-coller
+  console.log(tableau);
+})();</code></pre>
+        <div style="color:#888; font-size:0.92em; margin-top:0.5em;">
+          À coller dans la console sur une page KHInsider.
+        </div>
+      </details>
+
+      <details style="margin-top:1em;">
+        <summary style="cursor:pointer;"><strong>Récupérer les personnages historiques</strong></summary>
+        <button type="button" class="copy-script-btn" style="margin-top:0.5em;">Copier</button>
+        <pre style="overflow-x:auto; background:#222; color:#fafafa; padding:1em; border-radius:6px; font-size:0.97em;"><code>(async () =&gt; {
+  const rows = Array.from(document.querySelectorAll('table tbody tr'));
+  const items = rows.map(row =&gt; {
+    const nameCell = row.querySelector('td:nth-child(3) a');
+    const imgCell = row.querySelector('td .image img');
+    const image = imgCell ? imgCell.src : null;
+    let wikiId = null;
+    if (nameCell &amp;&amp; nameCell.getAttribute('href')) {
+      const match = nameCell.getAttribute('href').match(/\/profile\/person\/([^\/?#]+)/);
+      if (match) wikiId = match[1];
+    }
+    return { wikiId, image };
+  });
+
+  async function getFrenchTitle(wikiId) {
+    if (!wikiId) return null;
+    const url = `https://en.wikipedia.org/w/api.php?action=query&amp;format=json&amp;origin=*&amp;prop=langlinks&amp;titles=${wikiId}&amp;lllang=fr`;
+    try {
+      const resp = await fetch(url);
+      const data = await resp.json();
+      const pages = data.query &amp;&amp; data.query.pages;
+      if (pages) {
+        const page = Object.values(pages)[0];
+        if (page.langlinks &amp;&amp; page.langlinks.length) {
+          return page.langlinks[0]['*'];
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  let done = 0, total = items.length;
+  const lines = [];
+  for (const item of items) {
+    let nom = await getFrenchTitle(item.wikiId);
+    if (!nom &amp;&amp; item.wikiId) nom = item.wikiId.replace(/_/g, ' ');
+    if (!nom) nom = '';
+    lines.push(`{ nom: "${nom}", image: "${item.image}" },`);
+    done++;
+    if (done % 10 === 0 || done === total) {
+      console.log(`Progression : ${done} / ${total}`);
+    }
+  }
+
+  const output = lines.join('\n');
+  console.log('Copie-colle ce bloc dans VSCode :\n\n' + output);
+  return output;
+})();</code></pre>
+        <div style="color:#888; font-size:0.92em; margin-top:0.5em;">
+          À coller dans la console pour récupérer les noms FR et images.
+        </div>
+      </details>
+
+      <details style="margin-top:1em;">
+        <summary style="cursor:pointer;"><strong>Actualiser les liens musicaux par nom de fichier</strong></summary>
+        <button type="button" class="copy-script-btn" style="margin-top:0.5em;">Copier</button>
+        <pre style="overflow-x:auto; background:#222; color:#fafafa; padding:1em; border-radius:6px; font-size:0.97em;"><code>async function updateMusicLinksByFilename(musics) {
+  // 1. Récupérer tous les liens vers les sous-pages des pistes
+  const rows = Array.from(document.querySelectorAll("#songlist tr"));
+  const subLinks = rows
+    .map(row =&gt; row.querySelector("a"))
+    .filter(a =&gt; a &amp;&amp; a.href.includes("/game-soundtracks/album/"))
+    .map(a =&gt; a.href);
+
+  // 2. Pour chaque sous-page, récupérer le lien direct du MP3
+  const getMp3Link = async (url) =&gt; {
+    const resp = await fetch(url);
+    const html = await resp.text();
+    const match = html.match(/href="(https:\/\/[^"]+\.mp3)"/);
+    return match ? match[1] : null;
+  };
+
+  // 3. Boucle sur tous les liens et collecte les liens MP3
+  const mp3Links = [];
+  for (let i = 0; i &lt; subLinks.length; i++) {
+    const link = await getMp3Link(subLinks[i]);
+    if (link) mp3Links.push(link);
+    await new Promise(r =&gt; setTimeout(r, 500)); // Pause pour ne pas spammer le serveur
+  }
+
+  // 4. Crée un dictionnaire pour retrouver un mp3 par nom de fichier
+  const mp3Dict = {};
+  mp3Links.forEach(url =&gt; {
+    const fileName = decodeURIComponent(url.split('/').pop()).toLowerCase();
+    const ident = url.split('/').slice(-2).join('/');
+    mp3Dict[fileName] = ident;
+  });
+
+  // 5. Met à jour le tableau d'origine si le nom de fichier correspond
+  const updated = musics.map(m =&gt; {
+    const fileName = decodeURIComponent(m.music.split('/').pop()).toLowerCase();
+    if (mp3Dict[fileName]) {
+      return { ...m, music: mp3Dict[fileName] };
+    }
+    return m;
+  });
+
+  // 6. Formatage pour VSCode : chaque objet sur une ligne, chaque objet à la ligne
+  const formatted = '[\n' +
+    updated.map(obj =&gt;
+      `  { type: '${obj.type}', nom: '${obj.nom}', music: '${obj.music}' },`
+    ).join('\n') +
+    '\n]';
+
+  // 7. Affiche dans la console, prêt à copier-coller
+  console.log(formatted);
+
+  // 8. Retourne aussi le tableau JS si besoin
+  return updated;
+}
+
+// Exemple d'utilisation
+(async () =&gt; {
+  // Ton tableau de musiques
+  const musics = [
+    { type: "battle", nom: "A Trainer Appears (Boy Version)", music: "xssnynizqx/23.%20A%20Trainer%20Appears%20%28Boy%20Version%29.mp3" },
+    // ... autres entrées
+  ];
+
+  await updateMusicLinksByFilename(musics);
+})();</code></pre>
+        <div style="color:#888; font-size:0.92em; margin-top:0.5em;">
+          À coller dans la console pour mettre à jour les URLs MP3 existantes.
+        </div>
+      </details>
+
+      <details style="margin-top:1em;">
+        <summary style="cursor:pointer;"><strong>Formater un tableau JS</strong></summary>
+        <button type="button" class="copy-script-btn" style="margin-top:0.5em;">Copier</button>
+        <pre style="overflow-x:auto; background:#222; color:#fafafa; padding:1em; border-radius:6px; font-size:0.97em;"><code>function formatterTableauJS(tableau) {
+  return '[\n' + tableau.map(obj =&gt; {
+    const props = Object.entries(obj)
+      .map(([key, value]) =&gt; {
+        // Formate les valeurs correctement
+        let formattedValue;
+
+        if (typeof value === "string") {
+          formattedValue = `"${value}"`;
+        } else if (Array.isArray(value)) {
+          formattedValue = `[${value.map(v =&gt; `"${v}"`).join(', ')}]`;
+        } else {
+          formattedValue = JSON.stringify(value);
+        }
+
+        return `${key}: ${formattedValue}`;
+      })
+      .join(', ');
+
+    return `  { ${props} }`;
+  }).join(',\n') + '\n]';
+}
+
+const data = [
+...
+]
+
+const formatted = formatterTableauJS(data);
+console.log(formatted);</code></pre>
+        <div style="color:#888; font-size:0.92em; margin-top:0.5em;">
+          À coller dans la console pour formater proprement un tableau d'objets.
+        </div>
+      </details>
+
+      <details style="margin-top:1em;">
+        <summary style="cursor:pointer;"><strong>Ace Attorney : filtrer et formater les personnages</strong></summary>
+        <button type="button" class="copy-script-btn" style="margin-top:0.5em;">Copier</button>
+        <pre style="overflow-x:auto; background:#222; color:#fafafa; padding:1em; border-radius:6px; font-size:0.97em;"><code>function transformerEtFormatter(tableau) {
+  // 1. Filtrer + transformer les objets
+  const transformes = tableau
+    .filter(ligne =&gt; Array.isArray(ligne.jeux) &amp;&amp; ligne.jeux.includes("AA5"))
+    .map(ligne =&gt; {
+      const nouveau = { ...ligne };
+
+      // Supprimer l'attribut jeux
+      delete nouveau.jeux;
+
+      // Nettoyer le nom (retirer § en dernier caractère)
+      if (typeof nouveau.nom === "string" &amp;&amp; nouveau.nom.endsWith("§")) {
+        nouveau.nom = nouveau.nom.slice(0, -1);
+      }
+
+      return nouveau;
+    });
+
+  // 2. Formatter en string façon JS (1 ligne par objet, sans "" sur clés)
+  const formatted = '[\n' + transformes.map(obj =&gt; {
+    const props = Object.entries(obj)
+      .map(([key, value]) =&gt; {
+        let formattedValue;
+
+        if (typeof value === "string") {
+          formattedValue = `"${value}"`;
+        } else if (Array.isArray(value)) {
+          formattedValue = `[${value.map(v =&gt; `"${v}"`).join(', ')}]`;
+        } else {
+          formattedValue = JSON.stringify(value);
+        }
+
+        return `${key}: ${formattedValue}`;
+      })
+      .join(', ');
+
+    return `  { ${props} }`;
+  }).join(',\n') + '\n]';
+
+  return formatted;
+}
+
+const formatted = transformerEtFormatter(tableau);
+console.log(formatted);</code></pre>
+        <div style="color:#888; font-size:0.92em; margin-top:0.5em;">
+          À coller dans la console pour filtrer et formater les personnages Ace Attorney.
+        </div>
+      </details>
+    </details>
+  </main>
+
+  <script>
+    function toggleMenu() {
+      var nav = document.getElementById("myTopnav");
+      nav.classList.toggle("responsive");
+    }
+
+    document.querySelectorAll('.copy-script-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const code = btn.nextElementSibling?.querySelector('code')?.textContent || '';
+        navigator.clipboard.writeText(code).then(() => {
+          const oldText = btn.textContent;
+          btn.textContent = 'Copié !';
+          setTimeout(() => { btn.textContent = oldText; }, 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

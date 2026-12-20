@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Galerie - Lieux d'Ocarina of Time</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 24px 16px 48px;
+      color: #202334;
+    }
+    h1 {
+      text-align: center;
+      margin: 0 0 8px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 0.95em;
+      margin-bottom: 16px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .toolbar button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #6366f1;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .toolbar button:hover {
+      background: #4f46e5;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      width: 280px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+    }
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      background: #eaecef;
+      border-radius: 6px;
+    }
+    .card .no-img {
+      width: 100%;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffe0b2;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #e65100;
+    }
+    .card .name {
+      font-weight: bold;
+      text-align: center;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+    .card .meta {
+      font-size: 0.78em;
+      color: #666;
+      text-align: center;
+      word-break: break-word;
+      margin-bottom: 6px;
+    }
+    .card a.wiki-link {
+      font-size: 0.8em;
+      color: #1976d2;
+      text-decoration: underline;
+    }
+    .card.selected {
+      background: #ffb74d !important;
+      border-color: #f57c00;
+    }
+    .card.good {
+      background: #dcedc8 !important;
+      border-color: #689f38;
+    }
+    #status {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 16px;
+      color: #4f46e5;
+    }
+  </style>
+</head>
+<body>
+  <h1>Galerie Test — Lieux d'Ocarina of Time</h1>
+  <p class="subtitle">
+    Clique sur une carte pour la marquer en <strong>orange</strong> (à corriger).
+    Les cartes sans image sont en orange dès le départ.
+  </p>
+
+  <div class="toolbar">
+    <button id="btn-copy">Copier les lieux sélectionnés (orange)</button>
+  </div>
+  <div id="status">Chargement des images depuis Zelda Wiki...</div>
+  <div class="container" id="zelda-container"></div>
+
+  <script>
+    const lieuxOOT = [
+      { fr: "Forêt Kokiri", en: "Kokiri Forest" },
+      { fr: "Bois Perdus", en: "Lost Woods" },
+      { fr: "Bosquet Sacré", en: "Sacred Forest Meadow" },
+      { fr: "Plaine d'Hyrule", en: "Hyrule Field" },
+      { fr: "Place du Marché", en: "Market" },
+      { fr: "Château d'Hyrule", en: "Hyrule Castle" },
+      { fr: "Village Cocorico", en: "Kakariko Village" },
+      { fr: "Cimetière", en: "Kakariko Graveyard" },
+      { fr: "Mont du Péril", en: "Death Mountain Trail" },
+      { fr: "Village Goron", en: "Goron City" },
+      { fr: "Fleuve Zora", en: "Zora's River" },
+      { fr: "Domaine Zora", en: "Zora's Domain" },
+      { fr: "Fontaine Zora", en: "Zora's Fountain" },
+      { fr: "Lac Hylia", en: "Lake Hylia" },
+      { fr: "Ranch Lon Lon", en: "Lon Lon Ranch" },
+      { fr: "Vallée Gerudo", en: "Gerudo Valley" },
+      { fr: "Forteresse Gerudo", en: "Gerudo Fortress" },
+      { fr: "Désert Hanté", en: "Haunted Wasteland" },
+      { fr: "Colosse du Désert", en: "Desert Colossus" },
+      { fr: "Temple de l'Esprit", en: "Spirit Temple" },
+      { fr: "Temple de la Forêt", en: "Forest Temple" },
+      { fr: "Temple du Feu", en: "Fire Temple" },
+      { fr: "Temple de l'Eau", en: "Water Temple" },
+      { fr: "Temple de l'Ombre", en: "Shadow Temple", gameTag: "OoT3D" },
+      { fr: "Temple du Temps", en: "Temple of Time", fileMatch: "interior" },
+      { fr: "Arbre Mojo", en: "Inside the Deku Tree" },
+      { fr: "Caverne Dodongo", en: "Dodongo's Cavern" },
+      { fr: "Ventre de Jabu-Jabu", en: "Inside Jabu-Jabu's Belly" },
+      { fr: "Caverne Polaire", en: "Ice Cavern" },
+      { fr: "Puits de Cocorico", en: "Bottom of the Well" },
+      { fr: "Château de Ganon", en: "Ganon's Castle" },
+      { fr: "Tombe d'Igor", en: "Unknown" },
+      { fr: "Boutique Kokiri", en: "Kokiri Shop" },
+      { fr: "Boutique Zora", en: "Zora Shop" },
+      { fr: "Boutique Goron", en: "Goron Shop" },
+      { fr: "Boutique de potions", en: "Potion Shop" },
+      { fr: "Bazar", en: "Bazaar" },
+      { fr: "Sanctuaire des Sages", en: "Chamber of Sages"},
+      { fr: "Fontaine Royale des Fées", en: "Great Fairy's Fountain"},
+      { fr: "Gymnase Gerudo", en: "Gerudo Training Ground"}
+    ];
+
+    async function getImageZeldaWikiEN(nomFR, titreEN, gameTag = "OoT", fileMatch = "") {
+      const base = "https://zeldawiki.wiki/w/api.php";
+      const excludeRegex = /(\b|_)(map|icon|sprite|logo|artwork|concept|render|model|remake|hd|ss|botw|totk|alttp|tp|ww|mm|badge|thumb|key)(\b|_)/i;
+      const tagStrictRegex = new RegExp(`^File:${gameTag}[_\\s]`, "i");
+      const tagAltRegex = new RegExp(`^File:${gameTag === "OoT3D" ? "OoT" : `${gameTag}3D`}[_\\s]`, "i");
+
+      const placeWords = titreEN
+        .toLowerCase()
+        .replace(/'s\b/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length > 2 && !["the", "inside", "bottom"].includes(w));
+
+      const matchesPlaceName = (title) => {
+        const lower = title.toLowerCase();
+        return placeWords.some((w) => lower.includes(w));
+      };
+
+      try {
+        const listUrl =
+          `${base}?action=query&format=json&origin=*` +
+          `&prop=images&imlimit=500&redirects=1&titles=${encodeURIComponent(titreEN)}`;
+        const listResp = await fetch(listUrl);
+        const listData = await listResp.json();
+        const page = Object.values(listData.query?.pages || {})[0];
+        const images = page?.images || [];
+
+        const isValid = (title) =>
+          /\.(png|jpe?g|webp)$/i.test(title) && !excludeRegex.test(title);
+
+        let candidate = null;
+
+        // P0 : mot-clé spécifique demandé (ex: "interior")
+        if (fileMatch) {
+          const matchRegex = new RegExp(fileMatch, "i");
+          candidate =
+            images.find((img) => tagStrictRegex.test(img.title) && isValid(img.title) && matchRegex.test(img.title)) ||
+            images.find((img) => tagAltRegex.test(img.title) && isValid(img.title) && matchRegex.test(img.title));
+        }
+
+        // P1 : tag demandé (OoT ou OoT3D) + nom du lieu
+        if (!candidate) {
+          candidate = images.find(
+            (img) => tagStrictRegex.test(img.title) && isValid(img.title) && matchesPlaceName(img.title)
+          );
+        }
+        // P2 : tag alternatif + nom du lieu
+        if (!candidate) {
+          candidate = images.find(
+            (img) => tagAltRegex.test(img.title) && isValid(img.title) && matchesPlaceName(img.title)
+          );
+        }
+        // P3 : tag demandé valide quelconque
+        if (!candidate) {
+          candidate = images.find((img) => tagStrictRegex.test(img.title) && isValid(img.title));
+        }
+        // P4 : tag alternatif valide quelconque
+        if (!candidate) {
+          candidate = images.find((img) => tagAltRegex.test(img.title) && isValid(img.title));
+        }
+
+        if (!candidate) return { nom: nomFR, en: titreEN, image: null, fileTitle: null };
+
+        const infoUrl =
+          `${base}?action=query&format=json&origin=*` +
+          `&prop=imageinfo&iiprop=url&titles=${encodeURIComponent(candidate.title)}`;
+        const infoResp = await fetch(infoUrl);
+        const infoData = await infoResp.json();
+        const filePage = Object.values(infoData.query?.pages || {})[0];
+        const imgUrl = filePage?.imageinfo?.[0]?.url || null;
+
+        return { nom: nomFR, en: titreEN, image: imgUrl, fileTitle: candidate.title };
+      } catch (e) {
+        return { nom: nomFR, en: titreEN, image: null, fileTitle: null };
+      }
+    }
+
+    async function init() {
+      const container = document.getElementById("zelda-container");
+      const status = document.getElementById("status");
+
+      const results = await Promise.all(
+        lieuxOOT.map((lieu) => {
+          if (lieu.image) {
+            return Promise.resolve({
+              nom: lieu.fr,
+              en: lieu.en,
+              image: lieu.image,
+              fileTitle: "Image manuelle"
+            });
+          }
+          return getImageZeldaWikiEN(lieu.fr, lieu.en, lieu.gameTag || "OoT", lieu.fileMatch || "");
+        })
+      );
+
+      let foundCount = 0;
+
+      results.forEach((objet) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.nom = objet.nom;
+        card.dataset.en = objet.en;
+
+        if (objet.image) {
+          foundCount++;
+          card.classList.add("good");
+          const img = document.createElement("img");
+          img.src = objet.image;
+          img.alt = objet.nom;
+          card.appendChild(img);
+        } else {
+          card.classList.add("selected");
+          const placeholder = document.createElement("div");
+          placeholder.className = "no-img";
+          placeholder.textContent = "Aucune image trouvée";
+          card.appendChild(placeholder);
+        }
+
+        const name = document.createElement("div");
+        name.className = "name";
+        name.textContent = objet.nom;
+        card.appendChild(name);
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = objet.fileTitle ? objet.fileTitle : `Page EN : ${objet.en}`;
+        card.appendChild(meta);
+
+        const link = document.createElement("a");
+        link.className = "wiki-link";
+        link.href = `https://zeldawiki.wiki/wiki/${encodeURIComponent(objet.en)}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Voir sur Zelda Wiki";
+        link.addEventListener("click", (e) => e.stopPropagation());
+        card.appendChild(link);
+
+        card.addEventListener("click", () => {
+          card.classList.toggle("selected");
+        });
+
+        container.appendChild(card);
+      });
+
+      status.textContent = `${foundCount} / ${results.length} images trouvées automatiquement.`;
+
+      document.getElementById("btn-copy").addEventListener("click", () => {
+        const selected = [...document.querySelectorAll(".card.selected")]
+          .map((c) => `${c.dataset.nom} (${c.dataset.en})`)
+          .join("\n");
+        navigator.clipboard.writeText(selected || "Aucun lieu sélectionné");
+        alert(selected ? "Liste copiée dans le presse-papiers !" : "Aucun lieu sélectionné.");
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

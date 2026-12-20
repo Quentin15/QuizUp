@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#171923">
+  <meta name="description" content="Diagnostic des images et fichiers audio des quiz QuizUp.">
+
+  <title>QuizUp — Diagnostic des ressources</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <script src="js/nav.js"></script>
+
+  <!-- Header -->
+  <header style="max-width: 1250px; margin: 0 auto;">
+    <h1>Diagnostic des quiz QuizUp</h1>
+
+    <p class="intro">
+      Vérification des images et des fichiers audio déclarés
+      dans les données des quiz.
+    </p>
+  </header>
+
+  <!-- Statistics -->
+  <section class="summary" aria-label="Statistiques du diagnostic">
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong id="quiz-count">—</strong>
+        <span>Quiz détectés</span>
+      </div>
+
+      <div class="stat">
+        <strong id="entry-count">—</strong>
+        <span>Entrées</span>
+      </div>
+
+      <div class="stat">
+        <strong id="resource-ok">—</strong>
+        <span>Ressources OK</span>
+      </div>
+
+      <div class="stat">
+        <strong id="resource-bad">—</strong>
+        <span>Erreurs</span>
+      </div>
+
+    </div>
+
+    <progress
+      id="progress"
+      value="0"
+      max="1"
+      aria-label="Progression des vérifications"
+    ></progress>
+
+    <p
+      id="progress-label"
+      class="muted"
+      aria-live="polite"
+    >
+      En attente du lancement.
+    </p>
+
+  </section>
+
+  <!-- Controls -->
+  <section class="toolbar" aria-label="Commandes du diagnostic">
+
+    <button id="run" class="primary" type="button">
+      Tester toutes les ressources
+    </button>
+
+    <button id="retry-errors" type="button">
+      Retester les erreurs
+    </button>
+
+    <div class="filters">
+
+      <label>
+        <input
+          type="checkbox"
+          id="show-all"
+          checked
+        >
+        Afficher aussi les entrées sans média
+      </label>
+
+      <label>
+        <input
+          type="checkbox"
+          id="auto-images"
+          checked
+        >
+        Charger les aperçus d'images
+      </label>
+
+    </div>
+
+  </section>
+
+  <!-- Results -->
+  <main id="results" class="plain" aria-live="polite">
+
+    <p class="muted">
+      Chargement des données du diagnostic…
+    </p>
+
+  </main>
+
+  <!-- Scripts : ordre important -->
+  <script src="js/diagnostic-data.js"></script>
+  <script src="js/diagnostic.js"></script>
+
+  <!-- Menu mobile -->
+  <script>
+    (() => {
+      const nav = document.getElementById("myTopnav");
+      const button = document.getElementById("menu-toggle");
+
+      if (!nav || !button) return;
+
+      button.addEventListener("click", () => {
+        const opened = nav.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(opened));
+        button.setAttribute(
+          "aria-label",
+          opened ? "Fermer le menu" : "Ouvrir le menu"
+        );
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz avec autocomplétion obligatoire</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    .autocomplete-container { position: relative; width: 300px; }
+    #quiz-input { width: 100%; padding: 8px; font-size: 1em; }
+    #suggestions {
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      border: 1px solid #ccc;
+      background: #fff;
+      z-index: 10;
+      max-height: 150px;
+      overflow-y: auto;
+      display: none;
+      margin: 0; padding: 0; list-style: none;
+    }
+    #suggestions li {
+      padding: 8px;
+      cursor: pointer;
+    }
+    #suggestions li:hover, #suggestions li.selected {
+      background: #f0f0f0;
+    }
+    #validate { margin-top: 1em; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <h2>Qui a marqué le plus de buts en Coupe du Monde ?</h2>
+  <div class="autocomplete-container">
+    <input id="quiz-input" type="text" autocomplete="off" placeholder="Tape ta réponse..." />
+    <ul id="suggestions"></ul>
+  </div>
+  <button id="validate" disabled>Valider</button>
+
+  <script>
+    // Liste des réponses possibles (bonnes ou mauvaises, issues d'autres questions)
+    const allAnswers = [
+      "Miroslav Klose", "Pelé", "Ronaldo", "Lionel Messi", "Zinédine Zidane",
+      "Cristiano Ronaldo", "Just Fontaine", "Diego Maradona", "Kylian Mbappé"
+      // ... ajoute autant de réponses que tu veux
+    ];
+
+    const input = document.getElementById('quiz-input');
+    const suggestions = document.getElementById('suggestions');
+    const validateBtn = document.getElementById('validate');
+    let currentSelection = -1;
+
+    input.addEventListener('input', function() {
+      const value = input.value.trim().toLowerCase();
+      suggestions.innerHTML = '';
+      currentSelection = -1;
+      if (!value) {
+        suggestions.style.display = 'none';
+        validateBtn.disabled = true;
+        return;
+      }
+      const filtered = allAnswers.filter(ans => ans.toLowerCase().includes(value));
+      if (filtered.length === 0) {
+        suggestions.style.display = 'none';
+        validateBtn.disabled = true;
+        return;
+      }
+      suggestions.style.display = 'block';
+      filtered.forEach((ans, idx) => {
+        const li = document.createElement('li');
+        li.textContent = ans;
+        li.onclick = () => {
+          input.value = ans;
+          suggestions.style.display = 'none';
+          validateBtn.disabled = false;
+        };
+        suggestions.appendChild(li);
+      });
+      // Désactive tant qu'une suggestion n'est pas exactement sélectionnée
+      validateBtn.disabled = !filtered.includes(input.value);
+    });
+
+    // Navigation clavier dans la liste
+    input.addEventListener('keydown', function(e) {
+      const items = suggestions.querySelectorAll('li');
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        currentSelection = (currentSelection + 1) % items.length;
+        updateSelection(items);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        currentSelection = (currentSelection - 1 + items.length) % items.length;
+        updateSelection(items);
+      } else if (e.key === 'Enter' && currentSelection > -1) {
+        e.preventDefault();
+        items[currentSelection].click();
+      }
+    });
+
+    function updateSelection(items) {
+      items.forEach((li, idx) => {
+        li.classList.toggle('selected', idx === currentSelection);
+      });
+    }
+
+    input.addEventListener('blur', () => {
+      setTimeout(() => suggestions.style.display = 'none', 100);
+    });
+
+    input.addEventListener('focus', () => {
+      if (input.value.trim()) input.dispatchEvent(new Event('input'));
+    });
+
+    // Empêche la validation si la réponse n'est pas exactement dans la liste
+    input.addEventListener('input', () => {
+      validateBtn.disabled = !allAnswers.includes(input.value);
+    });
+
+    // Validation
+    validateBtn.addEventListener('click', () => {
+      alert("Tu as choisi : " + input.value);
+    });
+  </script>
+</body>
+</html>

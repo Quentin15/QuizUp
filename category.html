@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>QuizUp - Catégorie</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="images/quizup.webp">
+
+  <!-- Scripts -->
+  <script src="js/utils.js" defer></script>
+  <script src="js/showQuizPresentation.js" defer></script>
+  <script src="js/quizzes-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <script src="js/nav.js"></script>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="main-category">
+
+    <!-- Bouton retour -->
+    <button id="back-btn" class="back-button">
+      ← Retour
+    </button>
+
+    <!-- Présentation quiz -->
+    <section id="quiz-presentation"></section>
+
+  </main>
+
+  <!-- JS Navigation -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const nav = document.getElementById("myTopnav");
+      const toggleBtn = document.getElementById("menu-toggle");
+      const backBtn = document.getElementById("back-btn");
+
+      // Toggle menu responsive
+      toggleBtn.addEventListener("click", () => {
+        nav.classList.toggle("responsive");
+      });
+
+      // Bouton retour intelligent
+      backBtn.addEventListener("click", () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "categories.html";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
