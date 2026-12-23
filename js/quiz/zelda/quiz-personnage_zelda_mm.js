@@ -191,31 +191,13 @@ const data = [
 const baseUrl = 'https://cdn.wikimg.net/'
 const nextBaseUrl = '/zeldawiki/images/'
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.personnage_zelda_mm = {
-    name: "Trouver le personnage de Zelda Majora's Mask",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.personnage_zelda_mm._personnageList) {
-            window.allQuizzes.personnage_zelda_mm._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.personnage_zelda_mm._personnageList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "peuple": return "Qui sont-ils ?";
-                            case "personnage": return "Qui est-ce ?";
-                            case "ennemi": return "Qui est cet ennemi ?";
-                            default: return "Qui est-ce ?";
-                        }
-                    },
-                getCorrectAnswer: personnage => personnage.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getImage: personnage => (`${baseUrl}${personnage.lang}${nextBaseUrl}${personnage.image}`)
-            }
-        );
-    }
-};
-
+registerImageQuiz("personnage_zelda_mm", {
+  name: "Trouver le personnage de Zelda Majora's Mask",
+  items: data,
+  questionsByType: {
+    peuple: "Qui sont-ils ?",
+    personnage: "Qui est-ce ?",
+    ennemi: "Qui est cet ennemi ?"
+  },
+  getImage: (personnage) => `${baseUrl}${personnage.lang}${nextBaseUrl}${personnage.image}`
+});

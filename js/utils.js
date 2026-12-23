@@ -383,3 +383,88 @@ async function getImageArtisteItunes(artistName, country = "FR") {
     }
     return null;
 }
+
+function registerImageQuiz(id, {
+  name,
+  layout = "tgd-img",
+  question,
+  questionsByType = {},
+  defaultQuestion = "Qui est-ce ?",
+  items,
+  resolveItem,
+  getImage = (item) => item.image
+}) {
+  window.allQuizzes = window.allQuizzes || {};
+  window.allQuizzes[id] = {
+    name,
+    layout,
+    async generateQuizQuestions() {
+      if (!this._data) {
+        if (resolveItem) {
+          const results = await Promise.all(
+            items.map(async (item) => {
+              const res = await resolveItem(item);
+              if (!res) {
+                console.warn("Image non trouvée :", item.fr || item.nom, item.en ? `(${item.en})` : "");
+              }
+              return res;
+            })
+          );
+          this._data = results.filter(Boolean);
+        } else {
+          this._data = items;
+        }
+      }
+
+      window.quizQuestions = generateQuiz(this._data, {
+        getQuestion: (item) =>
+          item.question || question || questionsByType[item.type] || defaultQuestion,
+        getCorrectAnswer: (item) => item.nom,
+        getWrongPool: (list, current) =>
+          list
+            .filter(
+              (i) =>
+                (!current.type || i.type === current.type) &&
+                i.nom !== current.nom &&
+                !(current.excluded || []).includes(i.nom)
+            )
+            .map((i) => i.nom),
+        getImage
+      });
+    }
+  };
+}
+
+function registerMusicQuiz(id, {
+  name,
+  baseUrl,
+  items,
+  questionsByType = {},
+  defaultQuestion,
+  defaultDuration = 20
+}) {
+  window.allQuizzes = window.allQuizzes || {};
+  window.allQuizzes[id] = {
+    name,
+    async generateQuizQuestions() {
+      window.quizQuestions = generateQuiz(items, {
+        getQuestion: (item) =>
+          item.question || questionsByType[item.type] || defaultQuestion,
+        getCorrectAnswer: (item) => item.nom,
+        getWrongPool: (list, item) =>
+          list
+            .filter((i) => i.type === item.type && i.nom !== item.nom)
+            .map((i) => i.nom),
+        getMusic: (item) =>
+          item.music
+            ? {
+                url: `${baseUrl}${item.music}`,
+                start: item.start || 0,
+                duree: item.duree || defaultDuration
+              }
+            : null,
+        getPartition: (item) => item.partition || null
+      });
+    }
+  };
+}

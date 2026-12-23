@@ -15,7 +15,7 @@ const data = [
 {type: "evenement", nom: "Cérémonie annuelle des Korogus", music: "peapyxqp/1-63.%20Ceremony%20in%20the%20Woods.mp3"},
 {type: "evenement", nom: "Discussion avec Lion Rouge", music: "xwsyqiso/1-27.%20Rendezvous%20with%20the%20Ship%203.mp3"},
 {type: "evenement", nom: "Discussion avec le Vénérable Arbre Mojo", music: "tlyjytvw/1-59.%20The%20Deku%20Tree%20and%20the%20Koroks.mp3"},
-{type: "evenement", nom: "Démo du jeu", music: "cigjchea/2-60.%20Game%20Demo.mp3"},
+{type: "evenement", nom: "Démo du jeu", music: "cigjchea/2-60.%20Game%20Demo.mp3", start:47},
 {type: "evenement", nom: "Départ de l'Île de l'Aurore", music: "ubxiytxh/1-17.%20Departure.mp3"},
 {type: "evenement", nom: "Entraînement à l'Épée", music: "bilifegs/1-07.%20Fencing%20Instruction.mp3"},
 {type: "evenement", nom: "Escalade de la Tour de la Forteresse Maudite", music: "htwdarjs/2-10.%20The%20Tower%20of%20Forsaken%20Fortress.mp3"},
@@ -85,34 +85,9 @@ const data = [
 
 const baseUrl = 'https://nu.vgmtreasurechest.com/soundtracks/legend-of-zelda-takt-of-wind-original-sound-tracks/'
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_zelda_ww = {
-    name: "Musiques de Zelda The Wind Waker",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_zelda_ww._musicList) {
-            window.allQuizzes.musique_zelda_ww._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_zelda_ww._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "personnage": return "Qui a cette musique pour thème ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            case "lieu": return "Où peut-on entendre cette musique ?";
-                            case "melodie": return "Quelle est cette mélodie ?"
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null, getPartition: item => item.partition || null
-            }
-        );
-    }
-};
+registerZeldaMusicQuiz(
+  "ww",
+  "Wind Waker",
+  baseUrl,
+  data
+);

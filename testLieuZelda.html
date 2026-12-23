@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Test Galerie - Lieux d'Ocarina of Time</title>
+  <title>Test Galerie - Lieux d'Ocarina of Time (Base Zelda Wiki EN)</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -39,6 +39,12 @@
     }
     .toolbar button:hover {
       background: #4f46e5;
+    }
+    .toolbar button.btn-export {
+      background: #16a34a;
+    }
+    .toolbar button.btn-export:hover {
+      background: #15803d;
     }
     .container {
       display: flex;
@@ -98,10 +104,41 @@
       word-break: break-word;
       margin-bottom: 6px;
     }
-    .card a.wiki-link {
+    .card .source-badge {
+      font-size: 0.72em;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      background: #eef0ff;
+      color: #4f46e5;
+    }
+    .card .source-badge.fandom {
+      background: #fff3e0;
+      color: #e65100;
+    }
+    .card .links {
+      display: flex;
+      gap: 10px;
       font-size: 0.8em;
+      margin-bottom: 8px;
+    }
+    .card a.wiki-link {
       color: #1976d2;
       text-decoration: underline;
+    }
+    .card button.btn-inspect {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.78em;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .card button.btn-inspect:hover {
+      background: #e2e8f0;
     }
     .card.selected {
       background: #ffb74d !important;
@@ -117,70 +154,283 @@
       margin-bottom: 16px;
       color: #4f46e5;
     }
+
+    /* Modale d'inspection */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: white;
+      border-radius: 12px;
+      max-width: 1000px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.15em;
+    }
+    .modal-close {
+      border: none;
+      background: #ef4444;
+      color: white;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+    }
+    .modal-info {
+      font-size: 0.9em;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+    .inspect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .inspect-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+      background: #f8fafc;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .inspect-item.excluded {
+      opacity: 0.75;
+      border-style: dashed;
+      background: #fef2f2;
+    }
+    .inspect-item img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #e2e8f0;
+    }
+    .inspect-index {
+      display: inline-block;
+      background: #4f46e5;
+      color: white;
+      font-weight: bold;
+      font-size: 0.8em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .inspect-item.excluded .inspect-index {
+      background: #dc2626;
+    }
+    .inspect-title {
+      font-size: 0.72em;
+      color: #475569;
+      word-break: break-word;
+    }
+    .btn-copy-file {
+      margin-top: auto;
+      padding: 4px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 0.74em;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-copy-file:hover {
+      background: #e2e8f0;
+    }
   </style>
 </head>
 <body>
   <h1>Galerie Test — Lieux d'Ocarina of Time</h1>
   <p class="subtitle">
-    Clique sur une carte pour la marquer en <strong>orange</strong> (à corriger).
-    Les cartes sans image sont en orange dès le départ.
+    Base par défaut : <strong>Zelda Wiki (EN)</strong>. Clique sur une carte pour la marquer en <strong>orange</strong>,
+    ou sur <strong>Voir les images</strong> pour copier un <code>fileName</code> exact.
   </p>
 
   <div class="toolbar">
     <button id="btn-copy">Copier les lieux sélectionnés (orange)</button>
+    <button id="btn-export-js" class="btn-export">Copier const LIEUX_OOT (URLs figées)</button>
   </div>
-  <div id="status">Chargement des images depuis Zelda Wiki...</div>
+  <div id="status">Chargement de LIEUX_OOT...</div>
   <div class="container" id="zelda-container"></div>
 
+  <!-- Modale pour voir toutes les images -->
+  <div class="modal-backdrop" id="inspect-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Images disponibles</h2>
+        <button class="modal-close" id="modal-close">Fermer</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info" id="modal-info">Chargement...</div>
+        <div class="inspect-grid" id="inspect-grid"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const lieuxOOT = [
-      { fr: "Forêt Kokiri", en: "Kokiri Forest" },
+    const API_WIKI_EN = "https://zeldawiki.wiki/w/api.php";
+    const API_FANDOM_FR = "https://zelda.fandom.com/fr/api.php";
+    const EXCLUDE_REGEX = /(\b|_)(map|carte|icon|icône|sprite|logo|artwork|concept|render|model|modèle|remake|hd|badge|thumb|key|tp|ww|mm|botw|totk|alttp|ss)(\b|_)/i;
+
+    /**
+     * Propriétés utilisées :
+     *   - fr       : Nom affiché dans le quiz (obligatoire)
+     *   - en       : Titre de la page Zelda Wiki EN
+     *   - fileName : Nom exact du fichier (Zelda Wiki EN par défaut, ou Fandom FR si source: "fandom")
+     *   - source   : "fandom" pour forcer la recherche sur Fandom FR
+     */
+    const LIEUX_OOT = [
+      { fr: "Apothicaire", en: "Medicine Shop" },
+      { fr: "Arbre Mojo", en: "Inside the Deku Tree" },
+      { fr: "Bazar", en: "Bazaar" },
       { fr: "Bois Perdus", en: "Lost Woods" },
       { fr: "Bosquet Sacré", en: "Sacred Forest Meadow" },
-      { fr: "Plaine d'Hyrule", en: "Hyrule Field" },
-      { fr: "Place du Marché", en: "Market" },
-      { fr: "Château d'Hyrule", en: "Hyrule Castle" },
-      { fr: "Village Cocorico", en: "Kakariko Village" },
-      { fr: "Cimetière", en: "Kakariko Graveyard" },
-      { fr: "Mont du Péril", en: "Death Mountain Trail" },
-      { fr: "Village Goron", en: "Goron City" },
-      { fr: "Fleuve Zora", en: "Zora's River" },
-      { fr: "Domaine Zora", en: "Zora's Domain" },
-      { fr: "Fontaine Zora", en: "Zora's Fountain" },
-      { fr: "Lac Hylia", en: "Lake Hylia" },
-      { fr: "Ranch Lon Lon", en: "Lon Lon Ranch" },
-      { fr: "Vallée Gerudo", en: "Gerudo Valley" },
-      { fr: "Forteresse Gerudo", en: "Gerudo Fortress" },
-      { fr: "Désert Hanté", en: "Haunted Wasteland" },
-      { fr: "Colosse du Désert", en: "Desert Colossus" },
-      { fr: "Temple de l'Esprit", en: "Spirit Temple" },
-      { fr: "Temple de la Forêt", en: "Forest Temple" },
-      { fr: "Temple du Feu", en: "Fire Temple" },
-      { fr: "Temple de l'Eau", en: "Water Temple" },
-      { fr: "Temple de l'Ombre", en: "Shadow Temple", gameTag: "OoT3D" },
-      { fr: "Temple du Temps", en: "Temple of Time", fileMatch: "interior" },
-      { fr: "Arbre Mojo", en: "Inside the Deku Tree" },
-      { fr: "Caverne Dodongo", en: "Dodongo's Cavern" },
-      { fr: "Ventre de Jabu-Jabu", en: "Inside Jabu-Jabu's Belly" },
-      { fr: "Caverne Polaire", en: "Ice Cavern" },
-      { fr: "Puits de Cocorico", en: "Bottom of the Well" },
-      { fr: "Château de Ganon", en: "Ganon's Castle" },
-      { fr: "Tombe d'Igor", en: "Unknown" },
+      { fr: "Boutique de Granny", en: "Granny's Cauldron" },
+      { fr: "Boutique de Missiles Teigneux", fileName: "Bombchushop.jpg", source: "fandom" },
+      { fr: "Boutique Goron", en: "Goron Shop" },
       { fr: "Boutique Kokiri", en: "Kokiri Shop" },
       { fr: "Boutique Zora", en: "Zora Shop" },
-      { fr: "Boutique Goron", en: "Goron Shop" },
-      { fr: "Boutique de potions", en: "Potion Shop" },
-      { fr: "Bazar", en: "Bazaar" },
-      { fr: "Sanctuaire des Sages", en: "Chamber of Sages"},
-      { fr: "Fontaine Royale des Fées", en: "Great Fairy's Fountain"},
-      { fr: "Gymnase Gerudo", en: "Gerudo Training Ground"}
+      { fr: "Bowling Teigneux", en: "Bombchu Bowling Alley" },
+      { fr: "Cabane d'Igor", fileName: "Gravekeeper's_Hut.png" },
+      { fr: "Caverne Dodongo", en: "Dodongo's Cavern" },
+      { fr: "Caverne Polaire", en: "Ice Cavern" },
+      { fr: "Chasse aux Trésors", en: "Treasure Chest Shop" },
+      { fr: "Château d'Hyrule", en: "Hyrule Castle" },
+      { fr: "Château de Ganon", en: "Ganon's Castle" },
+      { fr: "Chemin du Péril", en: "Death Mountain Trail" },
+      { fr: "Cimetière", en: "Kakariko Graveyard" },
+      { fr: "Colosse du Désert", en: "Desert Colossus" },
+      { fr: "Cour du château", en: "Castle Courtyard" },
+      { fr: "Cratère du Péril", en: "Death Mountain Crater" },
+      { fr: "Désert Hanté", en: "Haunted Wasteland" },
+      { fr: "Domaine Zora", en: "Zora's Domain" },
+      { fr: "Étang", en: "Fishing Pond" },
+      { fr: "Foire aux Masques", en: "Happy Mask Shop" },
+      { fr: "Fontaine de la Grande Fée", en: "Great Fairy Fountain" },
+      { fr: "Fontaine Zora", en: "Zora's Fountain" },
+      { fr: "Forêt Kokiri", en: "Kokiri Forest" },
+      { fr: "Forteresse Gerudo", en: "Gerudo Fortress" },
+      { fr: "Gymnase Gerudo", en: "Gerudo Training Ground" },
+      { fr: "Laboratoire du Lac", fileName: "Lakesidelaboratoryinside.jpg" },
+      { fr: "Lac Hylia", en: "Lake Hylia" },
+      { fr: "Maison d'Impa", fileName: "Impa's_House_Interior.png" },
+      { fr: "Maison de Link", source: "fandom", fileName: "Intérieur_maison_link_oot.jpg" },
+      { fr: "Maison de Saria", fileName: "OoT_Saria's_House_Interior.png" },
+      { fr: "Maison des Frères Je-Sais-Tout", fileName: "OoT_House_of_the_Know-It-All_Brothers_Interior.png" },
+      { fr: "Maison des Jumelles", fileName: "OoT_House_of_the_Twins_Interior.png" },
+      { fr: "Maison des Skulltulas", en: "House of Skulltula" },
+      { fr: "Maison du Grand Mido", fileName: "OoT_House_of_the_Great_Mido_Interior.png" },
+      { fr: "Moulin", en: "Kakariko Windmill" },
+      { fr: "Place du Marché", fileName: "OoT Market.png" },
+      { fr: "Plaine d'Hyrule", en: "Hyrule Field" },
+      { fr: "Puits", en: "Bottom of the Well" },
+      { fr: "Ranch Lon Lon", en: "Lon Lon Ranch" },
+      { fr: "Repaire des voleuses", en: "Thieves' Hideout" },
+      { fr: "Rivière Zora", en: "Zora's River" },
+      { fr: "Ruelle", en: "Back Alley" },
+      { fr: "Sanctuaire des Sages", en: "Chamber of Sages" },
+      { fr: "Stand de Tir", en: "Shooting Gallery" },
+      { fr: "Temple de l'Eau", en: "Water Temple" },
+      { fr: "Temple de l'Esprit", en: "Spirit Temple" },
+      { fr: "Temple de l'Ombre", fileName: "Temple_de_l'Ombre_Intérieur_OOT.jpg", source: "fandom" },
+      { fr: "Temple de la Forêt", en: "Forest Temple" },
+      { fr: "Temple du Feu", en: "Fire Temple" },
+      { fr: "Temple du Temps", en: "Temple of Time", fileName: "OoT_Temple_of_Time_Interior.png" },
+      { fr: "Théâtre Sylvestre", en: "Forest Stage" },
+      { fr: "Tombe d'Igor", en: "Dampé's Grave" },
+      { fr: "Tombe Royale", en: "Royal Family's Tomb" },
+      { fr: "Tour de Ganon", en: "Ganon's Tower", source: "fandom", fileName: "Tour_Ganon_OoT.png" },
+      { fr: "Vallée Gerudo", en: "Gerudo Valley" },
+      { fr: "Ventre de Jabu-Jabu", en: "Inside Jabu-Jabu's Belly" },
+      { fr: "Village Cocorico", en: "Kakariko Village" },
+      { fr: "Village Goron", en: "Goron City" }
     ];
 
-    async function getImageZeldaWikiEN(nomFR, titreEN, gameTag = "OoT", fileMatch = "") {
-      const base = "https://zeldawiki.wiki/w/api.php";
-      const excludeRegex = /(\b|_)(map|icon|sprite|logo|artwork|concept|render|model|remake|hd|ss|botw|totk|alttp|tp|ww|mm|badge|thumb|key)(\b|_)/i;
-      const tagStrictRegex = new RegExp(`^File:${gameTag}[_\\s]`, "i");
-      const tagAltRegex = new RegExp(`^File:${gameTag === "OoT3D" ? "OoT" : `${gameTag}3D`}[_\\s]`, "i");
+    function stripFilePrefix(title) {
+      return (title || "").replace(/^(Fichier|File):/i, "").trim();
+    }
+
+    async function getImageByFileName(apiBase, fileName, sourceLabel) {
+      if (!fileName) return null;
+      const prefix = apiBase === API_FANDOM_FR ? "Fichier:" : "File:";
+      const fileTitle = /^(Fichier|File):/i.test(fileName) ? fileName : `${prefix}${fileName}`;
+      try {
+        const url =
+          `${apiBase}?action=query&format=json&origin=*` +
+          `&prop=imageinfo&iiprop=url&titles=${encodeURIComponent(fileTitle)}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        const filePage = Object.values(data.query?.pages || {})[0];
+        const imgUrl = filePage?.imageinfo?.[0]?.url || null;
+        return imgUrl
+          ? { image: imgUrl, fileTitle: filePage.title || fileTitle, source: sourceLabel }
+          : null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function getImagePool(apiBase, pageTitle) {
+      const url =
+        `${apiBase}?action=query&format=json&origin=*` +
+        `&prop=images&imlimit=500&redirects=1&titles=${encodeURIComponent(pageTitle)}`;
+      const resp = await fetch(url);
+      const data = await resp.json();
+      const page = Object.values(data.query?.pages || {})[0];
+      const images = page?.images || [];
+
+      const validImages = [];
+      const excludedImages = [];
+      for (const img of images) {
+        if (!/\.(png|jpe?g|webp)$/i.test(img.title)) continue;
+        if (EXCLUDE_REGEX.test(img.title)) excludedImages.push(img);
+        else validImages.push(img);
+      }
+
+      if (apiBase === API_WIKI_EN) {
+        const isOoT = (t) => /^File:OoT(3D)?[_\s]/i.test(t);
+        validImages.sort((a, b) => Number(isOoT(b.title)) - Number(isOoT(a.title)));
+      }
+
+      return { validImages, excludedImages };
+    }
+
+    async function getImageZeldaWikiEN(titreEN) {
+      if (!titreEN) return null;
+      const tagOoT = /^File:OoT[_\s]/i;
+      const tagOoT3D = /^File:OoT3D[_\s]/i;
 
       const placeWords = titreEN
         .toLowerCase()
@@ -189,102 +439,167 @@
         .split(/\s+/)
         .filter((w) => w.length > 2 && !["the", "inside", "bottom"].includes(w));
 
-      const matchesPlaceName = (title) => {
-        const lower = title.toLowerCase();
-        return placeWords.some((w) => lower.includes(w));
-      };
+      const matchesPlaceName = (title) =>
+        placeWords.some((w) => title.toLowerCase().includes(w));
 
       try {
-        const listUrl =
-          `${base}?action=query&format=json&origin=*` +
-          `&prop=images&imlimit=500&redirects=1&titles=${encodeURIComponent(titreEN)}`;
-        const listResp = await fetch(listUrl);
-        const listData = await listResp.json();
-        const page = Object.values(listData.query?.pages || {})[0];
-        const images = page?.images || [];
+        const { validImages } = await getImagePool(API_WIKI_EN, titreEN);
+        const candidate =
+          validImages.find((img) => tagOoT.test(img.title) && matchesPlaceName(img.title)) ||
+          validImages.find((img) => tagOoT3D.test(img.title) && matchesPlaceName(img.title)) ||
+          validImages.find((img) => tagOoT.test(img.title)) ||
+          validImages.find((img) => tagOoT3D.test(img.title)) ||
+          validImages[0];
 
-        const isValid = (title) =>
-          /\.(png|jpe?g|webp)$/i.test(title) && !excludeRegex.test(title);
+        if (!candidate) return null;
+        return await getImageByFileName(API_WIKI_EN, candidate.title, "Zelda Wiki EN");
+      } catch {
+        return null;
+      }
+    }
 
-        let candidate = null;
+    async function resolveLieu(lieu) {
+      const useFandom = lieu.source === "fandom";
 
-        // P0 : mot-clé spécifique demandé (ex: "interior")
-        if (fileMatch) {
-          const matchRegex = new RegExp(fileMatch, "i");
-          candidate =
-            images.find((img) => tagStrictRegex.test(img.title) && isValid(img.title) && matchRegex.test(img.title)) ||
-            images.find((img) => tagAltRegex.test(img.title) && isValid(img.title) && matchRegex.test(img.title));
+      // 1. Fichier exact
+      if (lieu.fileName) {
+        const resFile = await getImageByFileName(
+          useFandom ? API_FANDOM_FR : API_WIKI_EN,
+          lieu.fileName,
+          useFandom ? "Fandom FR" : "Zelda Wiki EN"
+        );
+        if (resFile) return { ...lieu, ...resFile };
+      }
+
+      // 2. Recherche sur Zelda Wiki EN
+      if (lieu.en && !useFandom) {
+        const resEN = await getImageZeldaWikiEN(lieu.en);
+        if (resEN) return { ...lieu, ...resEN };
+      }
+
+      return { ...lieu, image: null, fileTitle: null, source: null };
+    }
+
+    function createCopyFileButton(rawTitle) {
+      const cleanName = stripFilePrefix(rawTitle);
+      const btn = document.createElement("button");
+      btn.className = "btn-copy-file";
+      btn.textContent = "Copier fileName";
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navigator.clipboard.writeText(`fileName: "${cleanName}"`);
+        btn.textContent = "Copié !";
+        setTimeout(() => { btn.textContent = "Copier fileName"; }, 1200);
+      });
+      return btn;
+    }
+
+    async function openInspectModal(lieu) {
+      const modal = document.getElementById("inspect-modal");
+      const titleEl = document.getElementById("modal-title");
+      const infoEl = document.getElementById("modal-info");
+      const gridEl = document.getElementById("inspect-grid");
+
+      const useEN = !!lieu.en && lieu.source !== "fandom";
+      const apiBase = useEN ? API_WIKI_EN : API_FANDOM_FR;
+      const pageTitle = useEN ? lieu.en : lieu.fr;
+      const sourceName = useEN ? "Zelda Wiki EN" : "Fandom FR";
+
+      titleEl.textContent = `${lieu.fr} — ${sourceName} : ${pageTitle}`;
+      infoEl.textContent = "Chargement de la liste des images...";
+      gridEl.innerHTML = "";
+      modal.classList.add("open");
+
+      try {
+        const { validImages, excludedImages } = await getImagePool(apiBase, pageTitle);
+        const allItems = [...validImages, ...excludedImages];
+
+        if (allItems.length === 0) {
+          infoEl.textContent = `Aucune image trouvée sur ${sourceName}.`;
+          return;
         }
 
-        // P1 : tag demandé (OoT ou OoT3D) + nom du lieu
-        if (!candidate) {
-          candidate = images.find(
-            (img) => tagStrictRegex.test(img.title) && isValid(img.title) && matchesPlaceName(img.title)
-          );
-        }
-        // P2 : tag alternatif + nom du lieu
-        if (!candidate) {
-          candidate = images.find(
-            (img) => tagAltRegex.test(img.title) && isValid(img.title) && matchesPlaceName(img.title)
-          );
-        }
-        // P3 : tag demandé valide quelconque
-        if (!candidate) {
-          candidate = images.find((img) => tagStrictRegex.test(img.title) && isValid(img.title));
-        }
-        // P4 : tag alternatif valide quelconque
-        if (!candidate) {
-          candidate = images.find((img) => tagAltRegex.test(img.title) && isValid(img.title));
+        infoEl.textContent =
+          `${validImages.length} image(s) valides sur ${sourceName}` +
+          (excludedImages.length ? ` (+ ${excludedImages.length} filtrée(s) en rouge).` : ".");
+
+        const titles = allItems.map((img) => img.title);
+        const urlMap = {};
+        for (let i = 0; i < titles.length; i += 50) {
+          const chunk = titles.slice(i, i + 50);
+          const infoUrl =
+            `${apiBase}?action=query&format=json&origin=*` +
+            `&prop=imageinfo&iiprop=url&titles=${encodeURIComponent(chunk.join("|"))}`;
+          const infoResp = await fetch(infoUrl);
+          const infoData = await infoResp.json();
+          Object.values(infoData.query?.pages || {}).forEach((p) => {
+            if (p.imageinfo?.[0]?.url) urlMap[p.title] = p.imageinfo[0].url;
+          });
         }
 
-        if (!candidate) return { nom: nomFR, en: titreEN, image: null, fileTitle: null };
+        const renderItem = (imgObj, badgeText, excluded = false) => {
+          const item = document.createElement("div");
+          item.className = "inspect-item" + (excluded ? " excluded" : "");
+          if (urlMap[imgObj.title]) {
+            const img = document.createElement("img");
+            img.src = urlMap[imgObj.title];
+            img.alt = imgObj.title;
+            item.appendChild(img);
+          }
+          const badge = document.createElement("div");
+          badge.className = "inspect-index";
+          badge.textContent = badgeText;
+          item.appendChild(badge);
 
-        const infoUrl =
-          `${base}?action=query&format=json&origin=*` +
-          `&prop=imageinfo&iiprop=url&titles=${encodeURIComponent(candidate.title)}`;
-        const infoResp = await fetch(infoUrl);
-        const infoData = await infoResp.json();
-        const filePage = Object.values(infoData.query?.pages || {})[0];
-        const imgUrl = filePage?.imageinfo?.[0]?.url || null;
+          const label = document.createElement("div");
+          label.className = "inspect-title";
+          label.textContent = imgObj.title;
+          item.appendChild(label);
 
-        return { nom: nomFR, en: titreEN, image: imgUrl, fileTitle: candidate.title };
+          item.appendChild(createCopyFileButton(imgObj.title));
+          gridEl.appendChild(item);
+        };
+
+        validImages.forEach((imgObj) => {
+          const isOoT = /^File:OoT(3D)?[_\s]/i.test(imgObj.title);
+          renderItem(imgObj, isOoT ? "OoT" : "valide", false);
+        });
+        excludedImages.forEach((imgObj) => renderItem(imgObj, "filtrée", true));
       } catch (e) {
-        return { nom: nomFR, en: titreEN, image: null, fileTitle: null };
+        infoEl.textContent = "Erreur lors de la récupération des images.";
+        console.error(e);
       }
     }
 
     async function init() {
       const container = document.getElementById("zelda-container");
       const status = document.getElementById("status");
+      const modal = document.getElementById("inspect-modal");
 
-      const results = await Promise.all(
-        lieuxOOT.map((lieu) => {
-          if (lieu.image) {
-            return Promise.resolve({
-              nom: lieu.fr,
-              en: lieu.en,
-              image: lieu.image,
-              fileTitle: "Image manuelle"
-            });
-          }
-          return getImageZeldaWikiEN(lieu.fr, lieu.en, lieu.gameTag || "OoT", lieu.fileMatch || "");
-        })
-      );
+      document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-      let foundCount = 0;
+      const sorted = [...LIEUX_OOT].sort((a, b) => a.fr.localeCompare(b.fr, "fr"));
+      const results = await Promise.all(sorted.map(resolveLieu));
+
+      let foundEN = 0, foundFR = 0;
 
       results.forEach((objet) => {
         const card = document.createElement("div");
         card.className = "card";
-        card.dataset.nom = objet.nom;
-        card.dataset.en = objet.en;
+        card.dataset.nom = objet.fr;
+        card.dataset.en = objet.en || "";
+        card.dataset.image = objet.image || "";
+        card.dataset.fileName = stripFilePrefix(objet.fileTitle);
 
         if (objet.image) {
-          foundCount++;
+          if (objet.source === "Zelda Wiki EN") foundEN++;
+          else foundFR++;
+
           card.classList.add("good");
           const img = document.createElement("img");
           img.src = objet.image;
-          img.alt = objet.nom;
+          img.alt = objet.fr;
           card.appendChild(img);
         } else {
           card.classList.add("selected");
@@ -296,38 +611,83 @@
 
         const name = document.createElement("div");
         name.className = "name";
-        name.textContent = objet.nom;
+        name.textContent = objet.fr;
         card.appendChild(name);
+
+        if (objet.source) {
+          const badge = document.createElement("span");
+          badge.className = "source-badge" + (objet.source === "Fandom FR" ? " fandom" : "");
+          badge.textContent = objet.source;
+          card.appendChild(badge);
+        }
 
         const meta = document.createElement("div");
         meta.className = "meta";
-        meta.textContent = objet.fileTitle ? objet.fileTitle : `Page EN : ${objet.en}`;
+        meta.textContent = objet.fileTitle || objet.en || objet.fr;
         card.appendChild(meta);
 
-        const link = document.createElement("a");
-        link.className = "wiki-link";
-        link.href = `https://zeldawiki.wiki/wiki/${encodeURIComponent(objet.en)}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Voir sur Zelda Wiki";
-        link.addEventListener("click", (e) => e.stopPropagation());
-        card.appendChild(link);
+        const links = document.createElement("div");
+        links.className = "links";
 
-        card.addEventListener("click", () => {
-          card.classList.toggle("selected");
+        if (objet.en) {
+          const linkEN = document.createElement("a");
+          linkEN.className = "wiki-link";
+          linkEN.href = `https://zeldawiki.wiki/wiki/${encodeURIComponent(objet.en)}`;
+          linkEN.target = "_blank";
+          linkEN.rel = "noopener noreferrer";
+          linkEN.textContent = "Wiki EN";
+          linkEN.addEventListener("click", (e) => e.stopPropagation());
+          links.appendChild(linkEN);
+        }
+
+        const linkFR = document.createElement("a");
+        linkFR.className = "wiki-link";
+        linkFR.href = `https://zelda.fandom.com/fr/wiki/${encodeURIComponent(objet.fr)}`;
+        linkFR.target = "_blank";
+        linkFR.rel = "noopener noreferrer";
+        linkFR.textContent = "Fandom FR";
+        linkFR.addEventListener("click", (e) => e.stopPropagation());
+        links.appendChild(linkFR);
+
+        card.appendChild(links);
+
+        const inspectBtn = document.createElement("button");
+        inspectBtn.className = "btn-inspect";
+        inspectBtn.textContent = "Voir les images";
+        inspectBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openInspectModal(objet);
         });
+        card.appendChild(inspectBtn);
 
+        card.addEventListener("click", () => card.classList.toggle("selected"));
         container.appendChild(card);
       });
 
-      status.textContent = `${foundCount} / ${results.length} images trouvées automatiquement.`;
+      status.textContent =
+        `${foundEN + foundFR} / ${results.length} images résolues ` +
+        `(${foundEN} Wiki EN, ${foundFR} Fandom FR).`;
 
       document.getElementById("btn-copy").addEventListener("click", () => {
         const selected = [...document.querySelectorAll(".card.selected")]
-          .map((c) => `${c.dataset.nom} (${c.dataset.en})`)
+          .map((c) => c.dataset.nom)
           .join("\n");
         navigator.clipboard.writeText(selected || "Aucun lieu sélectionné");
         alert(selected ? "Liste copiée dans le presse-papiers !" : "Aucun lieu sélectionné.");
+      });
+
+      document.getElementById("btn-export-js").addEventListener("click", () => {
+        const validated = [...document.querySelectorAll(".card.good:not(.selected)")]
+          .map((c) => {
+            const entry = { fr: c.dataset.nom, image: c.dataset.image };
+            if (c.dataset.en) entry.en = c.dataset.en;
+            if (c.dataset.fileName) entry.fileName = c.dataset.fileName;
+            return entry;
+          });
+
+        const code = `const LIEUX_OOT = ${JSON.stringify(validated, null, 2)};\n`;
+        navigator.clipboard.writeText(code);
+        alert(`${validated.length} lieu(x) copié(s) au format const LIEUX_OOT !`);
       });
     }
 

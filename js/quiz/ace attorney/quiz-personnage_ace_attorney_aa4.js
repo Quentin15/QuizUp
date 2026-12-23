@@ -34,32 +34,4 @@ const data = [
     {nom: "M. Chapeau", image: "6/63/Mr._Hat.png"}
 ]
 
-const baseUrl = 'https://static.wikia.nocookie.net/aceattorney/images/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.personnage_ace_attorney_aa4 = {
-    name: "Trouver le personnage de Ace Attorney Apollo Justice",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.personnage_ace_attorney_aa4._personnageList) {
-            window.allQuizzes.personnage_ace_attorney_aa4._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.personnage_ace_attorney_aa4._personnageList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                    return "Qui est-ce ?";
-                    },
-                getCorrectAnswer: personnage => personnage.nom,
-                getWrongPool: (list, personnage) => {
-                    return list
-                        .map(i => i.nom)
-                        .filter(nom => nom !== personnage.nom && 
-                                      !(personnage.excluded || []).includes(nom));
-                },
-                getImage: personnage => personnage.image ? `${baseUrl}${personnage.image}` : personnage.notfound
-            }
-        );
-    }
-};
+registerAceAttorneyQuiz("aa4", "Apollo Justice", data);

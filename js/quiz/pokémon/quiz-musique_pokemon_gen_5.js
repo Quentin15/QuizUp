@@ -187,39 +187,13 @@ const data = [
 
 const baseUrl = 'https://vgmtreasurechest.com/soundtracks/pokemon-black-and-white/'
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_pokemon_gen_5 = {
-    name: "Musiques de Pokémon Noir, Blanc",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_pokemon_gen_5._musicList) {
-            window.allQuizzes.musique_pokemon_gen_5._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_pokemon_gen_5._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "personnage": return "Qui a cette musique pour thème ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            case "lieu": return "Où peut-on entendre cette musique ?";
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => {
-                    return list
-                        .map(i => i.nom)
-                        .filter(nom => nom && nom !== item.nom &&
-                            !(item.excluded || []).includes(nom)
-                        );
-                },
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null
-            }
-        );
-    }
-};
+registerMusicQuiz("musique_pokemon_gen_5", {
+  name: "Musiques de Pokémon Noir et Blanc",
+  baseUrl,
+  items: data,
+  questionsByType: {
+    personnage: "Qui a cette musique pour thème ?",
+    evenement: "À quelle occasion peut-on entendre cette musique ?",
+    lieu: "Où peut-on entendre cette musique ?"
+  }
+});

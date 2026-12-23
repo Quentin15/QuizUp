@@ -49,32 +49,4 @@ const data = [
     { nom: "Taro Tenma", image: "9/9b/Tenma_Taro.png" }
 ]
 
-const baseUrl = 'https://static.wikia.nocookie.net/aceattorney/images/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.personnage_ace_attorney_aa5 = {
-    name: "Trouver le personnage de Ace Attorney Dual Destinies",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.personnage_ace_attorney_aa5._personnageList) {
-            window.allQuizzes.personnage_ace_attorney_aa5._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.personnage_ace_attorney_aa5._personnageList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                    return "Qui est-ce ?";
-                    },
-                getCorrectAnswer: personnage => personnage.nom,
-                getWrongPool: (list, personnage) => {
-                    return list
-                        .map(i => i.nom)
-                        .filter(nom => nom !== personnage.nom && 
-                                      !(personnage.excluded || []).includes(nom));
-                },
-                getImage: personnage => personnage.image ? `${baseUrl}${personnage.image}` : personnage.notfound
-            }
-        );
-    }
-};
+registerAceAttorneyQuiz("aa5", "Dual Destinies", data);

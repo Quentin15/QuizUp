@@ -1,67 +1,73 @@
-const lieuxOOT = [
-  { fr: "Forêt Kokiri", en: "Kokiri Forest" },
+const LIEUX_OOT = [
+  { fr: "Apothicaire", en: "Medicine Shop", excluded:["Boutique de Granny", "Village Cocorico", "Place du Marché"] },
+  { fr: "Arbre Mojo", en: "Inside the Deku Tree" },
+  { fr: "Bazar", en: "Bazaar", excluded:["Village Cocorico", "Place du Marché"] },
   { fr: "Bois Perdus", en: "Lost Woods" },
   { fr: "Bosquet Sacré", en: "Sacred Forest Meadow" },
-  { fr: "Plaine d'Hyrule", en: "Hyrule Field" },
-  { fr: "Place du Marché", en: "Market" },
+  { fr: "Boutique de Granny", en: "Granny's Cauldron", excluded:["Apothicaire", "Village Cocorico"] },
+  { fr: "Boutique de Missiles Teigneux", fileName: "Bombchushop.jpg", source: "fandom", excluded:["Place du Marché"] },
+  { fr: "Boutique Goron", en: "Goron Shop", excluded:["Village Goron"] },
+  { fr: "Boutique Kokiri", en: "Kokiri Shop", excluded:["Forêt Kokiri"] },
+  { fr: "Boutique Zora", en: "Zora Shop", excluded:["Domaine Zora"] },
+  { fr: "Bowling Teigneux", en: "Bombchu Bowling Alley", excluded:["Place du Marché"] },
+  { fr: "Cabane d'Igor", fileName: "Gravekeeper's_Hut.png", excluded:["Cimetière"] },
+  { fr: "Caverne Dodongo", en: "Dodongo's Cavern" },
+  { fr: "Caverne Polaire", en: "Ice Cavern" },
+  { fr: "Chasse aux Trésors", en: "Treasure Chest Shop", excluded:["Place du Marché"] },
   { fr: "Château d'Hyrule", en: "Hyrule Castle" },
-  { fr: "Village Cocorico", en: "Kakariko Village" },
+  { fr: "Château de Ganon", en: "Ganon's Castle" },
+  { fr: "Chemin du Péril", en: "Death Mountain Trail" },
   { fr: "Cimetière", en: "Kakariko Graveyard" },
-  { fr: "Mont du Péril", en: "Death Mountain Trail" },
-  { fr: "Village Goron", en: "Goron City" },
-  { fr: "Fleuve Zora", en: "Zora's River" },
-  { fr: "Domaine Zora", en: "Zora's Domain" },
-  { fr: "Fontaine Zora", en: "Zora's Fountain" },
-  { fr: "Lac Hylia", en: "Lake Hylia" },
-  { fr: "Ranch Lon Lon", en: "Lon Lon Ranch" },
-  { fr: "Vallée Gerudo", en: "Gerudo Valley" },
-  { fr: "Forteresse Gerudo", en: "Gerudo Fortress" },
-  { fr: "Désert Hanté", en: "Haunted Wasteland" },
   { fr: "Colosse du Désert", en: "Desert Colossus" },
+  { fr: "Cour du château", en: "Castle Courtyard", excluded:["Château d'Hyrule"] },
+  { fr: "Cratère du Péril", en: "Death Mountain Crater" },
+  { fr: "Désert Hanté", en: "Haunted Wasteland" },
+  { fr: "Domaine Zora", en: "Zora's Domain" },
+  { fr: "Étang", en: "Fishing Pond", excluded:["Lac Hylia"] },
+  { fr: "Foire aux Masques", en: "Happy Mask Shop", excluded:["Place du Marché"] },
+  { fr: "Fontaine de la Grande Fée", en: "Great Fairy Fountain", excluded:["Château d'Hyrule", "Chemin du Péril", "Fontaine Zora", "Colosse du Désert", "Château de Ganon"] },
+  { fr: "Fontaine Zora", en: "Zora's Fountain" },
+  { fr: "Forêt Kokiri", en: "Kokiri Forest" },
+  { fr: "Forteresse Gerudo", en: "Gerudo Fortress" },
+  { fr: "Gymnase Gerudo", en: "Gerudo Training Ground", excluded:["Forteresse Gerudo"] },
+  { fr: "Laboratoire du Lac", fileName: "Lakesidelaboratoryinside.jpg", excluded:["Lac Hylia"] },
+  { fr: "Lac Hylia", en: "Lake Hylia" },
+  { fr: "Maison d'Impa", fileName: "Impa's_House_Interior.png", excluded:["Village Cocorico"] },
+  { fr: "Maison de Link", source: "fandom", fileName: "Intérieur_maison_link_oot.jpg", excluded:["Forêt Kokiri"] },
+  { fr: "Maison de Saria", fileName: "OoT_Saria's_House_Interior.png", excluded:["Forêt Kokiri"] },
+  { fr: "Maison des Frères Je-Sais-Tout", fileName: "OoT_House_of_the_Know-It-All_Brothers_Interior.png", excluded:["Forêt Kokiri"] },
+  { fr: "Maison des Jumelles", fileName: "OoT_House_of_the_Twins_Interior.png", excluded:["Forêt Kokiri"] },
+  { fr: "Maison des Skulltulas", en: "House of Skulltula", excluded:["Village Cocorico"] },
+  { fr: "Maison du Grand Mido", fileName: "OoT_House_of_the_Great_Mido_Interior.png", excluded:["Forêt Kokiri"] },
+  { fr: "Moulin", en: "Kakariko Windmill", excluded:["Village Cocorico"] },
+  { fr: "Place du Marché", fileName: "OoT Market.png" },
+  { fr: "Plaine d'Hyrule", en: "Hyrule Field" },
+  { fr: "Puits", en: "Bottom of the Well" },
+  { fr: "Ranch Lon Lon", en: "Lon Lon Ranch" },
+  { fr: "Repaire des voleuses", en: "Thieves' Hideout", excluded:["Forteresse Gerudo"] },
+  { fr: "Rivière Zora", en: "Zora's River" },
+  { fr: "Ruelle", en: "Back Alley", excluded:["Place du Marché"] },
+  { fr: "Sanctuaire des Sages", en: "Chamber of Sages" },
+  { fr: "Stand de Tir", en: "Shooting Gallery", excluded:["Village Cocorico", "Place du Marché"] },
+  { fr: "Temple de l'Eau", en: "Water Temple" },
   { fr: "Temple de l'Esprit", en: "Spirit Temple" },
+  { fr: "Temple de l'Ombre", fileName: "Temple_de_l'Ombre_Intérieur_OOT.jpg", source: "fandom" },
   { fr: "Temple de la Forêt", en: "Forest Temple" },
   { fr: "Temple du Feu", en: "Fire Temple" },
-  { fr: "Temple de l'Eau", en: "Water Temple" },
-  { fr: "Temple de l'Ombre", en: "Shadow Temple", gameTag: "OoT3D" },
-  { fr: "Temple du Temps", en: "Temple of Time", fileMatch: "Interior" },
-  { fr: "Arbre Mojo", en: "Inside the Deku Tree" },
-  { fr: "Caverne Dodongo", en: "Dodongo's Cavern" },
+  { fr: "Temple du Temps", en: "Temple of Time", fileName: "OoT_Temple_of_Time_Interior.png" },
+  { fr: "Théâtre Sylvestre", en: "Forest Stage", excluded:["Bois Perdus"] },
+  { fr: "Tombe d'Igor", en: "Dampé's Grave", excluded:["Cimetière"] },
+  { fr: "Tombe Royale", en: "Royal Family's Tomb", excluded:["Cimetière"] },
+  { fr: "Tour de Ganon", en: "Ganon's Tower", source: "fandom", fileName: "Tour_Ganon_OoT.png", excluded:["Château de Ganon"] },
+  { fr: "Vallée Gerudo", en: "Gerudo Valley" },
   { fr: "Ventre de Jabu-Jabu", en: "Inside Jabu-Jabu's Belly" },
-  { fr: "Caverne Polaire", en: "Ice Cavern" },
-  { fr: "Puits", en: "Bottom of the Well" },
-  { fr: "Château de Ganon", en: "Ganon's Castle" },
-  { fr: "Tombe d'Igor", en: "Unknown" },
-  { fr: "Boutique Zora", en: "Zora Shop" },
-  { fr: "Boutique Goron", en: "Goron Shop" },
-  { fr: "Boutique de potions", en: "Potion Shop" },
-  { fr: "Bazar", en: "Bazaar" }
+  { fr: "Village Cocorico", en: "Kakariko Village" },
+  { fr: "Village Goron", en: "Goron City" }
 ];
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.lieu_zelda_oot = {
+registerImageQuiz("lieu_zelda_oot", {
   name: "Lieux d'Ocarina of Time",
-  layout: "tgd-img",
-  async generateQuizQuestions() {
-    if (!window.allQuizzes.lieu_zelda_oot._data) {
-      const results = await Promise.all(
-        lieuxOOT.map(async (lieu) => {
-          if (lieu.image) return { nom: lieu.fr, image: lieu.image };
-          const res = await getImageZeldaWikiEN(lieu.fr, lieu.en, lieu.gameTag || "OoT", lieu.fileMatch || "");
-          if (!res) console.warn("Image ignorée ou non trouvée :", lieu.fr, `(${lieu.en})`);
-          return res;
-        })
-      );
-      window.allQuizzes.lieu_zelda_oot._data = results.filter(Boolean);
-    }
-
-    window.quizQuestions = generateQuiz(
-      window.allQuizzes.lieu_zelda_oot._data,
-      {
-        getQuestion: () => "Quel est ce lieu ?",
-        getCorrectAnswer: (item) => item.nom,
-        getWrongPool: (list, item) => list.map((i) => i.nom).filter((n) => n !== item.nom),
-        getImage: (item) => item.image
-      }
-    );
-  }
-};
+  question: "Quel est ce lieu ?",
+  items: LIEUX_OOT,
+  resolveItem: resolveZeldaLocationImage
+});

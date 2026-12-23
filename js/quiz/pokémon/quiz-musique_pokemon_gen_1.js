@@ -46,35 +46,15 @@ const data = [
 {type: "personnage", nom: "Scout", music: "qxrrhmpk/23.%20A%20Trainer%20Appears%20%28Boy%20Version%29.mp3"}
 ];
 
-const baseUrl = 'https://vgmtreasurechest.com/soundtracks/pokemon-red-green-blue-yellow/'
+const baseUrl = 'https://vgmtreasurechest.com/soundtracks/pokemon-red-green-blue-yellow/';
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_pokemon_gen_1 = {
-    name: "Musiques de Pokémon Rouge, Vert, Bleu, Jaune",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_pokemon_gen_1._musicList) {
-            window.allQuizzes.musique_pokemon_gen_1._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_pokemon_gen_1._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "personnage": return "Qui a cette musique pour thème ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            case "lieu": return "Où peut-on entendre cette musique ?";
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null
-            }
-        );
-    }
-};
+registerMusicQuiz("musique_pokemon_gen_1", {
+  name: "Musiques de Pokémon Rouge, Vert, Bleu et Jaune",
+  baseUrl,
+  items: data,
+  questionsByType: {
+    personnage: "Qui a cette musique pour thème ?",
+    evenement: "À quelle occasion peut-on entendre cette musique ?",
+    lieu: "Où peut-on entendre cette musique ?"
+  }
+});

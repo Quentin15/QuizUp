@@ -62,36 +62,11 @@ const data = [
 {type: "personnage", nom: "Zelda", music: "rtskuuok/26%20Zelda%27s%20Theme.mp3"}
 ];
 
-const baseUrl = 'https://lambda.vgmtreasurechest.com/soundtracks/legend-of-zelda-the-ocarina-of-time-original-sound-track-1998/'
+const baseUrl = 'https://lambda.vgmtreasurechest.com/soundtracks/legend-of-zelda-the-ocarina-of-time-original-sound-track-1998/';
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_zelda_oot = {
-    name: "Musiques de Zelda Ocarina of Time",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_zelda_oot._musicList) {
-            window.allQuizzes.musique_zelda_oot._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_zelda_oot._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "personnage": return "Qui a cette musique pour thème ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            case "lieu": return "Où peut-on entendre cette musique ?";
-                            case "melodie": return "Quelle est cette mélodie ?"
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null, getPartition: item => item.partition || null
-            }
-        );
-    }
-};
+registerZeldaMusicQuiz(
+  "oot",
+  "Ocarina of Time",
+  baseUrl,
+  data
+);

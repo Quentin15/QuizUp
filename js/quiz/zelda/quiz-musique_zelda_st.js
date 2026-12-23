@@ -98,34 +98,9 @@ const data = [
 
 const baseUrl = 'https://jetta.vgmtreasurechest.com/soundtracks/the-legend-of-zelda-spirit-tracks/'
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_zelda_st = {
-    name: "Musiques de Zelda Spirit Tracks",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_zelda_st._musicList) {
-            window.allQuizzes.musique_zelda_st._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_zelda_st._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "personnage": return "Qui a cette musique pour thème ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            case "lieu": return "Où peut-on entendre cette musique ?";
-                            case "melodie": return "Quelle est cette mélodie ?"
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null, getPartition: item => item.partition || null
-            }
-        );
-    }
-};
+registerZeldaMusicQuiz(
+  "st",
+  "Spirit Tracks",
+  baseUrl,
+  data
+);

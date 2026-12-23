@@ -46,24 +46,4 @@ const data = [
   { nom: "Ninja Billy", image: "a/a0/Jammin%27_Ninja.png" }
 ]
 
-const baseUrl = 'https://static.wikia.nocookie.net/aceattorney/images/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.personnage_ace_attorney_aa2= {
-    name: "Trouver le personnage de Ace Attorney Justice For All",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.personnage_ace_attorney_aa2._personnageList) {
-            window.allQuizzes.personnage_ace_attorney_aa2._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.personnage_ace_attorney_aa2._personnageList,
-            {
-                getQuestion: () => "Qui est-ce ?",
-                getCorrectAnswer: personnage => personnage.nom,
-                getWrongPool: list => list.map(i => i.nom),
-                getImage: personnage => personnage.image ? `${baseUrl}${personnage.image}` : personnage.notfound
-            }
-        );
-    }
-};
+registerAceAttorneyQuiz("aa2", "Justice For All", data);

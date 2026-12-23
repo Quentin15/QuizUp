@@ -64,7 +64,7 @@ const data = [
 {type: "lieu", nom: "Galion des sables", music: "hxrslcep/230.%20Sandship%20%28Exterior%29.mp3"},
 {type: "lieu", nom: "Grand sanctuaire ancien", music: "dbwcxhsr/245.%20Fire%20Sanctuary.mp3"},
 {type: "lieu", nom: "Grande caverne antique", music: "qxsuwald/199.%20Ancient%20Cistern.mp3"},
-{type: "lieu", nom: "Grotte de la Cascade", music: "skyljmkm/23.%20Waterfall%20Cave%2C%20Lanayru%20Cave.mp3"},
+{type: "lieu", nom: "Grotte de la Cascade", music: "skyljmkm/23.%20Waterfall%20Cave%2C%20Lanayru%20Cave.mp3", start:3},
 {type: "lieu", nom: "Grotte du Volcan d'Ordinn", music: "muoklwcw/114.%20Eldin%20Volcano%20Cave.mp3"},
 {type: "lieu", nom: "Intérieur de l'Île aux Bambous", music: "dgvicptv/107.%20Bamboo%20Isle.mp3"},
 {type: "lieu", nom: "Intérieur de l'Île aux Chants", music: "jkwfjewv/57.%20Water%20Spring.mp3"},
@@ -122,34 +122,9 @@ const data = [
 
 const baseUrl = 'https://lambda.vgmtreasurechest.com/soundtracks/the-legend-of-zelda-skyward-sword-wii-gamerip-2011/'
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_zelda_ss = {
-    name: "Musiques de Zelda Skyward Sword",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_zelda_ss._musicList) {
-            window.allQuizzes.musique_zelda_ss._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_zelda_ss._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "personnage": return "Qui a cette musique pour thème ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            case "lieu": return "Où peut-on entendre cette musique ?";
-                            case "melodie": return "Quelle est cette mélodie ?"
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null, getPartition: item => item.partition || null
-            }
-        );
-    }
-};
+registerZeldaMusicQuiz(
+  "ss",
+  "Skyward Sword",
+  baseUrl,
+  data
+);
