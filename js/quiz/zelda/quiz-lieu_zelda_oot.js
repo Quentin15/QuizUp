@@ -67,6 +67,7 @@ const LIEUX_OOT = [
 
 registerImageQuiz("lieu_zelda_oot", {
   name: "Lieux d'Ocarina of Time",
+  layout: "gd-img",
   question: "Quel est ce lieu ?",
   items: LIEUX_OOT,
   resolveItem: resolveZeldaLocationImage

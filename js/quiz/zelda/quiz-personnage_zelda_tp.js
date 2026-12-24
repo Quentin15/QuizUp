@@ -179,9 +179,6 @@ const data = [
     { type: "peuple", question: "À quel peuple appartient-il ?", nom: "Zoras", image: "3/3e/Zora_tp.png", lang: "fr" },
 ]
 
-const baseUrl = 'https://cdn.wikimg.net/'
-const nextBaseUrl = '/zeldawiki/images/'
-
 registerImageQuiz("personnage_zelda_tp", {
   name: "Trouver le personnage de Zelda Twilight Princess",
   items: data,
@@ -190,5 +187,5 @@ registerImageQuiz("personnage_zelda_tp", {
     personnage: "Qui est-ce ?",
     ennemi: "Qui est cet ennemi ?"
   },
-  getImage: (personnage) => `${baseUrl}${personnage.lang}${nextBaseUrl}${personnage.image}`
+  getImage: (personnage) => `https://cdn.wikimg.net/${personnage.lang}/zeldawiki/images/${personnage.image}`
 });

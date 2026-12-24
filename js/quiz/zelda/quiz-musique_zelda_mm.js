@@ -87,11 +87,9 @@ const data = [
 {type: "personnage", nom: "Zelda", music: "eyebsmdi/1-26.%20Zelda%27s%20Theme.mp3"}
 ];
 
-const baseUrl = 'https://jetta.vgmtreasurechest.com/soundtracks/legend-of-zelda-the-majora-s-mask-3d-original-sound-track/'
-
 registerZeldaMusicQuiz(
   "mm",
   "Majora's Mask",
-  baseUrl,
+  'https://jetta.vgmtreasurechest.com/soundtracks/legend-of-zelda-the-majora-s-mask-3d-original-sound-track/',
   data
 );

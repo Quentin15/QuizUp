@@ -52,20 +52,15 @@ const data = [
     { nom: "Jean Giraudoux", livre: "La Guerre de Troie n’aura pas lieu" }
 ];
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.litterature_fr_XXe = {
-    name: "Littérature française du XXe siècle",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.litterature_fr_XXe._livre) {
-            window.allQuizzes.litterature_fr_XXe._livre = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.litterature_fr_XXe._livre,
-            {
-                getQuestion: l => `Qui a écrit <strong>${l.livre}</strong>`,
-                getCorrectAnswer: l => l.nom,
-                getWrongPool: (list, l) => list.map(l => l.nom)
-            }
-        );
+registerMultiQuiz("litterature_fr_XXe", {
+  name: "Littérature française du XXe siècle",
+  items: data,
+  questionTypes: [
+    {
+      applies: () => true,
+      getQuestion: (l) => `Qui a écrit <strong>${l.livre}</strong>`,
+      getCorrectAnswer: (l) => l.nom,
+      getWrongPool: (list) => list.map((l) => l.nom)
     }
-};
+  ]
+});

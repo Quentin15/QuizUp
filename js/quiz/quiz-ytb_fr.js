@@ -78,25 +78,10 @@ const data = [
   { url: "https://www.youtube.com/@KhaledFreak", nom: "Khaled Freak", image: "ggpht.com/ytc/AIdro_mMxqId8PtLtShoWOFEyfoTFvUFVZpve1Uoni5AnHG0ILM=s176" }
 ];
 
-const baseUrl = 'https://yt3.'
-const nextBaseUrl = '-c-k-c0x00ffffff-no-rj'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.ytb_fr = {
-    name: "Logos de YouTubers français",
-    layout: "gd-img",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.ytb_fr.image) {
-            window.allQuizzes.ytb_fr.image = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.ytb_fr.image,
-            {
-                getQuestion: l => `Qui est-ce ?`,
-                getCorrectAnswer: l => l.nom,
-                getWrongPool: (list, l) => list.map(l => l.nom),
-                getImage: y => `${baseUrl}${y.image}${nextBaseUrl}`
-            }
-        );
-    }
-};
+registerImageQuiz("ytb_fr", {
+  name: "Logos de YouTubers français",
+  layout: "gd-img",
+  question: "Qui est-ce ?",
+  items: data,
+  getImage: (y) => `https://yt3.${y.image}-c-k-c0x00ffffff-no-rj`
+});

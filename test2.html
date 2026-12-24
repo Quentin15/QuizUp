@@ -2,48 +2,51 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Galerie Zelda - Personnages/Ennemis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizUp - Test : Musiques de dessins animés</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="images/quizup.webp">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f8f8f8;
-      margin: 0;
-      padding: 0;
-    }
     .container {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 16px;
-      padding: 32px 0;
+      padding: 24px 0;
     }
     .card {
-      background: white;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      width: 160px;
+      box-shadow: var(--card-shadow);
+      width: 170px;
       padding: 12px 8px 8px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s;
       position: relative;
+      cursor: pointer;
     }
     .card:hover {
       transform: translateY(-4px) scale(1.04);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+      box-shadow: var(--card-shadow-hover);
     }
     .card .name {
       font-weight: bold;
       text-align: center;
-      font-size: 1em;
-      color: #333;
+      font-size: 0.95em;
+      color: var(--text);
       margin-bottom: 2px;
     }
     .card.selected {
       background: #ffb74d !important;
       border: 2px solid #ff9800;
-      box-shadow: 0 4px 16px rgba(255, 152, 0, 0.2);
+      box-shadow: 0 4px 16px rgba(255, 152, 0, 0.25);
+    }
+    .card.selected .name,
+    .card.selected .music-title {
+      color: #202334;
     }
     .music-controls {
       margin-top: 8px;
@@ -54,7 +57,7 @@
       justify-content: center;
     }
     .music-btn {
-      background: #1976d2;
+      background: var(--accent);
       border: none;
       color: white;
       border-radius: 50%;
@@ -63,14 +66,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2em;
+      font-size: 1.1em;
       cursor: pointer;
       transition: background 0.2s;
     }
-    .music-btn:hover { background: #1565c0; }
+    .music-btn:hover { background: var(--accent-dark); }
     .music-title {
-      font-size: 0.93em;
-      color: #444;
+      font-size: 0.9em;
+      color: var(--muted);
       margin-left: 4px;
       flex: 1;
       text-align: left;
@@ -81,12 +84,14 @@
   </style>
 </head>
 <body>
-  <h1 style="text-align:center; margin-top:24px;">Galerie Zelda<br>
-    <span style="font-size:0.6em; font-weight:normal;">
-      (Affichez vos personnages ou ennemis favoris)
-    </span>
-  </h1>
-  <div class="container" id="zelda-container"></div>
+  <!-- Navigation -->
+  <script src="js/nav.js"></script>
+
+  <main class="plain">
+    <h1 style="text-align:center;">Galerie Test — Musiques de dessins animés</h1>
+    <p class="intro" style="text-align:center;">Clique sur une carte pour la sélectionner ou lance l'extrait audio.</p>
+    <div class="container" id="zelda-container"></div>
+  </main>
 
   <script>
     // Nouveau préfixe demandé

@@ -1,0 +1,1 @@
+registerItunesQuiz("calogero", "Calogero");

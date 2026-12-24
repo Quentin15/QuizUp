@@ -33,35 +33,9 @@ const data = [
 {type: "evenement", nom: "Adieu de Gaïa", music: "sounds/Jeux/Professeur Layton/Last Golem.opus"}
 ];
 
-const baseUrl = 'https://lambda.vgmtreasurechest.com/soundtracks/professor-layton-and-the-azran-legacy/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_layton_ha = {
-    name: "Musiques de Professeur Layton et l'Héritage des Aslantes",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_layton_ha._musicList) {
-            window.allQuizzes.musique_layton_ha._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_layton_ha._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "personnage": return "Qui a cette musique pour thème ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            case "lieu": return "Où peut-on entendre cette musique ?";
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url: item.music.includes('sounds') ? `${item.music}` : `${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null
-            }
-        );
-    }
-};
+registerLaytonMusicQuiz(
+  "ha",
+  "et l'Héritage des Aslantes",
+  'https://lambda.vgmtreasurechest.com/soundtracks/professor-layton-and-the-azran-legacy/',
+  data
+);

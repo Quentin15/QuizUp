@@ -68,10 +68,21 @@ def extract_string_field(source: str, field: str) -> str | None:
     return _unescape_js_string(match.group("value")).strip() if match else None
 
 
+def extract_second_string_arg(source: str, fn_name: str) -> str | None:
+    """Extrait le 2e argument chaîne d'un appel `fn_name("...", "valeur")`."""
+    pattern = (
+        rf"""\b{re.escape(fn_name)}\s*\(\s*"""
+        r"""(?P<id_quote>['"])(?:\\.|(?!(?P=id_quote)).)*(?P=id_quote)\s*,\s*"""
+        r"""(?P<quote>['"])(?P<val>(?:\\.|(?!(?P=quote)).)*)(?P=quote)"""
+    )
+    match = re.search(pattern, source, re.DOTALL)
+    return _unescape_js_string(match.group("val")).strip() if match else None
+
+
 def extract_quiz_info(clean_source: str, slug: str, rel_path: str) -> dict:
     """
     Extrait automatiquement les métadonnées depuis `window.allQuizzes.<slug>`
-    et détecte si le quiz contient de la musique ou utilise l'API iTunes.
+    ou les helpers `register*Quiz`, et détecte musique/iTunes/layout.
     """
     quiz_def_match = re.search(
         rf"\bwindow\.allQuizzes\s*(?:\.\s*{re.escape(slug)}|\[\s*['\"]{re.escape(slug)}['\"]\s*\])\s*=\s*\{{",
@@ -79,16 +90,46 @@ def extract_quiz_info(clean_source: str, slug: str, rel_path: str) -> dict:
     )
     quiz_block = clean_source[quiz_def_match.start() :] if quiz_def_match else clean_source
 
-    titre = extract_string_field(quiz_block, "name") or slug.replace("_", " ").capitalize()
+    # Détection des helpers spécialisés `register*Quiz`
+    register_itunes_artist = extract_second_string_arg(clean_source, "registerItunesQuiz")
+    ace_subtitle = extract_second_string_arg(clean_source, "registerAceAttorneyQuiz")
+    celebrite_subtitle = extract_second_string_arg(clean_source, "registerCelebriteQuiz")
+    layton_title = extract_second_string_arg(clean_source, "registerLaytonMusicQuiz")
+    zelda_music_title = extract_second_string_arg(clean_source, "registerZeldaMusicQuiz")
+    is_local_music = bool(re.search(r"\bregisterLocalMusicQuiz\s*\(", clean_source))
+
+    helper_titre = None
+    if register_itunes_artist:
+        helper_titre = f"Musiques de {register_itunes_artist}"
+    elif ace_subtitle is not None:
+        helper_titre = (
+            f"Trouver le personnage de Ace Attorney {ace_subtitle}"
+            if ace_subtitle
+            else "Trouver le personnage de Ace Attorney"
+        )
+    elif celebrite_subtitle is not None:
+        helper_titre = f"Trouver la célébrité {celebrite_subtitle}"
+    elif layton_title:
+        helper_titre = f"Musiques de Professeur Layton {layton_title}"
+    elif zelda_music_title:
+        helper_titre = f"Musiques de Zelda {zelda_music_title}"
+
+    titre = (
+        extract_string_field(quiz_block, "name")
+        or helper_titre
+        or slug.replace("_", " ").capitalize()
+    )
     description = (
         extract_string_field(quiz_block, "description")
         or f"Testez vos connaissances sur {titre} !"
     )
-    image = extract_string_field(quiz_block, "image") or f"images/{slug}.webp"
-    layout = extract_string_field(quiz_block, "layout")
+    image = f"images/{slug}.webp"
+    layout = extract_string_field(quiz_block, "layout") or (
+        "gd-img" if celebrite_subtitle is not None else None
+    )
 
-    # Détection automatique de l'artiste iTunes (propriété `itunesArtist` ou appel `chargerDiscographieItunes`)
-    itunes_artist = extract_string_field(quiz_block, "itunesArtist")
+    # Détection automatique de l'artiste iTunes (propriété `itunesArtist`, `registerItunesQuiz` ou appel `chargerDiscographieItunes`)
+    itunes_artist = extract_string_field(quiz_block, "itunesArtist") or register_itunes_artist
     if not itunes_artist:
         match_itunes = re.search(
             r"""chargerDiscographieItunes\s*\(\s*(?P<quote>['"])(?P<artist>(?:\\.|(?!(?P=quote)).)*)(?P=quote)""",
@@ -107,9 +148,14 @@ def extract_quiz_info(clean_source: str, slug: str, rel_path: str) -> dict:
     if itunes_artist:
         info["itunesArtist"] = itunes_artist
 
-    # Détection automatique de la musique (propriété `music:` ou fonction `getMusic:`)
-    if re.search(r"""(?:["']music["']|\bmusic\b)\s*:""", clean_source) or re.search(
-        r"\bgetMusic\s*:", quiz_block
+    # Détection automatique de la musique (propriété `music:`, fonction `getMusic:` ou helpers musicaux)
+    if (
+        register_itunes_artist
+        or layton_title
+        or zelda_music_title
+        or is_local_music
+        or re.search(r"""(?:["']music["']|\bmusic\b)\s*:""", clean_source)
+        or re.search(r"\bgetMusic\s*:", quiz_block)
     ):
         info["music"] = True
 

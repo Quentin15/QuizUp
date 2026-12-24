@@ -28,22 +28,8 @@ const data = [
     {artist : "Superbus", music : "Butterfly"}
 ]
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.chanteur_fr_2010s = {
-    name: "Trouver l'artiste (musiques françaises des années 2010)",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.chanteur_fr_2010s._musicList) {
-            window.allQuizzes.chanteur_fr_2010s._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.chanteur_fr_2010s._musicList,
-            {
-                getQuestion: () => "À qui doit-on cette musique ?",
-                getCorrectAnswer: item => item.artist,
-                getWrongPool: (list, item) => list.filter(i => i.artist.includes("§") === item.artist.includes("§")).map(i => i.artist),
-                getMusic: item => `sounds/Français/${item.artist}/${item.music}.opus`,
-                formatAnswer: formatArtists
-            }
-        );
-    }
-};
+registerLocalMusicQuiz("chanteur_fr_2010s", {
+  name: "Trouver l'artiste (musiques françaises des années 2010)",
+  folder: "Français",
+  items: data
+});

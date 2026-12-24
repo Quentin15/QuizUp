@@ -387,13 +387,30 @@ async function getImageArtisteItunes(artistName, country = "FR") {
 function registerImageQuiz(id, {
   name,
   layout = "tgd-img",
+  baseUrl = "",
   question,
   questionsByType = {},
   defaultQuestion = "Qui est-ce ?",
   items,
   resolveItem,
-  getImage = (item) => item.image
+  getImage,
+  getWrongPool
 }) {
+  const defaultGetImage = (item) => {
+    if (!item.image) return null;
+    return item.image.startsWith("http") ? item.image : `${baseUrl}${item.image}`;
+  };
+
+  const defaultGetWrongPool = (list, current) =>
+    list
+      .filter(
+        (i) =>
+          (!current.type || i.type === current.type) &&
+          i.nom !== current.nom &&
+          !(current.excluded || []).includes(i.nom)
+      )
+      .map((i) => i.nom);
+
   window.allQuizzes = window.allQuizzes || {};
   window.allQuizzes[id] = {
     name,
@@ -420,51 +437,96 @@ function registerImageQuiz(id, {
         getQuestion: (item) =>
           item.question || question || questionsByType[item.type] || defaultQuestion,
         getCorrectAnswer: (item) => item.nom,
-        getWrongPool: (list, current) =>
-          list
-            .filter(
-              (i) =>
-                (!current.type || i.type === current.type) &&
-                i.nom !== current.nom &&
-                !(current.excluded || []).includes(i.nom)
-            )
-            .map((i) => i.nom),
-        getImage
+        getWrongPool: getWrongPool || defaultGetWrongPool,
+        getImage: getImage || defaultGetImage
       });
     }
   };
 }
 
+const DEFAULT_MUSIC_QUESTIONS = {
+  personnage: "Qui a cette musique pour thème ?",
+  evenement: "À quelle occasion peut-on entendre cette musique ?",
+  lieu: "Où peut-on entendre cette musique ?",
+  melodie: "Quelle est cette mélodie ?"
+};
+
 function registerMusicQuiz(id, {
   name,
-  baseUrl,
+  baseUrl = "",
   items,
+  loadItems,
   questionsByType = {},
-  defaultQuestion,
-  defaultDuration = 20
+  defaultQuestion = "Quelle est cette musique ?",
+  defaultDuration = 20,
+  getCorrectAnswer = (item) => item.nom,
+  getWrongPool = (list, item) =>
+    list
+      .filter((i) => i.type === item.type && i.nom !== item.nom)
+      .map((i) => i.nom),
+  getMusic,
+  formatAnswer
 }) {
+  const mergedQuestions = { ...DEFAULT_MUSIC_QUESTIONS, ...questionsByType };
+
+  const defaultGetMusic = (item) =>
+    item.music
+      ? {
+          url:
+            item.music.includes("sounds/") || item.music.startsWith("http")
+              ? item.music
+              : `${baseUrl}${item.music}`,
+          start: item.start || 0,
+          duree: item.duree || defaultDuration
+        }
+      : null;
+
   window.allQuizzes = window.allQuizzes || {};
   window.allQuizzes[id] = {
     name,
     async generateQuizQuestions() {
-      window.quizQuestions = generateQuiz(items, {
+      if (!this._musicList) {
+        this._musicList = loadItems ? await loadItems() : items;
+      }
+
+      window.quizQuestions = generateQuiz(this._musicList, {
         getQuestion: (item) =>
-          item.question || questionsByType[item.type] || defaultQuestion,
-        getCorrectAnswer: (item) => item.nom,
-        getWrongPool: (list, item) =>
-          list
-            .filter((i) => i.type === item.type && i.nom !== item.nom)
-            .map((i) => i.nom),
-        getMusic: (item) =>
-          item.music
-            ? {
-                url: `${baseUrl}${item.music}`,
-                start: item.start || 0,
-                duree: item.duree || defaultDuration
-              }
-            : null,
-        getPartition: (item) => item.partition || null
+          item.question || mergedQuestions[item.type] || defaultQuestion,
+        getCorrectAnswer,
+        getWrongPool,
+        getMusic: getMusic || defaultGetMusic,
+        getPartition: (item) => item.partition || null,
+        ...(formatAnswer ? { formatAnswer } : {})
       });
+    }
+  };
+}
+
+/**
+ * Enregistre un quiz combinant plusieurs types de questions à partir d'un même tableau data.
+ * @param {string} id - Identifiant du quiz dans window.allQuizzes.
+ * @param {object} config
+ * @param {string} config.name - Nom affiché du quiz.
+ * @param {Array<object>} config.items - Tableau de données (data).
+ * @param {Array<object>} config.questionTypes - Liste des règles de génération par type de question.
+ */
+function registerMultiQuiz(id, { name, items, questionTypes }) {
+  window.allQuizzes = window.allQuizzes || {};
+  window.allQuizzes[id] = {
+    name,
+    async generateQuizQuestions() {
+      const quizQuestions = questionTypes.flatMap((type) =>
+        generateQuiz(
+          items.filter(type.applies),
+          {
+            getQuestion: type.getQuestion,
+            getCorrectAnswer: type.getCorrectAnswer,
+            getWrongPool: type.getWrongPool,
+            getImage: type.getImage
+          }
+        )
+      );
+      window.quizQuestions = shuffleArray(quizQuestions);
     }
   };
 }

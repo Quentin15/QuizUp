@@ -1,0 +1,1 @@
+registerItunesQuiz("niagara", "Niagara");

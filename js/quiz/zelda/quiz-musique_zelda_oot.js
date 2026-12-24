@@ -62,11 +62,9 @@ const data = [
 {type: "personnage", nom: "Zelda", music: "rtskuuok/26%20Zelda%27s%20Theme.mp3"}
 ];
 
-const baseUrl = 'https://lambda.vgmtreasurechest.com/soundtracks/legend-of-zelda-the-ocarina-of-time-original-sound-track-1998/';
-
 registerZeldaMusicQuiz(
   "oot",
   "Ocarina of Time",
-  baseUrl,
+  'https://lambda.vgmtreasurechest.com/soundtracks/legend-of-zelda-the-ocarina-of-time-original-sound-track-1998/',
   data
 );

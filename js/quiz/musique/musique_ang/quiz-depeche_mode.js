@@ -1,0 +1,1 @@
+registerItunesQuiz("depeche_mode", "Depeche Mode");

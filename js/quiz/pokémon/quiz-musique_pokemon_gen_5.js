@@ -185,11 +185,9 @@ const data = [
   { type: '', nom: '', music: 'olnjfale/5-25.%20Recovery%202.mp3'  },
 ];
 
-const baseUrl = 'https://vgmtreasurechest.com/soundtracks/pokemon-black-and-white/'
-
 registerMusicQuiz("musique_pokemon_gen_5", {
   name: "Musiques de Pokémon Noir et Blanc",
-  baseUrl,
+  baseUrl: 'https://vgmtreasurechest.com/soundtracks/pokemon-black-and-white/',
   items: data,
   questionsByType: {
     personnage: "Qui a cette musique pour thème ?",

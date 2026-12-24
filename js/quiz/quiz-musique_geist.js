@@ -20,27 +20,9 @@ const data = [
     { nom: '', music: 'dmznqrle/19%20Final%20Battle.mp3'  },
 ];
 
-const baseUrl = 'https://lambda.vgmtreasurechest.com/soundtracks/geist-ost-gamecube/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_geist = {
-    name: "Musiques de Geist",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_geist._musicList) {
-            window.allQuizzes.musique_geist._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_geist._musicList,
-            {
-                getQuestion: () => "À quelle occasion peut-on entendre cette musique ?",
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: list => list.map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null
-            }
-        );
-    }
-};
+registerMusicQuiz("musique_geist", {
+  name: "Musiques de Geist",
+  baseUrl: 'https://lambda.vgmtreasurechest.com/soundtracks/geist-ost-gamecube/',
+  defaultQuestion: "À quelle occasion peut-on entendre cette musique ?",
+  items: data
+});

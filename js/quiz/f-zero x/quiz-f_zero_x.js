@@ -63,77 +63,56 @@ const data = [
     { question: "Sur quelle console le jeu est-il sorti pour la première fois ?", correct:"Nintendo 64", wrongs:getRandomWrongAnswers(["Nintendo GameCube", "Nintendo DS", "NES", "Game Boy Advance","Nintendo Switch","Nintendo Wii", "Nintendo Wii U", "Nintendo 64", 4])}
 ];
 
-const baseUrl = "https://static.wikia.nocookie.net/fzero/images/";
+const imgUrl = (path) => `https://static.wikia.nocookie.net/fzero/images/${path}`;
+const isPilot = (p) => p.nomV !== undefined;
+const poolFrom = (items, filterFn, mapFn) => (list, p) =>
+  list.filter((x) => x !== p && filterFn(x)).map(mapFn);
 
-window.allQuizzes = window.allQuizzes || {};
-
-window.allQuizzes.f_zero_x = {
+registerMultiQuiz("f_zero_x", {
   name: "Quiz F-Zero X",
-
-  async generateQuizQuestions() {
-    if (!this._personnageList) {
-      this._personnageList = data;
+  items: data,
+  questionTypes: [
+    {
+      applies: isPilot,
+      getQuestion: () => "Qui est-ce ?",
+      getCorrectAnswer: (p) => p.nom,
+      getWrongPool: poolFrom(data, isPilot, (x) => x.nom),
+      getImage: (p) => imgUrl(p.image)
+    },
+    {
+      applies: isPilot,
+      getQuestion: () => "Quel est le nom de ce véhicule ?",
+      getCorrectAnswer: (p) => p.nomV,
+      getWrongPool: poolFrom(data, isPilot, (x) => x.nomV),
+      getImage: (p) => imgUrl(p.imageV)
+    },
+    {
+      applies: isPilot,
+      getQuestion: () => "Qui pilote ce véhicule ?",
+      getCorrectAnswer: (p) => p.nom,
+      getWrongPool: poolFrom(data, isPilot, (x) => x.nom),
+      getImage: (p) => imgUrl(p.imageV)
+    },
+    {
+      applies: isPilot,
+      getQuestion: (p) => `Quel est ${p.nom.includes("&") ? "leur" : "son"} véhicule ?`,
+      getCorrectAnswer: (p) => imgUrl(p.imageV),
+      getWrongPool: poolFrom(data, isPilot, (x) => imgUrl(x.imageV)),
+      getImage: (p) => imgUrl(p.image)
+    },
+    {
+      applies: (p) => p.circuit,
+      getQuestion: () => "Quel est le nom de ce circuit ?",
+      getCorrectAnswer: (p) => p.circuit,
+      getWrongPool: poolFrom(data, (x) => x.circuit, (x) => x.circuit),
+      getImage: (p) => `img/F-Zero X/${p.image}`
+    },
+    {
+      applies: (p) => p.question !== undefined,
+      getQuestion: (p) => p.question,
+      getCorrectAnswer: (p) => p.correct,
+      getWrongPool: (list, q) =>
+        q.target ? list.filter((i) => i[q.target]).map((i) => i[q.target]) : q.wrongs
     }
-    const personnages = this._personnageList;
-
-    // Définition des types de questions avec leur condition d'application
-    const questionTypes = [
-      {
-        applies: p => p.nomV !== undefined,
-        getQuestion: () => "Qui est-ce ?",
-        getCorrectAnswer: p => p.nom,
-        getWrongPool: (list, p) => list.filter(x => x !== p).map(x => x.nom),
-        getImage: p => `${baseUrl}${p.image}`
-      },
-      {
-        applies: p => p.nomV !== undefined,
-        getQuestion: () => "Quel est le nom de ce véhicule ?",
-        getCorrectAnswer: p => p.nomV,
-        getWrongPool: (list, p) => list.filter(x => x !== p && x.nomV !== undefined).map(x => x.nomV),
-        getImage: p => `${baseUrl}${p.imageV}`
-      },
-      {
-        applies: p => p.nomV !== undefined,
-        getQuestion: () => "Qui pilote ce véhicule ?",
-        getCorrectAnswer: p => p.nom,
-        getWrongPool: (list, p) => list.filter(x => x !== p && x.nomV !== undefined).map(x => x.nom),
-        getImage: p => `${baseUrl}${p.imageV}`
-      },
-      {
-        applies: p => p.nomV !== undefined,
-        getQuestion: p => `Quel est ${p.nom.includes("&") ? "leur" : "son"} véhicule ?`,
-        getCorrectAnswer: p => `${baseUrl}${p.imageV}`,
-        getWrongPool: (list, p) => list.filter(x => x !== p && x.nomV !== undefined).map(x => `${baseUrl}${x.imageV}`),
-        getImage: p => `${baseUrl}${p.image}`
-      },
-      {
-        applies: p => p.circuit,
-        getQuestion: () => "Quel est le nom de ce circuit ?",
-        getCorrectAnswer: p => p.circuit,
-        getWrongPool: (list, p) => list.filter(x => x !== p && x.circuit).map(x => x.circuit),
-        getImage: p => `img/F-Zero X/${p.image}`
-      },
-      {
-        applies: p => p.question !== undefined,
-        getQuestion: p => p.question,
-        getCorrectAnswer: p => p.correct,
-        getWrongPool: (list,q) => q.target ? data.filter(i => i[q.target]).map(i => i[q.target]) : q.wrongs
-      }
-    ];
-
-    // Génération des questions pour chaque type applicable
-    const quizQuestions = questionTypes.flatMap(type =>
-      generateQuiz(
-        personnages.filter(type.applies),
-        {
-          getQuestion: type.getQuestion,
-          getCorrectAnswer: type.getCorrectAnswer,
-          getWrongPool: type.getWrongPool,
-          getImage: type.getImage,
-        }
-      )
-    );
-    window.quizQuestions = shuffleArray(quizQuestions);
-  }
-};
-
+  ]
+});

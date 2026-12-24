@@ -36,35 +36,9 @@ const data = [
 {type: "evenement", nom: "Écran des crédits", music: "rqeyhmoj/37.%20Mysterious%20Flower%20%28Instrumental%29.mp3", start: 16}
 ];
 
-const baseUrl = 'https://nu.vgmtreasurechest.com/soundtracks/professor-layton-and-the-miracle-mask/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_layton_mm = {
-    name: "Musiques de Professeur Layton et le Masque des Miracles",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_layton_mm._musicList) {
-            window.allQuizzes.musique_layton_mm._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_layton_mm._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "personnage": return "Qui a cette musique pour thème ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            case "lieu": return "Où peut-on entendre cette musique ?";
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null
-            }
-        );
-    }
-};
+registerLaytonMusicQuiz(
+  "mm",
+  "et le Masque des Miracles",
+  'https://nu.vgmtreasurechest.com/soundtracks/professor-layton-and-the-miracle-mask/',
+  data
+);

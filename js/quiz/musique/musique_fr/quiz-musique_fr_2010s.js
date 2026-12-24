@@ -34,21 +34,9 @@ const data = [
     {artist : "Jérémy Frérot § Ben Mazué", music : "Gaffe aux autres"}
 ]
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_fr_2010s = {
-    name: "Musiques françaises des années 2010",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_fr_2010s._musicList) {
-            window.allQuizzes.musique_fr_2010s._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_fr_2010s._musicList,
-            {
-                getQuestion: () => "Quel est le titre de cette musique ?",
-                getCorrectAnswer: item => item.music,
-                getWrongPool: list => list.map(i => i.music),
-                getMusic: item => `sounds/Français/${item.artist}/${item.music}.opus`
-            }
-        );
-    }
-};
+registerLocalMusicQuiz("musique_fr_2010s", {
+  name: "Trouver la musique française des années 2010",
+  folder: "Français",
+  items: data,
+  mode: "title"
+});

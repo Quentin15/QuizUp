@@ -198,24 +198,9 @@ const data = [
     { nom: "Zimbabwe", image: "66.png" }
 ];
 
-const baseUrl = 'https://worldplacestour.com/sites/worldplacestour/files/cshapes/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.pays = {
-    name: "Trouver le pays",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.pays._personnageList) {
-            window.allQuizzes.pays._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.pays._personnageList,
-            {
-                getQuestion: () => "Quel est ce pays ?",
-                getCorrectAnswer: p => p.nom,
-                getWrongPool: list => list.map(i => i.nom),
-                getImage: p => (`${baseUrl}${p.image}`)
-            }
-        );
-    }
-};
+registerImageQuiz("pays", {
+  name: "Trouver le pays",
+  baseUrl: 'https://worldplacestour.com/sites/worldplacestour/files/cshapes/',
+  question: "Quel est ce pays ?",
+  items: data
+});

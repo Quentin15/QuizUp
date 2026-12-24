@@ -29,24 +29,9 @@ const data = [
   { nom: "Nintendo Switch 2", image: "f/f2/Nintendo_Switch_2-Spieleequipment_20250605.png" }
 ];
 
-const baseUrl = 'https://upload.wikimedia.org/wikipedia/commons/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.console_nintendo = {
-    name: "Trouver la console Nintendo",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.console_nintendo._personnageList) {
-            window.allQuizzes.console_nintendo._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.console_nintendo._personnageList,
-            {
-                getQuestion: () => "Quel est le nom de cette console ?",
-                getCorrectAnswer: personnage => personnage.nom,
-                getWrongPool: list => list.map(i => i.nom),
-                getImage: personnage => (`${baseUrl}${personnage.image}`)
-            }
-        );
-    }
-};
+registerImageQuiz("console_nintendo", {
+  name: "Trouver la console Nintendo",
+  baseUrl: 'https://upload.wikimedia.org/wikipedia/commons/',
+  question: "Quel est le nom de cette console ?",
+  items: data
+});

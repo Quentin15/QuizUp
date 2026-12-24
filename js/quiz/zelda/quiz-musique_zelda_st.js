@@ -96,11 +96,9 @@ const data = [
     { type: "personnage", nom: "Zelda", music: "vemxctng/013.%20Zelda%27s%20Lullaby.mp3" }
 ]
 
-const baseUrl = 'https://jetta.vgmtreasurechest.com/soundtracks/the-legend-of-zelda-spirit-tracks/'
-
 registerZeldaMusicQuiz(
   "st",
   "Spirit Tracks",
-  baseUrl,
+  'https://jetta.vgmtreasurechest.com/soundtracks/the-legend-of-zelda-spirit-tracks/',
   data
 );

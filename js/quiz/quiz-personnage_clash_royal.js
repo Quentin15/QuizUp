@@ -120,25 +120,10 @@ const data = [
   { nom: "Recrues royales", image: "RoyalRecruits.png" }
 ]
 
-const baseUrl = 'https://www.deckshop.pro/img/card_ed/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.personnage_clash_royal = {
-    name: "Trouver le personnage de Clash Royal",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.personnage_clash_royal._personnageList) {
-            window.allQuizzes.personnage_clash_royal._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.personnage_clash_royal._personnageList,
-            {
-                getQuestion: () => "Qui est-ce ?",
-                getCorrectAnswer: personnage => personnage.nom,
-                getWrongPool: list => list.map(i => i.nom),
-                getImage: personnage => (`${baseUrl}${personnage.image}`)
-            }
-        );
-    }
-};
+registerImageQuiz("personnage_clash_royal", {
+  name: "Trouver le personnage de Clash Royal",
+  baseUrl: 'https://www.deckshop.pro/img/card_ed/',
+  question: "Qui est-ce ?",
+  items: data
+});
 

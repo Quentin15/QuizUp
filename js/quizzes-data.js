@@ -13,9 +13,9 @@ const quizzes = {
     "jsFile": "js/quiz/ace attorney/quiz-personnage_ace_attorney_aa2.js"
   },
   "personnage_ace_attorney_aa3": {
-    "titre": "Trouver le personnage de Ace Attorney Trials and Tribulations",
+    "titre": "Trouver le personnage de Ace Attorney Trials And Tribulations",
     "image": "images/personnage_ace_attorney_aa3.webp",
-    "description": "Testez vos connaissances sur Trouver le personnage de Ace Attorney Trials and Tribulations !",
+    "description": "Testez vos connaissances sur Trouver le personnage de Ace Attorney Trials And Tribulations !",
     "jsFile": "js/quiz/ace attorney/quiz-personnage_ace_attorney_aa3.js"
   },
   "personnage_ace_attorney_aa4": {
@@ -34,21 +34,21 @@ const quizzes = {
     "titre": "Trouver la célébrité (0 – 2023)",
     "image": "images/celebrite.webp",
     "description": "Testez vos connaissances sur Trouver la célébrité (0 – 2023) !",
-    "jsFile": "js/quiz/celebrites/quiz-celebrite.js",
+    "jsFile": "js/quiz/celebrite/quiz-celebrite.js",
     "layout": "gd-img"
   },
   "celebrite_XXe": {
     "titre": "Trouver la célébrité née au XXe siècle",
     "image": "images/celebrite_XXe.webp",
     "description": "Testez vos connaissances sur Trouver la célébrité née au XXe siècle !",
-    "jsFile": "js/quiz/celebrites/quiz-celebrite_XXe.js",
+    "jsFile": "js/quiz/celebrite/quiz-celebrite_XXe.js",
     "layout": "gd-img"
   },
   "celebrite_XXIe": {
     "titre": "Trouver la célébrité née au XXIe siècle",
     "image": "images/celebrite_XXIe.webp",
     "description": "Testez vos connaissances sur Trouver la célébrité née au XXIe siècle !",
-    "jsFile": "js/quiz/celebrites/quiz-celebrite_XXIe.js",
+    "jsFile": "js/quiz/celebrite/quiz-celebrite_XXIe.js",
     "layout": "gd-img"
   },
   "f_zero_x": {
@@ -93,17 +93,17 @@ const quizzes = {
     "music": true
   },
   "chanteur_ang": {
-    "titre": "Trouver l'artiste anglais",
+    "titre": "Trouver le chanteur anglais",
     "image": "images/chanteur_ang.webp",
-    "description": "Testez vos connaissances sur Trouver l'artiste anglais !",
-    "jsFile": "js/quiz/musique_ang/quiz-chanteur_ang.js",
+    "description": "Testez vos connaissances sur Trouver le chanteur anglais !",
+    "jsFile": "js/quiz/musique/musique_ang/quiz-chanteur_ang.js",
     "music": true
   },
   "depeche_mode": {
     "titre": "Musiques de Depeche Mode",
     "image": "images/depeche_mode.webp",
     "description": "Testez vos connaissances sur Musiques de Depeche Mode !",
-    "jsFile": "js/quiz/musique_ang/quiz-depeche_mode.js",
+    "jsFile": "js/quiz/musique/musique_ang/quiz-depeche_mode.js",
     "itunesArtist": "Depeche Mode",
     "music": true
   },
@@ -111,22 +111,22 @@ const quizzes = {
     "titre": "Musiques de Led Zeppelin",
     "image": "images/led_zeppelin.webp",
     "description": "Testez vos connaissances sur Musiques de Led Zeppelin !",
-    "jsFile": "js/quiz/musique_ang/quiz-led_zeppelin.js",
+    "jsFile": "js/quiz/musique/musique_ang/quiz-led_zeppelin.js",
     "itunesArtist": "Led Zeppelin",
     "music": true
   },
   "musique_ang": {
-    "titre": "Musiques anglaises",
+    "titre": "Trouver la musique anglaise",
     "image": "images/musique_ang.webp",
-    "description": "Testez vos connaissances sur Musiques anglaises !",
-    "jsFile": "js/quiz/musique_ang/quiz-musique_ang.js",
+    "description": "Testez vos connaissances sur Trouver la musique anglaise !",
+    "jsFile": "js/quiz/musique/musique_ang/quiz-musique_ang.js",
     "music": true
   },
   "olivia_rodrigo": {
     "titre": "Musiques de Olivia Rodrigo",
     "image": "images/olivia_rodrigo.webp",
     "description": "Testez vos connaissances sur Musiques de Olivia Rodrigo !",
-    "jsFile": "js/quiz/musique_ang/quiz-olivia_rodrigo.js",
+    "jsFile": "js/quiz/musique/musique_ang/quiz-olivia_rodrigo.js",
     "itunesArtist": "Olivia Rodrigo",
     "music": true
   },
@@ -134,7 +134,7 @@ const quizzes = {
     "titre": "Musiques de Pink Floyd",
     "image": "images/pink_floyd.webp",
     "description": "Testez vos connaissances sur Musiques de Pink Floyd !",
-    "jsFile": "js/quiz/musique_ang/quiz-pink_floyd.js",
+    "jsFile": "js/quiz/musique/musique_ang/quiz-pink_floyd.js",
     "itunesArtist": "Pink Floyd",
     "music": true
   },
@@ -142,7 +142,7 @@ const quizzes = {
     "titre": "Musiques de Queen",
     "image": "images/queen.webp",
     "description": "Testez vos connaissances sur Musiques de Queen !",
-    "jsFile": "js/quiz/musique_ang/quiz-queen.js",
+    "jsFile": "js/quiz/musique/musique_ang/quiz-queen.js",
     "itunesArtist": "Queen",
     "music": true
   },
@@ -150,7 +150,7 @@ const quizzes = {
     "titre": "Musiques de Calogero",
     "image": "images/calogero.webp",
     "description": "Testez vos connaissances sur Musiques de Calogero !",
-    "jsFile": "js/quiz/musique_fr/quiz-calogero.js",
+    "jsFile": "js/quiz/musique/musique_fr/quiz-calogero.js",
     "itunesArtist": "Calogero",
     "music": true
   },
@@ -158,14 +158,14 @@ const quizzes = {
     "titre": "Trouver l'artiste (musiques françaises des années 2010)",
     "image": "images/chanteur_fr_2010s.webp",
     "description": "Testez vos connaissances sur Trouver l'artiste (musiques françaises des années 2010) !",
-    "jsFile": "js/quiz/musique_fr/quiz-chanteur_fr_2010s.js",
+    "jsFile": "js/quiz/musique/musique_fr/quiz-chanteur_fr_2010s.js",
     "music": true
   },
   "goldman": {
     "titre": "Musiques de Jean-Jacques Goldman",
     "image": "images/goldman.webp",
     "description": "Testez vos connaissances sur Musiques de Jean-Jacques Goldman !",
-    "jsFile": "js/quiz/musique_fr/quiz-goldman.js",
+    "jsFile": "js/quiz/musique/musique_fr/quiz-goldman.js",
     "itunesArtist": "Jean-Jacques Goldman",
     "music": true
   },
@@ -173,43 +173,43 @@ const quizzes = {
     "titre": "Musiques de Grégory Lemarchal",
     "image": "images/lemarchal.webp",
     "description": "Testez vos connaissances sur Musiques de Grégory Lemarchal !",
-    "jsFile": "js/quiz/musique_fr/quiz-lemarchal.js",
+    "jsFile": "js/quiz/musique/musique_fr/quiz-lemarchal.js",
     "itunesArtist": "Grégory Lemarchal",
     "music": true
   },
   "musique_fr_2000s": {
-    "titre": "Musiques françaises des années 2000",
+    "titre": "Trouver la musique française des années 2000",
     "image": "images/musique_fr_2000s.webp",
-    "description": "Testez vos connaissances sur Musiques françaises des années 2000 !",
-    "jsFile": "js/quiz/musique_fr/quiz-musique_fr_2000s.js",
+    "description": "Testez vos connaissances sur Trouver la musique française des années 2000 !",
+    "jsFile": "js/quiz/musique/musique_fr/quiz-musique_fr_2000s.js",
     "music": true
   },
   "musique_fr_2010s": {
-    "titre": "Musiques françaises des années 2010",
+    "titre": "Trouver la musique française des années 2010",
     "image": "images/musique_fr_2010s.webp",
-    "description": "Testez vos connaissances sur Musiques françaises des années 2010 !",
-    "jsFile": "js/quiz/musique_fr/quiz-musique_fr_2010s.js",
+    "description": "Testez vos connaissances sur Trouver la musique française des années 2010 !",
+    "jsFile": "js/quiz/musique/musique_fr/quiz-musique_fr_2010s.js",
     "music": true
   },
   "niagara": {
     "titre": "Musiques de Niagara",
     "image": "images/niagara.webp",
     "description": "Testez vos connaissances sur Musiques de Niagara !",
-    "jsFile": "js/quiz/musique_fr/quiz-niagara.js",
+    "jsFile": "js/quiz/musique/musique_fr/quiz-niagara.js",
     "itunesArtist": "Niagara",
     "music": true
   },
   "musique_pokemon_gen_1": {
-    "titre": "Musiques de Pokémon Rouge, Vert, Bleu, Jaune",
+    "titre": "Musiques de Pokémon Rouge, Vert, Bleu et Jaune",
     "image": "images/musique_pokemon_gen_1.webp",
-    "description": "Testez vos connaissances sur Musiques de Pokémon Rouge, Vert, Bleu, Jaune !",
+    "description": "Testez vos connaissances sur Musiques de Pokémon Rouge, Vert, Bleu et Jaune !",
     "jsFile": "js/quiz/pokémon/quiz-musique_pokemon_gen_1.js",
     "music": true
   },
   "musique_pokemon_gen_5": {
-    "titre": "Musiques de Pokémon Noir, Blanc",
+    "titre": "Musiques de Pokémon Noir et Blanc",
     "image": "images/musique_pokemon_gen_5.webp",
-    "description": "Testez vos connaissances sur Musiques de Pokémon Noir, Blanc !",
+    "description": "Testez vos connaissances sur Musiques de Pokémon Noir et Blanc !",
     "jsFile": "js/quiz/pokémon/quiz-musique_pokemon_gen_5.js",
     "music": true
   },
@@ -367,9 +367,9 @@ const quizzes = {
     "music": true
   },
   "musique_zelda_ww": {
-    "titre": "Musiques de Zelda The Wind Waker",
+    "titre": "Musiques de Zelda Wind Waker",
     "image": "images/musique_zelda_ww.webp",
-    "description": "Testez vos connaissances sur Musiques de Zelda The Wind Waker !",
+    "description": "Testez vos connaissances sur Musiques de Zelda Wind Waker !",
     "jsFile": "js/quiz/zelda/quiz-musique_zelda_ww.js",
     "music": true
   },

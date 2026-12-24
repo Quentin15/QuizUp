@@ -42,8 +42,6 @@ const data = [
   { type: "job", nom: "Membre d'équipage du Yonoa", image:"img/Ghost Trick/Yonoa crew.png"}
 ];
 
-const baseUrl = 'https://static.wikia.nocookie.net/ghosttrick/images/'
-
 window.allQuizzes = window.allQuizzes || {};
 window.allQuizzes.personnage_ghost_trick = {
     name: "Trouver le personnage de Ghost Trick",
@@ -73,7 +71,7 @@ window.allQuizzes.personnage_ghost_trick = {
                         .map(i => i.nom)
                         .filter(nom => nom !== item.nom && !(item.excluded || []).includes(nom));
                     },
-                getImage: personnage => personnage.image ? personnage.image.includes('img') ? personnage.image : `${baseUrl}${personnage.image}` : personnage.notfound
+                getImage: personnage => personnage.image ? personnage.image.includes('img') ? personnage.image : `https://static.wikia.nocookie.net/ghosttrick/images/${personnage.image}` : personnage.notfound
             }
         );
     }

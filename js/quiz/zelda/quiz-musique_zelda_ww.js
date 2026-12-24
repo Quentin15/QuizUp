@@ -83,11 +83,9 @@ const data = [
 {type: "personnage", nom: "Zelda", music: "iclarlba/2-17.%20Princess%20Zelda%27s%20Theme.mp3"}
 ];
 
-const baseUrl = 'https://nu.vgmtreasurechest.com/soundtracks/legend-of-zelda-takt-of-wind-original-sound-tracks/'
-
 registerZeldaMusicQuiz(
   "ww",
   "Wind Waker",
-  baseUrl,
+  'https://nu.vgmtreasurechest.com/soundtracks/legend-of-zelda-takt-of-wind-original-sound-tracks/',
   data
 );

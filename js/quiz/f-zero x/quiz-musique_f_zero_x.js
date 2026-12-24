@@ -18,34 +18,11 @@ const data = [
 {type: "evenement", nom: "Écran des crédits", music: "cwyfgnwu/20.%20Staff%20Roll.mp3"}
 ];
 
-const baseUrl = 'https://jetta.vgmtreasurechest.com/soundtracks/f-zero-x-original-soundtrack/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_f_zero_x = {
-    name: "Musiques de F-Zero X",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_f_zero_x._musicList) {
-            window.allQuizzes.musique_f_zero_x._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_f_zero_x._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "course": return "Sur quel circuit peut-on entendre cette musique ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null, getPartition: item => item.partition || null
-            }
-        );
-    }
-};
+registerMusicQuiz("musique_f_zero_x", {
+  name: "Musiques de F-Zero X",
+  baseUrl: 'https://jetta.vgmtreasurechest.com/soundtracks/f-zero-x-original-soundtrack/',
+  items: data,
+  questionsByType: {
+    course: "Sur quel circuit peut-on entendre cette musique ?"
+  }
+});

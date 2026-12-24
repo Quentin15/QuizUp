@@ -96,26 +96,8 @@ const data = [
     { artist : "Trading Yesterday", music : "Shattered"}
 ]
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.chanteur_ang = {
-    name: "Trouver l'artiste anglais",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.chanteur_ang.chanteur) {
-            window.allQuizzes.chanteur_ang.chanteur = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.chanteur_ang.chanteur,
-            {
-                getQuestion: () => "À qui doit-on cette musique ?",
-                getCorrectAnswer: item => item.artist,
-                getWrongPool: (list, item) => list.filter(i => i.artist.includes("§") === item.artist.includes("§")).map(i => i.artist),
-                getMusic: item => `sounds/Anglais/${item.artist}/${item.music}.opus`,
-                formatAnswer: formatArtists
-            }
-        );
-    }
-};
- 
-                
-                
-                
+registerLocalMusicQuiz("chanteur_ang", {
+  name: "Trouver le chanteur anglais",
+  folder: "Anglais",
+  items: data
+});             

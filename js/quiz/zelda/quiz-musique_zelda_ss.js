@@ -120,11 +120,9 @@ const data = [
 {type: "personnage", nom: "Zelda", music: "egtbawic/264.%20Zelda%27s%20Theme.mp3"}
 ];
 
-const baseUrl = 'https://lambda.vgmtreasurechest.com/soundtracks/the-legend-of-zelda-skyward-sword-wii-gamerip-2011/'
-
 registerZeldaMusicQuiz(
   "ss",
   "Skyward Sword",
-  baseUrl,
+  'https://lambda.vgmtreasurechest.com/soundtracks/the-legend-of-zelda-skyward-sword-wii-gamerip-2011/',
   data
 );

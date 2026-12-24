@@ -141,9 +141,6 @@ const data = [
     { type: "peuple", question: "À quel peuple appartient-il ?", nom: "Tikwis", image: "1/1a/Pirsel.png", lang: "fr" }
 ]
 
-const baseUrl = 'https://cdn.wikimg.net/'
-const nextBaseUrl = '/zeldawiki/images/'
-
 registerImageQuiz("personnage_zelda_ss", {
   name: "Trouver le personnage de Zelda Skyward Sword",
   items: data,
@@ -152,5 +149,5 @@ registerImageQuiz("personnage_zelda_ss", {
     personnage: "Qui est-ce ?",
     ennemi: "Qui est cet ennemi ?"
   },
-  getImage: (personnage) => `${baseUrl}${personnage.lang}${nextBaseUrl}${personnage.image}`
+  getImage: (personnage) => `https://cdn.wikimg.net/${personnage.lang}/zeldawiki/images/${personnage.image}`
 });

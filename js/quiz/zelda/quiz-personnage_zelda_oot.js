@@ -152,9 +152,6 @@ const data = [
     { type: "peuple", question: "À quel peuple appartient-il ?", nom: "Zoras", image: "d/d5/Zora.png", lang: "fr" }
 ];
 
-const baseUrl = 'https://cdn.wikimg.net/'
-const nextBaseUrl = '/zeldawiki/images/'
-
 registerImageQuiz("personnage_zelda_oot", {
   name: "Trouver le personnage de Zelda Ocarina of Time",
   items: data,
@@ -163,6 +160,6 @@ registerImageQuiz("personnage_zelda_oot", {
     personnage: "Qui est-ce ?",
     ennemi: "Qui est cet ennemi ?"
   },
-  getImage: (personnage) => `${baseUrl}${personnage.lang}${nextBaseUrl}${personnage.image}`
+  getImage: (personnage) => `https://cdn.wikimg.net/${personnage.lang}/zeldawiki/images/${personnage.image}`
 });
 

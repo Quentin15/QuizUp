@@ -22,7 +22,7 @@ const data = [
     { nom: "Martin Luther", image: "7567080.jpg" },
     { nom: "Adam Smith", image: "1814.jpg" },
     { nom: "Louis XIV", image: "18553.jpg" },
-    { nom: "Marie-Antoinette", image: "45109.jpg" },
+    { nom: "Marie-Antoinette", image: "45109.jpg", sexe: "F" },
     { nom: "Soliman le Magnifique", image: "26992.jpg" },
     { nom: "Nikola Tesla", image: "21473.jpg" },
     { nom: "Karl Marx", image: "16743.jpg" },
@@ -59,11 +59,11 @@ const data = [
     { nom: "Fiodor Dostoïevski", image: "11625.jpg" },
     { nom: "Carl Friedrich Gauss", image: "6125.jpg" },
     { nom: "Rembrandt", image: "4254144.jpg" },
-    { nom: "Jeanne d'Arc", image: "16509.jpg" },
+    { nom: "Jeanne d'Arc", image: "16509.jpg", sexe: "F" },
     { nom: "Johannes Gutenberg", image: "15745.jpg" },
     { nom: "J. R. R. Tolkien", image: "15872.jpg" },
     { nom: "Sigmund Freud", image: "26743.jpg" },
-    { nom: "Élisabeth II", image: "12153654.jpg" },
+    { nom: "Élisabeth II", image: "12153654.jpg", sexe: "F" },
     { nom: "Carl von Linné", image: "5233.jpg" },
     { nom: "Nicolas Machiavel", image: "21444.jpg" },
     { nom: "Lord Byron", image: "17566665.jpg" },
@@ -87,15 +87,15 @@ const data = [
     { nom: "Louis Pasteur", image: "17740.jpg" },
     { nom: "Otto von Bismarck", image: "22416.jpg" },
     { nom: "Andrew Jackson", image: "1623.jpg" },
-    { nom: "Élisabeth Ire", image: "10128.jpg" },
+    { nom: "Élisabeth Ire", image: "10128.jpg", sexe: "F" },
     { nom: "Vladimir Poutine", image: "32817.jpg" },
     { nom: "Johannes Kepler", image: "15736.jpg" },
     { nom: "Thomas d'Aquin", image: "21490957.jpg" },
-    { nom: "Marilyn Monroe", image: "19318.jpg" },
+    { nom: "Marilyn Monroe", image: "19318.jpg", sexe: "F" },
     { nom: "Louis XVI", image: "51271.jpg" },
     { nom: "Benito Mussolini", image: "19283178.jpg" },
     { nom: "Franz Kafka", image: "10858.jpg" },
-    { nom: "Marie Curie", image: "20408.jpg" },
+    { nom: "Marie Curie", image: "20408.jpg", sexe: "F" },
     { nom: "Claude Monet", image: "6548.jpg" },
     { nom: "Mao Zedong", image: "19527.jpg" },
     { nom: "Huang Xianfan", image: "22505048.jpg" },
@@ -115,7 +115,7 @@ const data = [
     { nom: "Osman Ier", image: "22492.jpg" },
     { nom: "James Watt", image: "16142.jpg" },
     { nom: "Omar ibn al-Khattâb", image: "80756.jpg" },
-    { nom: "Marie-Thérèse d'Autriche", image: "48449.jpg" },
+    { nom: "Marie-Thérèse d'Autriche", image: "48449.jpg", sexe: "F" },
     { nom: "Richard Wagner", image: "25452.jpg" },
     { nom: "Richard III", image: "26284.jpg" },
     { nom: "Jean-Paul II", image: "23805.jpg" },
@@ -126,11 +126,11 @@ const data = [
     { nom: "Paul McCartney", image: "13736167.jpg" },
     { nom: "Youri Gagarine", image: "34226.jpg" },
     { nom: "Pierre Paul Rubens", image: "21463370.jpg" },
-    { nom: "Hillary Clinton", image: "5043192.jpg" },
+    { nom: "Hillary Clinton", image: "5043192.jpg", sexe: "F" },
     { nom: "Max Weber", image: "19455.jpg" },
     { nom: "Joseph Haydn", image: "16094.jpg" },
     { nom: "Saddam Hussein", image: "29490.jpg" },
-    { nom: "Frida Kahlo", image: "162276.jpg" },
+    { nom: "Frida Kahlo", image: "162276.jpg", sexe: "F" },
     { nom: "Yasser Arafat", image: "34289.jpg" },
     { nom: "Montesquieu", image: "54956.jpg" },
     { nom: "Franz Schubert", image: "44888.jpg" },
@@ -145,32 +145,10 @@ const data = [
     { nom: "Charles Quint", image: "70716.jpg" },
     { nom: "Wilhelm Röntgen", image: "61325.jpg" },
     { nom: "François d'Assise", image: "11638.jpg" },
-    { nom: "Élisabeth de Wittelsbach", image: "153029.jpg" },
+    { nom: "Élisabeth de Wittelsbach", image: "153029.jpg", sexe: "F" },
     { nom: "Néron", image: "21632.jpg" },
     { nom: "Le Caravage", image: "7018.jpg" },
-    { nom: "Molière", image: "51465.jpg" },
-]
+    { nom: "Molière", image: "51465.jpg" }
+];
 
-const baseUrl = 'https://static.pantheon.world/profile/people/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.celebrite = {
-    name: "Trouver la célébrité (0 – 2023)",
-    layout: "gd-img",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.celebrite._personnageList) {
-            window.allQuizzes.celebrite._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.celebrite._personnageList,
-            {
-                getQuestion: () => "Qui est-ce ?",
-                getCorrectAnswer: personnage => personnage.nom,
-                getWrongPool: list => list.map(i => i.nom),
-                getImage: personnage => personnage.image.startsWith('http') ? personnage.image : `${baseUrl}${personnage.image}`
-            }
-        );
-    }
-};
-
+registerCelebriteQuiz("", "(0 – 2023)", data, "https://static.pantheon.world/profile/people/");

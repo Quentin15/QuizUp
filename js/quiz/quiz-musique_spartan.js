@@ -55,21 +55,9 @@ const data = [
     {nom: "Cinématique d'introduction", title: "The Warrior"}
 ];
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_spartan = {
-    name: "Musiques de Spartan Total Warrior",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_spartan._musicList) {
-            window.allQuizzes.musique_spartan._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_spartan._musicList,
-            {
-                getQuestion: () => "À quelle occasion peut-on entendre cette musique ?",
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: list => list.map(i => i.nom),
-                getMusic: item => `sounds/Jeux/Spartan Total Warrior/${item.title}.opus`
-            }
-        );
-    }
-};
+registerMusicQuiz("musique_spartan", {
+  name: "Musiques de Spartan Total Warrior",
+  defaultQuestion: "À quelle occasion peut-on entendre cette musique ?",
+  items: data,
+  getMusic: (item) => `sounds/Jeux/Spartan Total Warrior/${item.title}.opus`
+});

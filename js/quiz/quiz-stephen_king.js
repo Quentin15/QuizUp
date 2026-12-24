@@ -34,20 +34,15 @@ const data = [
 
 ]
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.stephen_king = {
-    name: "Stephen King",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.stephen_king._questionsList) {
-            window.allQuizzes.stephen_king._questionsList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.stephen_king._questionsList,
-            {
-                getQuestion: q => q.question,
-                getCorrectAnswer: q => q.correct,
-                getWrongPool: (qList,q) => q.wrongs
-            }
-        );
+registerMultiQuiz("stephen_king", {
+  name: "Stephen King",
+  items: data,
+  questionTypes: [
+    {
+      applies: () => true,
+      getQuestion: (q) => q.question,
+      getCorrectAnswer: (q) => q.correct,
+      getWrongPool: (_, q) => q.wrongs
     }
-};
+  ]
+});

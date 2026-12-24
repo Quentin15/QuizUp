@@ -128,8 +128,6 @@ const data = [
     { type: "peuple", nom: "Skimos", question: "À quel peuple appartient-il ?", image: "2/24/ST_Bulu_Model.png" }
 ];
 
-const baseUrl = 'https://cdn.wikimg.net/en/zeldawiki/images/'
-
 registerImageQuiz("personnage_zelda_st", {
   name: "Trouver le personnage de Zelda Spirit Tracks",
   items: data,
@@ -138,6 +136,6 @@ registerImageQuiz("personnage_zelda_st", {
     personnage: "Qui est-ce ?",
     ennemi: "Qui est cet ennemi ?"
   },
-  getImage: (personnage) => `${baseUrl}${personnage.image}`
+  getImage: (personnage) => `https://cdn.wikimg.net/en/zeldawiki/images/${personnage.image}`
 });
 

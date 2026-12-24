@@ -2,39 +2,75 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Quiz avec autocomplétion obligatoire</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizUp - Test : Autocomplétion</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="images/quizup.webp">
   <style>
-    body { font-family: sans-serif; margin: 2em; }
-    .autocomplete-container { position: relative; width: 300px; }
-    #quiz-input { width: 100%; padding: 8px; font-size: 1em; }
+    .autocomplete-container {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 16px auto;
+    }
+    #quiz-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1em;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--btn-radius);
+    }
     #suggestions {
       position: absolute;
       top: 100%; left: 0; right: 0;
-      border: 1px solid #ccc;
-      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--btn-radius);
+      background: var(--surface);
+      color: var(--text);
       z-index: 10;
-      max-height: 150px;
+      max-height: 180px;
       overflow-y: auto;
       display: none;
-      margin: 0; padding: 0; list-style: none;
+      margin: 4px 0 0; padding: 0; list-style: none;
+      box-shadow: var(--card-shadow);
     }
     #suggestions li {
-      padding: 8px;
+      padding: 8px 12px;
       cursor: pointer;
     }
     #suggestions li:hover, #suggestions li.selected {
-      background: #f0f0f0;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
-    #validate { margin-top: 1em; padding: 8px 16px; }
+    #validate {
+      margin-top: 1em;
+      padding: 10px 20px;
+      border: none;
+      border-radius: var(--btn-radius);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    #validate:hover:not(:disabled) {
+      background: var(--accent-dark);
+    }
   </style>
 </head>
 <body>
-  <h2>Qui a marqué le plus de buts en Coupe du Monde ?</h2>
-  <div class="autocomplete-container">
-    <input id="quiz-input" type="text" autocomplete="off" placeholder="Tape ta réponse..." />
-    <ul id="suggestions"></ul>
-  </div>
-  <button id="validate" disabled>Valider</button>
+  <!-- Navigation -->
+  <script src="js/nav.js"></script>
+
+  <main style="text-align:center;">
+    <h1>Test — Zone de texte à compléter</h1>
+    <p class="intro">Qui a marqué le plus de buts en Coupe du Monde ?</p>
+    <div class="autocomplete-container">
+      <input id="quiz-input" type="text" autocomplete="off" placeholder="Tape ta réponse..." />
+      <ul id="suggestions"></ul>
+    </div>
+    <button id="validate" disabled>Valider</button>
+  </main>
 
   <script>
     // Liste des réponses possibles (bonnes ou mauvaises, issues d'autres questions)

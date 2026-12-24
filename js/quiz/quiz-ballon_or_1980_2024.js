@@ -79,38 +79,13 @@ const data = [
   { nom: "Jude Bellingham", lien: "https://fr.wikipedia.org/wiki/Jude_Bellingham" }
 ];
 
-const baseUrl = 'https://fr.wikipedia.org/api/rest_v1/page/summary/';
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.ballon_or_1980_2024 = {
+registerImageQuiz("ballon_or_1980_2024", {
   name: "Trouver les joueurs du podium au ballon d'or (1980 – 2024)",
   layout: "gd-img",
-  async generateQuizQuestions() {
-    if (!window.allQuizzes.ballon_or_1980_2024.foot) {
-      // Récupère toutes les images en parallèle depuis l'API Wikipédia
-      const enriched = await Promise.all(
-        data.map(async player => ({
-          ...player,
-          image: await fetchWikiImage(player.lien)
-        }))
-      );
-      // On garde uniquement les joueurs pour lesquels une image a été trouvée
-      window.allQuizzes.ballon_or_1980_2024.foot = enriched.filter(p => p.image);
-    }
-
-    window.quizQuestions = generateQuiz(
-      window.allQuizzes.ballon_or_1980_2024.foot,
-      {
-        getQuestion: () => "Qui est-ce ?",
-        getCorrectAnswer: foot => foot.nom,
-        getWrongPool: (list, personnage) => {
-                    return list
-                        .map(i => i.nom)
-                        .filter(nom => nom !== personnage.nom && 
-                                      !(personnage.excluded || []).includes(nom));
-                },
-        getImage: foot => foot.image
-      }
-    );
+  question: "Qui est-ce ?",
+  items: data,
+  resolveItem: async (player) => {
+    const image = await fetchWikiImage(player.lien);
+    return image ? { ...player, image } : null;
   }
-};
+});

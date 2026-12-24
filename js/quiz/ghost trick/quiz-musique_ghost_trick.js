@@ -37,36 +37,8 @@ const data = [
   { type: 'evenement', nom: 'Fin du dernier chapitre', music: 'zlerspxs/9-99%20PROVIDENCE%20~%20VARIATION.mp3'  },
 ]
 
-const baseUrl = 'https://lambda.vgmtreasurechest.com/soundtracks/ghost-trick-phantom-detective-ds-gamerip-2010/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_ghost_trick = {
-    name: "Musiques de Ghost Trick",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_ghost_trick._musicList) {
-            window.allQuizzes.musique_ghost_trick._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_ghost_trick._musicList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "personnage": return "Qui a cette musique pour thème ?";
-                            case "evenement": return "À quelle occasion peut-on entendre cette musique ?";
-                            case "lieu": return "Où peut-on entendre cette musique ?";
-                            case "melodie": return "Quelle est cette mélodie ?"
-                            default: return "Quelle est cette musique ?";
-                        }
-                    },
-                getCorrectAnswer: item => item.nom,
-                getWrongPool: (list, item) => list.filter(i => i.type === item.type).map(i => i.nom),
-                getMusic: item => item.music ? {
-                    url:`${baseUrl}${item.music}`,
-                    start: item.start ? item.start : 0,
-                    duree: item.duree ? item.duree : 20
-                } : null
-            }
-        );
-    }
-};
+registerMusicQuiz("musique_ghost_trick", {
+  name: "Musiques de Ghost Trick",
+  baseUrl: 'https://lambda.vgmtreasurechest.com/soundtracks/ghost-trick-phantom-detective-ds-gamerip-2010/',
+  items: data
+});

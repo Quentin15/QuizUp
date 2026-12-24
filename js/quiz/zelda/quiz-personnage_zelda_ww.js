@@ -150,16 +150,13 @@ const data = [
     { type: "peuple", nom: "Équipage pirate de Tetra", image: "6/61/Pirates_TWW.png", lang: "fr" }
 ];
 
-const baseUrl = 'https://cdn.wikimg.net/'
-const nextBaseUrl = '/zeldawiki/images/'
-
-registerImageQuiz("personnage_zelda_mm", {
-  name: "Trouver le personnage de Zelda Majora's Mask",
+registerImageQuiz("personnage_zelda_ww", {
+  name: "Trouver le personnage de Zelda The Wind Waker",
   items: data,
   questionsByType: {
     peuple: "Qui sont-ils ?",
     personnage: "Qui est-ce ?",
     ennemi: "Qui est cet ennemi ?"
   },
-  getImage: (personnage) => `${baseUrl}${personnage.lang}${nextBaseUrl}${personnage.image}`
+  getImage: (personnage) => `https://cdn.wikimg.net/${personnage.lang}/zeldawiki/images/${personnage.image}`
 });

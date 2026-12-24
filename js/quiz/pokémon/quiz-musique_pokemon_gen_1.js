@@ -2,16 +2,16 @@
 const data = [
 {type: "evenement", nom: "Bicyclette", music: "srjsophs/38.%20Bicycle.mp3"},
 {type: "evenement", nom: "Cinématique d'introduction de Pokémon Jaune", music: "fdcbzrnm/55.%20Opening%20Movie%20%28Yellow%20Version%29.mp3"},
-{type: "evenement", nom: "Combat contre un Champion d'arène", music: "zfbrgdzn/28.%20Battle%21%20%28Gym%20Leader%29.mp3"},
-{type: "evenement", nom: "Combat contre un Pokémon sauvage", music: "rhlkpudh/14%20Battle%21%20%28Wild%20Pok%C3%A9mon%29.mp3"},
-{type: "evenement", nom: "Combat contre un dresseur", music: "itsilhcr/10.%20Battle%21%20%28Trainer%20Battle%29.mp3"},
+{type: "evenement", nom: "Combat contre un Champion d'arène", music: "zfbrgdzn/28.%20Battle%21%20%28Gym%20Leader%29.mp3", excluded:["Victoire contre un Champion d'arène"]},
+{type: "evenement", nom: "Combat contre un Pokémon sauvage", music: "rhlkpudh/14%20Battle%21%20%28Wild%20Pok%C3%A9mon%29.mp3", excluded:["Victoire contre un Pokémon sauvage"]},
+{type: "evenement", nom: "Combat contre un dresseur", music: "itsilhcr/10.%20Battle%21%20%28Trainer%20Battle%29.mp3", excluded:["Victoire contre un dresseur"]},
 {type: "evenement", nom: "Combat final contre le rival", music: "wnyezkdk/51%20Final%20Battle%21%20%28Rival%29.mp3"},
 {type: "evenement", nom: "Entrée au Panthéon", music: "qackuses/52%20Hall%20of%20Fame.mp3"},
 {type: "evenement", nom: "Rencontre avec Jessy et James", music: "zlenehzy/57.%20A%20Trainer%20Appears%20%28Rocket%20Duo%20Version%29.mp3"},
 {type: "evenement", nom: "Surf", music: "uxdxeden/47%20Surf.mp3"},
-{type: "evenement", nom: "Victoire contre un Champion d'arène", music: "pntfugyx/29.%20Victory%21%20%28Gym%20Leader%29.mp3"},
-{type: "evenement", nom: "Victoire contre un Pokémon sauvage", music: "colpsrhl/15%20Victory%21%20%28Wild%20Pok%C3%A9mon%29.mp3"},
-{type: "evenement", nom: "Victoire contre un dresseur", music: "ekolquas/12.%20Victory%21%20%28Trainer%20Battle%29.mp3"},
+{type: "evenement", nom: "Victoire contre un Champion d'arène", music: "pntfugyx/29.%20Victory%21%20%28Gym%20Leader%29.mp3", excluded:["Combat contre un Champion d'arène"]},
+{type: "evenement", nom: "Victoire contre un Pokémon sauvage", music: "colpsrhl/15%20Victory%21%20%28Wild%20Pok%C3%A9mon%29.mp3", excluded:["Combat contre un Pokémon sauvage"]},
+{type: "evenement", nom: "Victoire contre un dresseur", music: "ekolquas/12.%20Victory%21%20%28Trainer%20Battle%29.mp3", excluded: ["Combat contre un Pokémon dresseur"]},
 {type: "evenement", nom: "Visite guidée d'Argenta", music: "idtgcuol/06.%20Hurry%20Along.mp3"},
 {type: "evenement", nom: "Écran des crédits", music: "bgybkvzj/53.%20Ending%20Theme.mp3"},
 {type: "evenement", nom: "Écran titre", music: "qmnegucf/03%20Title%20Screen.mp3"},
@@ -46,11 +46,9 @@ const data = [
 {type: "personnage", nom: "Scout", music: "qxrrhmpk/23.%20A%20Trainer%20Appears%20%28Boy%20Version%29.mp3"}
 ];
 
-const baseUrl = 'https://vgmtreasurechest.com/soundtracks/pokemon-red-green-blue-yellow/';
-
 registerMusicQuiz("musique_pokemon_gen_1", {
   name: "Musiques de Pokémon Rouge, Vert, Bleu et Jaune",
-  baseUrl,
+  baseUrl: 'https://vgmtreasurechest.com/soundtracks/pokemon-red-green-blue-yellow/',
   items: data,
   questionsByType: {
     personnage: "Qui a cette musique pour thème ?",

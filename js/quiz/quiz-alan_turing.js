@@ -31,21 +31,15 @@ const data = [
     { question: "Qui fut directeur de la Hut 8 en l'absence d'Alan Turing ?", wrongs: ["Stuart Conquest", "William Potter", "Raymond Keene"], correct: "Hugh Alexander" }
 ]
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.alan_turing = {
-    name: "Alan Turing",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.alan_turing._alanTuringList) {
-            window.allQuizzes.alan_turing._alanTuringList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.alan_turing._alanTuringList,
-            {
-                getQuestion: item => item.question,
-                getCorrectAnswer: item => item.correct,
-                getWrongPool: (qList,item) => item.wrongs,
-
-            }
-        );
+registerMultiQuiz("alan_turing", {
+  name: "Alan Turing",
+  items: data,
+  questionTypes: [
+    {
+      applies: () => true,
+      getQuestion: (item) => item.question,
+      getCorrectAnswer: (item) => item.correct,
+      getWrongPool: (_, item) => item.wrongs
     }
-};
+  ]
+});

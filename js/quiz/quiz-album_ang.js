@@ -258,33 +258,30 @@ const data = [
 //{type:"annee", artiste:"Guns N’ Roses",titre:"Chinese Democracy",image:"66c1b572-3d97-44cf-b1d4-1e645f25a5d6/2751505336.jpg"}  
 ];
 
-const baseUrl = 'https://coverartarchive.org/release/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.album_ang = {
-    name: "Trouver l'album",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.album_ang._album) {
-            window.allQuizzes.album_ang._album = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.album_ang._album,
-            {
-                getQuestion: album => {
-                    if (album.question) return album.question;
-                        switch (album.type) {
-                            case "titre": return "Quel est le nom de cet album ?";
-                            case "artiste": return "Qui a réalisé cet album ?";
-                            case "annee": return "En quelle année cet album est-il sorti ?";
-                            default: return "Qui est-ce ?";
-                        }
-                    },
-                getCorrectAnswer: album => album[album.type],
-                getWrongPool: (list, item) => item.type === "annee" ? 
-                    [0,1,2,3] : [...new Set(data.filter(i => i.type === item.type).map(i => i[item.type]))],
-                getImage: album => `${baseUrl}${album.image}`
-            }
-        );
+registerMultiQuiz("album_ang", {
+  name: "Trouver l'album",
+  items: data,
+  questionTypes: [
+    {
+      applies: (album) => album.type === "titre",
+      getQuestion: () => "Quel est le nom de cet album ?",
+      getCorrectAnswer: (album) => album.titre,
+      getWrongPool: (list) => list.map((i) => i.titre),
+      getImage: (album) => `https://coverartarchive.org/release/${album.image}`
+    },
+    {
+      applies: (album) => album.type === "artiste",
+      getQuestion: () => "Qui a réalisé cet album ?",
+      getCorrectAnswer: (album) => album.artiste,
+      getWrongPool: (list) => list.map((i) => i.artiste),
+      getImage: (album) => `https://coverartarchive.org/release/${album.image}`
+    },
+    {
+      applies: (album) => album.type === "annee",
+      getQuestion: () => "En quelle année cet album est-il sorti ?",
+      getCorrectAnswer: (album) => album.annee,
+      getWrongPool: () => [0, 1, 2, 3],
+      getImage: (album) => `https://coverartarchive.org/release/${album.image}`
     }
-};
+  ]
+});

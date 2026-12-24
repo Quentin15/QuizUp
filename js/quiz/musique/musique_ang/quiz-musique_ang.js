@@ -101,22 +101,9 @@ const data = [
     { artist : "Olivia Rodrigo", music : "Drop Dead"}
 ]
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.musique_ang = {
-    name: "Musiques anglaises",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.musique_ang._musicList) {
-            window.allQuizzes.musique_ang._musicList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.musique_ang._musicList,
-            {
-                getQuestion: () => "Quel est le titre de cette musique ?",
-                getCorrectAnswer: item => item.music,
-                getWrongPool: list => list.map(i => i.music),
-                getMusic: item => `sounds/Anglais/${item.artist}/${item.music}.opus`,
-                formatAnswer: formatArtists
-            }
-        );
-    }
-};
+registerLocalMusicQuiz("musique_ang", {
+  name: "Trouver la musique anglaise",
+  folder: "Anglais",
+  items: data,
+  mode: "title"
+});

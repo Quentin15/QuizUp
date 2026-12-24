@@ -7,20 +7,15 @@ const data = [
     { question: "Quelle est la contraposée de \\(P \\Longrightarrow Q\\) ?", correct: "\\(\\lnot Q \\Longrightarrow \\lnot P\\)", wrongs: ["\\(Q \\Longrightarrow P\\)", "\\(\\neg P \\land Q\\)", "\\(P \\lor Q\\)"] },
 ]
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.maths = {
-    name: "Mathématiques",
-    async generateQuizQuestions() {
-        if (!window.allQuizzes.maths._questionsList) {
-            window.allQuizzes.maths._questionsList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.maths._questionsList,
-            {
-                getQuestion: q => q.question,
-                getCorrectAnswer: q => q.correct,
-                getWrongPool: (qList,q) => q.wrongs
-            }
-        );
+registerMultiQuiz("maths", {
+  name: "Mathématiques",
+  items: data,
+  questionTypes: [
+    {
+      applies: () => true,
+      getQuestion: (q) => q.question,
+      getCorrectAnswer: (q) => q.correct,
+      getWrongPool: (_, q) => q.wrongs
     }
-};
+  ]
+});

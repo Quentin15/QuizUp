@@ -1,0 +1,1 @@
+registerItunesQuiz("queen", "Queen");

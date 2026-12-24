@@ -1,0 +1,1 @@
+registerItunesQuiz("goldman", "Jean-Jacques Goldman");

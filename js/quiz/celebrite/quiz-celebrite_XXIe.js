@@ -38,26 +38,5 @@ const data = [
     { nom: "Rasmus Højlund", image: "65683140.jpg" }
 ]
 
-const baseUrl = 'https://static.pantheon.world/profile/people/'
-
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.celebrite_XXIe = {
-    name: "Trouver la célébrité née au XXIe siècle",
-    layout: "gd-img",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.celebrite_XXIe._personnageList) {
-            window.allQuizzes.celebrite_XXIe._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.celebrite_XXIe._personnageList,
-            {
-                getQuestion: () => "Qui est-ce ?",
-                getCorrectAnswer: personnage => personnage.nom,
-                getWrongPool: list => list.map(i => i.nom),
-                getImage: personnage => personnage.image.startsWith('http') ? personnage.image : `${baseUrl}${personnage.image}`
-            }
-        );
-    }
-};
+registerCelebriteQuiz("XXIe", "née au XXIe siècle", data, 'https://static.pantheon.world/profile/people/');
 
