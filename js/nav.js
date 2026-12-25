@@ -12,7 +12,7 @@
         { href: "test2.html", label: "Musiques dessins animés" },
         { href: "testaceattorney.html", label: "Persos AA" },
         { href: "testcomp.html", label: "Zone text à compléter" },
-        { href: "testLieuZelda.html", label: "Lieux Ocarina of Time" },
+        { href: "testLieuZelda.html", label: "Lieux Zelda" },
         { href: "testmario.html", label: "Persos Mario" },
         { href: "testsimpson.html", label: "Persos Simpson" },
         // Ajoute tes autres pages de test ici :

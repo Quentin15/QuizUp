@@ -4,8 +4,68 @@
 
 const API_WIKI_EN = "https://zeldawiki.wiki/w/api.php";
 const API_FANDOM_FR = "https://zelda.fandom.com/fr/api.php";
-const EXCLUDE_REGEX = /(\b|_)(map|carte|icon|icône|sprite|logo|artwork|concept|render|model|modèle|remake|hd|badge|thumb|key|tp|ww|mm|botw|totk|alttp|ss)(\b|_)/i;
+const BASE_EXCLUDE_TERMS = [
+  "map", "carte", "icon", "icône", "sprite", "logo",
+  "artwork", "concept", "render", "model", "modèle",
+  "remake", "hd", "badge", "thumb", "key"
+];
+const ZELDA_GAME_TAGS = {
+  OoT: { primary: ["OoT"], fallback: ["OoT3D"] },
+  MM: { primary: ["MM"], fallback: ["MM3D"] },
+  WW: { primary: ["TWW", "WW"], fallback: ["TWWHD", "WWHD"] },
+  TWW: { primary: ["TWW", "WW"], fallback: ["TWWHD", "WWHD"] },
+  TP: { primary: ["TP"], fallback: ["TPHD"] },
+  SS: { primary: ["SS"], fallback: ["SSHD"] },
+  ST: { primary: ["ST"], fallback: [] },
+  PH: { primary: ["PH"], fallback: [] },
+  BotW: { primary: ["BotW"], fallback: [] },
+  TotK: { primary: ["TotK"], fallback: [] },
+  ALttP: { primary: ["ALttP"], fallback: [] },
+  ALBW: { primary: ["ALBW"], fallback: [] },
+  TMC: { primary: ["TMC"], fallback: [] },
+  LA: { primary: ["LA"], fallback: ["LANS"] },
+  EoW: { primary: ["EoW"], fallback: [] }
+};
+const ALL_ZELDA_TAG_TERMS = [
+  ...new Set(
+    Object.values(ZELDA_GAME_TAGS).flatMap((cfg) => [...cfg.primary, ...cfg.fallback])
+  )
+].map((t) => t.toLowerCase());
 const SVG_NS = "http://www.w3.org/2000/svg";
+
+function getZeldaGameTagConfig(gameTag = "OoT") {
+  const key = Object.keys(ZELDA_GAME_TAGS).find(
+    (k) => k.toLowerCase() === String(gameTag || "").toLowerCase()
+  );
+  if (key) return ZELDA_GAME_TAGS[key];
+  const tag = String(gameTag || "OoT").trim();
+  const base = tag.replace(/(3D|HD)$/i, "");
+  return { primary: [base], fallback: [`${base}3D`, `${base}HD`] };
+}
+
+function buildZeldaTagMatchers(gameTag = "OoT") {
+  const { primary, fallback } = getZeldaGameTagConfig(gameTag);
+  const toRegex = (tag) => new RegExp(`^File:${tag}[_\\s]`, "i");
+  const primaryRegexes = primary.map(toRegex);
+  const fallbackRegexes = fallback.map(toRegex);
+  const matchesPrimary = (title) => primaryRegexes.some((re) => re.test(title));
+  const matchesFallback = (title) => fallbackRegexes.some((re) => re.test(title));
+  return {
+    primary,
+    fallback,
+    matchesPrimary,
+    matchesFallback,
+    matchesAny: (title) => matchesPrimary(title) || matchesFallback(title)
+  };
+}
+
+function buildZeldaExcludeRegex(gameTag = "OoT") {
+  const { primary, fallback } = getZeldaGameTagConfig(gameTag);
+  const allowed = new Set([...primary, ...fallback].map((t) => t.toLowerCase()));
+  const otherTags = ALL_ZELDA_TAG_TERMS.filter((t) => !allowed.has(t));
+  const terms = [...BASE_EXCLUDE_TERMS, ...otherTags];
+  return new RegExp(`(\\b|_)(${terms.join("|")})(\\b|_)`, "i");
+}
 
 const OCARINA_NOTES = {
   B: { heightClass: "height-b", rotation: "180deg" },
@@ -196,11 +256,36 @@ async function getImageByFileName(apiBase, fileName) {
   }
 }
 
+async function getZeldaImagePool(apiBase, pageTitle, gameTag = "OoT") {
+  const excludeRegex = buildZeldaExcludeRegex(gameTag);
+  const listUrl =
+    `${apiBase}?action=query&format=json&origin=*` +
+    `&prop=images&imlimit=500&redirects=1&titles=${encodeURIComponent(pageTitle)}`;
+  const listData = await (await fetch(listUrl)).json();
+  const images = (Object.values(listData.query?.pages || {})[0]?.images || []).filter(
+    (img) => /\.(png|jpe?g|webp)$/i.test(img.title)
+  );
+
+  const validImages = [];
+  const excludedImages = [];
+  for (const img of images) {
+    if (excludeRegex.test(img.title)) excludedImages.push(img);
+    else validImages.push(img);
+  }
+
+  if (apiBase === API_WIKI_EN) {
+    const { matchesPrimary, matchesFallback } = buildZeldaTagMatchers(gameTag);
+    const rank = (t) => (matchesPrimary(t) ? 2 : matchesFallback(t) ? 1 : 0);
+    validImages.sort((a, b) => rank(b.title) - rank(a.title));
+  }
+
+  return { validImages, excludedImages };
+}
+
 async function getImageZeldaWikiEN(nomFR, titreEN, gameTag = "OoT", fileMatch = "") {
   if (!titreEN) return null;
 
-  const tagStrict = new RegExp(`^File:${gameTag}[_\\s]`, "i");
-  const tagAlt = new RegExp(`^File:${gameTag === "OoT3D" ? "OoT" : `${gameTag}3D`}[_\\s]`, "i");
+  const { matchesPrimary, matchesFallback } = buildZeldaTagMatchers(gameTag);
   const matchRegex = fileMatch ? new RegExp(fileMatch, "i") : null;
 
   const placeWords = titreEN
@@ -213,21 +298,15 @@ async function getImageZeldaWikiEN(nomFR, titreEN, gameTag = "OoT", fileMatch = 
   const matchesPlace = (title) => placeWords.some((w) => title.toLowerCase().includes(w));
 
   try {
-    const listUrl =
-      `${API_WIKI_EN}?action=query&format=json&origin=*` +
-      `&prop=images&imlimit=500&redirects=1&titles=${encodeURIComponent(titreEN)}`;
-    const listData = await (await fetch(listUrl)).json();
-    const images = (Object.values(listData.query?.pages || {})[0]?.images || []).filter(
-      (img) => /\.(png|jpe?g|webp)$/i.test(img.title) && !EXCLUDE_REGEX.test(img.title)
-    );
+    const { validImages: images } = await getZeldaImagePool(API_WIKI_EN, titreEN, gameTag);
 
     const priorityRules = [
-      (t) => matchRegex && tagStrict.test(t) && matchRegex.test(t),
-      (t) => matchRegex && tagAlt.test(t) && matchRegex.test(t),
-      (t) => tagStrict.test(t) && matchesPlace(t),
-      (t) => tagAlt.test(t) && matchesPlace(t),
-      (t) => tagStrict.test(t),
-      (t) => tagAlt.test(t)
+      (t) => matchRegex && matchesPrimary(t) && matchRegex.test(t),
+      (t) => matchRegex && matchesFallback(t) && matchRegex.test(t),
+      (t) => matchesPrimary(t) && matchesPlace(t),
+      (t) => matchesFallback(t) && matchesPlace(t),
+      (t) => matchesPrimary(t),
+      (t) => matchesFallback(t)
     ];
 
     const candidate = priorityRules

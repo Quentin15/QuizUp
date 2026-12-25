@@ -331,6 +331,13 @@ const quizzes = {
     "jsFile": "js/quiz/quiz-ytb_fr.js",
     "layout": "gd-img"
   },
+  "lieu_zelda_mm": {
+    "titre": "Lieux de Majora's Mask",
+    "image": "images/lieu_zelda_mm.webp",
+    "description": "Testez vos connaissances sur Lieux de Majora's Mask !",
+    "jsFile": "js/quiz/zelda/quiz-lieu_zelda_mm.js",
+    "layout": "gd-img"
+  },
   "lieu_zelda_oot": {
     "titre": "Lieux d'Ocarina of Time",
     "image": "images/lieu_zelda_oot.webp",

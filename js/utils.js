@@ -392,6 +392,7 @@ function registerImageQuiz(id, {
   questionsByType = {},
   defaultQuestion = "Qui est-ce ?",
   items,
+  loadItems,
   resolveItem,
   getImage,
   getWrongPool
@@ -417,9 +418,10 @@ function registerImageQuiz(id, {
     layout,
     async generateQuizQuestions() {
       if (!this._data) {
+        const rawItems = loadItems ? await loadItems() : items;
         if (resolveItem) {
           const results = await Promise.all(
-            items.map(async (item) => {
+            rawItems.map(async (item) => {
               const res = await resolveItem(item);
               if (!res) {
                 console.warn("Image non trouvée :", item.fr || item.nom, item.en ? `(${item.en})` : "");
@@ -429,7 +431,7 @@ function registerImageQuiz(id, {
           );
           this._data = results.filter(Boolean);
         } else {
-          this._data = items;
+          this._data = rawItems;
         }
       }
 

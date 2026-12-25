@@ -2,6 +2,7 @@
 window.QUIZ_DIAGNOSTIC = [
   {
     "name": "Trouver le personnage de Ace Attorney",
+    "category": "ace attorney",
     "path": "js/quiz/ace attorney/quiz-personnage_ace_attorney_aa.js",
     "baseUrl": "https://static.wikia.nocookie.net/aceattorney/images/",
     "nextBaseUrl": "",
@@ -215,6 +216,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Ace Attorney Justice For All",
+    "category": "ace attorney",
     "path": "js/quiz/ace attorney/quiz-personnage_ace_attorney_aa2.js",
     "baseUrl": "https://static.wikia.nocookie.net/aceattorney/images/",
     "nextBaseUrl": "",
@@ -448,6 +450,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Ace Attorney Trials And Tribulations",
+    "category": "ace attorney",
     "path": "js/quiz/ace attorney/quiz-personnage_ace_attorney_aa3.js",
     "baseUrl": "https://static.wikia.nocookie.net/aceattorney/images/",
     "nextBaseUrl": "",
@@ -661,6 +664,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Ace Attorney Apollo Justice",
+    "category": "ace attorney",
     "path": "js/quiz/ace attorney/quiz-personnage_ace_attorney_aa4.js",
     "baseUrl": "https://static.wikia.nocookie.net/aceattorney/images/",
     "nextBaseUrl": "",
@@ -834,6 +838,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Ace Attorney Dual Destinies",
+    "category": "ace attorney",
     "path": "js/quiz/ace attorney/quiz-personnage_ace_attorney_aa5.js",
     "baseUrl": "https://static.wikia.nocookie.net/aceattorney/images/",
     "nextBaseUrl": "",
@@ -1082,2780 +1087,52 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver la célébrité (0 – 2023)",
+    "category": "celebrite",
     "path": "js/quiz/celebrite/quiz-celebrite.js",
-    "baseUrl": "https://static.pantheon.world/profile/people/",
+    "baseUrl": "https://query.wikidata.org/sparql",
     "nextBaseUrl": "",
     "data": [
       {
-        "type": "image",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Siyer-i_Nebi_151b_detail.png",
-        "nom": "Mahomet"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/14627.jpg",
-        "nom": "Isaac Newton"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/17414699.jpg",
-        "nom": "Gengis Khan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/18079.jpg",
-        "nom": "Léonard de Vinci"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/17914.jpg",
-        "nom": "Ludwig van Beethoven"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19334.jpg",
-        "nom": "Marco Polo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/29688374.jpg",
-        "nom": "Galilée"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/69880.jpg",
-        "nom": "Napoléon Ier"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2731583.jpg",
-        "nom": "Adolf Hitler"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5635.jpg",
-        "nom": "Christophe Colomb"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5314.jpg",
-        "nom": "Charlemagne"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/4848272.jpg",
-        "nom": "Donald Trump"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/736.jpg",
-        "nom": "Albert Einstein"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/33163.jpg",
-        "nom": "Wolfgang Amadeus Mozart"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/9906294.jpg",
-        "nom": "Jean-Sébastien Bach"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19914843.jpg",
-        "nom": "Fernand de Magellan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/32603.jpg",
-        "nom": "Vincent van Gogh"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/323592.jpg",
-        "nom": "Nicolas Copernic"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21019.jpg",
-        "nom": "Michel-Ange Buronarroti"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/13623554.jpg",
-        "nom": "Che Guevara"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/7567080.jpg",
-        "nom": "Martin Luther"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1814.jpg",
-        "nom": "Adam Smith"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/18553.jpg",
-        "nom": "Louis XIV"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/45109.jpg",
-        "nom": "Marie-Antoinette"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26992.jpg",
-        "nom": "Soliman le Magnifique"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21473.jpg",
-        "nom": "Nikola Tesla"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16743.jpg",
-        "nom": "Karl Marx"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25525.jpg",
-        "nom": "René Descartes"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/14631.jpg",
-        "nom": "Emmanuel Kant"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15641.jpg",
-        "nom": "Joseph Staline"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/8169.jpg",
-        "nom": "Dante Alighieri"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/29922.jpg",
-        "nom": "Thomas Jefferson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1130.jpg",
-        "nom": "Avicenne"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/32897.jpg",
-        "nom": "William Shakespeare"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/45080.jpg",
-        "nom": "Vasco de Gama"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26983.jpg",
-        "nom": "Saladin"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/10823.jpg",
-        "nom": "Frédéric Chopin"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/8145410.jpg",
-        "nom": "Charles Darwin"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/29778.jpg",
-        "nom": "Thomas Edison"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/24176.jpg",
-        "nom": "Pablo Picasso"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/63747.jpg",
-        "nom": "Mohamed Ali"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/11015252.jpg",
-        "nom": "Lénine"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/24140.jpg",
-        "nom": "Paul de Tarse"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15992.jpg",
-        "nom": "Jimmy Carter"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/14995351.jpg",
-        "nom": "Michael Jackson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25473.jpg",
-        "nom": "Richard Nixon"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15941.jpg",
-        "nom": "Jean-Jacques Rousseau"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1329090.jpg",
-        "nom": "Mustafa Kemal Atatürk"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19242322.jpg",
-        "nom": "Johann Wolfgang von Goethe"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1687680.jpg",
-        "nom": "François"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21492751.jpg",
-        "nom": "Nelson Mandela"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25439083.jpg",
-        "nom": "Tamerlan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/9549.jpg",
-        "nom": "Edgar Allan Poe"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/4068.jpg",
-        "nom": "Blaise Pascal"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/44525.jpg",
-        "nom": "Raphaël"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1425.jpg",
-        "nom": "Antonio Vivaldi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19379.jpg",
-        "nom": "Mohandas Karamchand Gandhi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/11625.jpg",
-        "nom": "Fiodor Dostoïevski"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/6125.jpg",
-        "nom": "Carl Friedrich Gauss"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/4254144.jpg",
-        "nom": "Rembrandt"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16509.jpg",
-        "nom": "Jeanne d'Arc"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15745.jpg",
-        "nom": "Johannes Gutenberg"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15872.jpg",
-        "nom": "J. R. R. Tolkien"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26743.jpg",
-        "nom": "Sigmund Freud"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/12153654.jpg",
-        "nom": "Élisabeth II"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5233.jpg",
-        "nom": "Carl von Linné"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21444.jpg",
-        "nom": "Nicolas Machiavel"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/17566665.jpg",
-        "nom": "Lord Byron"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/13765.jpg",
-        "nom": "Henry Kissinger"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/10671.jpg",
-        "nom": "Friedrich Nietzsche"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/61404.jpg",
-        "nom": "Sylvester Stallone"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2030.jpg",
-        "nom": "Augustin d'Hippone"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/32375.jpg",
-        "nom": "Voltaire"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/13550.jpg",
-        "nom": "Hans Christian Andersen"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/18622119.jpg",
-        "nom": "Léon Tolstoï"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/40112.jpg",
-        "nom": "Salvador Dalí"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/12958.jpg",
-        "nom": "Giuseppe Verdi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/42146.jpg",
-        "nom": "Victor Hugo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/44324.jpg",
-        "nom": "Commode"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5142.jpg",
-        "nom": "Charlie Chaplin"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/54938.jpg",
-        "nom": "Nicolas de Myre"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/851.jpg",
-        "nom": "Alfred Nobel"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/7412236.jpg",
-        "nom": "Steve Jobs"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/649861.jpg",
-        "nom": "Muhammad ibn Musa al-Khwarizmi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/11319.jpg",
-        "nom": "Francis Bacon"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/17740.jpg",
-        "nom": "Louis Pasteur"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/22416.jpg",
-        "nom": "Otto von Bismarck"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1623.jpg",
-        "nom": "Andrew Jackson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/10128.jpg",
-        "nom": "Élisabeth Ire"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/32817.jpg",
-        "nom": "Vladimir Poutine"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15736.jpg",
-        "nom": "Johannes Kepler"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21490957.jpg",
-        "nom": "Thomas d'Aquin"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19318.jpg",
-        "nom": "Marilyn Monroe"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/51271.jpg",
-        "nom": "Louis XVI"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19283178.jpg",
-        "nom": "Benito Mussolini"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/10858.jpg",
-        "nom": "Franz Kafka"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20408.jpg",
-        "nom": "Marie Curie"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/6548.jpg",
-        "nom": "Claude Monet"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19527.jpg",
-        "nom": "Mao Zedong"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/22505048.jpg",
-        "nom": "Huang Xianfan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/12963.jpg",
-        "nom": "Giordano Bruno"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/24953.jpg",
-        "nom": "Pelé"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16143.jpg",
-        "nom": "John Locke"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/7236.jpg",
-        "nom": "Constantin Ier"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2402.jpg",
-        "nom": "Albrecht Dürer"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19444.jpg",
-        "nom": "Miguel de Cervantes"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/12598.jpg",
-        "nom": "Georg Wilhelm Friedrich Hegel"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15770.jpg",
-        "nom": "Jules Verne"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/33265.jpg",
-        "nom": "Winston Churchill"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/9779.jpg",
-        "nom": "Edvard Munch"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26940.jpg",
-        "nom": "Steven Spielberg"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/841.jpg",
-        "nom": "Attila"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/23979.jpg",
-        "nom": "Claude Ptolémée"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/22492.jpg",
-        "nom": "Osman Ier"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16142.jpg",
-        "nom": "James Watt"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/80756.jpg",
-        "nom": "Omar ibn al-Khattâb"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/48449.jpg",
-        "nom": "Marie-Thérèse d'Autriche"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25452.jpg",
-        "nom": "Richard Wagner"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26284.jpg",
-        "nom": "Richard III"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/23805.jpg",
-        "nom": "Jean-Paul II"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/307.jpg",
-        "nom": "Abraham Lincoln"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/12281.jpg",
-        "nom": "Gottfried Wilhelm Leibniz"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/8239846.jpg",
-        "nom": "Bob Marley"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/700.jpg",
-        "nom": "Arthur Schopenhauer"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/13736167.jpg",
-        "nom": "Paul McCartney"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/34226.jpg",
-        "nom": "Youri Gagarine"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21463370.jpg",
-        "nom": "Pierre Paul Rubens"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5043192.jpg",
-        "nom": "Hillary Clinton"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19455.jpg",
-        "nom": "Max Weber"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16094.jpg",
-        "nom": "Joseph Haydn"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/29490.jpg",
-        "nom": "Saddam Hussein"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/162276.jpg",
-        "nom": "Frida Kahlo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/34289.jpg",
-        "nom": "Yasser Arafat"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/54956.jpg",
-        "nom": "Montesquieu"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/44888.jpg",
-        "nom": "Franz Schubert"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1624.jpg",
-        "nom": "Andrew Johnson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19763.jpg",
-        "nom": "Martin Van Buren"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/31752.jpg",
-        "nom": "Ulysses S. Grant"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/12775.jpg",
-        "nom": "Georg Friedrich Haendel"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/17902.jpg",
-        "nom": "Leonhard Euler"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/54247.jpg",
-        "nom": "Louis XV"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20979.jpg",
-        "nom": "Mikhaïl Gorbatchev"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/983.jpg",
-        "nom": "Albert Camus"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/70716.jpg",
-        "nom": "Charles Quint"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/61325.jpg",
-        "nom": "Wilhelm Röntgen"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/11638.jpg",
-        "nom": "François d'Assise"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/153029.jpg",
-        "nom": "Élisabeth de Wittelsbach"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21632.jpg",
-        "nom": "Néron"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/7018.jpg",
-        "nom": "Le Caravage"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/51465.jpg",
-        "nom": "Molière"
+        "nom": "Test API Wikidata SPARQL — Trouver la célébrité (0 – 2023)",
+        "type": "json-api",
+        "apiUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20WHERE%20%7B%20wd%3AQ937%20wdt%3AP31%20%3Fitem%20%7D%20LIMIT%201"
       }
-    ]
+    ],
+    "type": "json-api"
   },
   {
     "name": "Trouver la célébrité née au XXe siècle",
+    "category": "celebrite",
     "path": "js/quiz/celebrite/quiz-celebrite_XXe.js",
-    "baseUrl": "https://static.pantheon.world/profile/people/",
+    "baseUrl": "https://query.wikidata.org/sparql",
     "nextBaseUrl": "",
     "data": [
       {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/4848272.jpg",
-        "nom": "Donald Trump"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/13623554.jpg",
-        "nom": "Che Guevara"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/63747.jpg",
-        "nom": "Mohamed Ali"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15992.jpg",
-        "nom": "Jimmy Carter"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/14995351.jpg",
-        "nom": "Michael Jackson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25473.jpg",
-        "nom": "Richard Nixon"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1687680.jpg",
-        "nom": "François"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21492751.jpg",
-        "nom": "Nelson Mandela"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/12153654.jpg",
-        "nom": "Élisabeth II"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/13765.jpg",
-        "nom": "Henry Kissinger"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/61404.jpg",
-        "nom": "Sylvester Stallone"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/40112.jpg",
-        "nom": "Salvador Dalí"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/7412236.jpg",
-        "nom": "Steve Jobs"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/32817.jpg",
-        "nom": "Vladimir Poutine"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19318.jpg",
-        "nom": "Marilyn Monroe"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/24953.jpg",
-        "nom": "Pelé"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26940.jpg",
-        "nom": "Steven Spielberg"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/23805.jpg",
-        "nom": "Jean-Paul II"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/8239846.jpg",
-        "nom": "Bob Marley"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/13736167.jpg",
-        "nom": "Paul McCartney"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/34226.jpg",
-        "nom": "Youri Gagarine"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5043192.jpg",
-        "nom": "Hillary Clinton"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/29490.jpg",
-        "nom": "Saddam Hussein"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/162276.jpg",
-        "nom": "Frida Kahlo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/34289.jpg",
-        "nom": "Yasser Arafat"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20979.jpg",
-        "nom": "Mikhaïl Gorbatchev"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/983.jpg",
-        "nom": "Albert Camus"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/42068.jpg",
-        "nom": "Freddie Mercury"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/18995.jpg",
-        "nom": "Martin Scorsese"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2397.jpg",
-        "nom": "Anthony Hopkins"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16340.jpg",
-        "nom": "Jean-Paul Sartre"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/309161.jpg",
-        "nom": "Alain Delon"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/53029.jpg",
-        "nom": "Mouammar Kadhafi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20796.jpg",
-        "nom": "Malcolm X"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/14626.jpg",
-        "nom": "Ingmar Bergman"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/37313.jpg",
-        "nom": "Bruce Lee"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/145422.jpg",
-        "nom": "Joe Biden"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/42620.jpg",
-        "nom": "Grace Kelly"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19376148.jpg",
-        "nom": "Stephen Hawking"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/9288.jpg",
-        "nom": "Elvis Presley"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5119376.jpg",
-        "nom": "John Fitzgerald Kennedy"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21247.jpg",
-        "nom": "Neil Armstrong"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/38301.jpg",
-        "nom": "Fidel Castro"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/3845.jpg",
-        "nom": "Brigitte Bardot"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/444222.jpg",
-        "nom": "Narendra Modi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/49562.jpg",
-        "nom": "Nicolae Ceaușescu"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/66069.jpg",
-        "nom": "Harald V de Norvège"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25433.jpg",
-        "nom": "Ronald Reagan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19718837.jpg",
-        "nom": "Kim Il-sung"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/909036.jpg",
-        "nom": "Elon Musk"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1208.jpg",
-        "nom": "Alan Turing"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/64963.jpg",
-        "nom": "Édith Piaf"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/10287.jpg",
-        "nom": "Hirohito"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/50151.jpg",
-        "nom": "Léonid Brejnev"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/58925.jpg",
-        "nom": "Margrethe II de Danemark"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/161570.jpg",
-        "nom": "Pablo Escobar"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/57187.jpg",
-        "nom": "Mick Jagger"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/804581.jpg",
-        "nom": "Anne Frank"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/32917.jpg",
-        "nom": "Walt Disney"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/17652.jpg",
-        "nom": "Lee Harvey Oswald"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/160811.jpg",
-        "nom": "Camilla, duchesse de Cornouailles"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/232595.jpg",
-        "nom": "Mahmoud Abbas"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19831.jpg",
-        "nom": "Margaret Thatcher"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20312.jpg",
-        "nom": "Hayao Miyazaki"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/147367.jpg",
-        "nom": "Aretha Franklin"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/152680.jpg",
-        "nom": "Franz Beckenbauer"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/23278520.jpg",
-        "nom": "Boris Eltsine"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/72671.jpg",
-        "nom": "Angela Merkel"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/41906.jpg",
-        "nom": "Al Pacino"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1806.jpg",
-        "nom": "Arnold Schwarzenegger"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20913302.jpg",
-        "nom": "Robert De Niro"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16245.jpg",
-        "nom": "Janis Joplin"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26909.jpg",
-        "nom": "Silvio Berlusconi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/62034.jpg",
-        "nom": "Simone de Beauvoir"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26232.jpg",
-        "nom": "Rouhollah Khomeini"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/154099.jpg",
-        "nom": "Kim Jong-il"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/24027.jpg",
-        "nom": "Jean-Paul Ier"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2944.jpg",
-        "nom": "Ariel Sharon"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/39034.jpg",
-        "nom": "Robert Oppenheimer"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/43983.jpg",
-        "nom": "Yitzhak Rabin"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/347105.jpg",
-        "nom": "Mère Teresa"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/186224.jpg",
-        "nom": "Osho"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26276416.jpg",
-        "nom": "Johan Cruyff"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15852.jpg",
-        "nom": "John Lennon"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/27827075.jpg",
-        "nom": "Gabriel García Márquez"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/11891.jpg",
-        "nom": "George Orwell"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/37413.jpg",
-        "nom": "Astrid Lindgren"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/62093.jpg",
-        "nom": "Philippe Mountbatten"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/255195.jpg",
-        "nom": "Tueur du Zodiaque"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/33130.jpg",
-        "nom": "Werner Heisenberg"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15898.jpg",
-        "nom": "John Major"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/64966.jpg",
-        "nom": "Maria Callas"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/56472.jpg",
-        "nom": "Benyamin Netanyahou"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/361176.jpg",
-        "nom": "Bernie Sanders"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/39660.jpg",
-        "nom": "Benoît XVI"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/80696.jpg",
-        "nom": "Cher"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/52139.jpg",
-        "nom": "Audrey Hepburn"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/43373.jpg",
-        "nom": "Clint Eastwood"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/145325.jpg",
-        "nom": "Marlene Dietrich"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5042706.jpg",
-        "nom": "Al Gore"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/39775920.jpg",
-        "nom": "Nouri Bousahmein"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/58002424.jpg",
-        "nom": "Aurélien Tchouaméni"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/55941004.jpg",
-        "nom": "Ferran Torres"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/49503072.jpg",
-        "nom": "Dušan Vlahović"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/63445204.jpg",
-        "nom": "Ester Expósito"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/49538223.jpg",
-        "nom": "Alphonso Davies"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/54622721.jpg",
-        "nom": "Dominik Szoboszlai"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/55662294.jpg",
-        "nom": "Phil Foden"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/54824287.jpg",
-        "nom": "Jadon Sancho"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/61423411.jpg",
-        "nom": "Conor Gallagher"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/58930059.jpg",
-        "nom": "Julián Álvarez"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/53991642.jpg",
-        "nom": "Vinícius Júnior"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/54333646.jpg",
-        "nom": "Erling Haaland"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/18933396.jpg",
-        "nom": "Augusto Pinochet"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/24326.jpg",
-        "nom": "Pol Pot"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/339.jpg",
-        "nom": "Ayn Rand"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19596649.jpg",
-        "nom": "Adolf Eichmann"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/48569.jpg",
-        "nom": "Shimon Peres"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1828.jpg",
-        "nom": "Amitabh Bachchan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/10264.jpg",
-        "nom": "Enrico Fermi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/376619.jpg",
-        "nom": "Recep Tayyip Erdoğan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/205150.jpg",
-        "nom": "Ferenc Puskás"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/32003.jpg",
-        "nom": "Umberto Eco"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/43913.jpg",
-        "nom": "Anthony Quinn"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/8205.jpg",
-        "nom": "Deng Xiaoping"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/51879.jpg",
-        "nom": "Gamal Abdel Nasser"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/864.jpg",
-        "nom": "Andy Warhol"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/60886.jpg",
-        "nom": "Lev Yachine"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/14059.jpg",
-        "nom": "Howard Hughes"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/8485.jpg",
-        "nom": "Diego Maradona"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/36679.jpg",
-        "nom": "Milan Kundera"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/95184.jpg",
-        "nom": "Hannah Arendt"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/84508.jpg",
-        "nom": "Josef Mengele"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/27123535.jpg",
-        "nom": "Lech Wałęsa"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/23292229.jpg",
-        "nom": "Akihito"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/45967.jpg",
-        "nom": "Richard Burton"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/3414021.jpg",
-        "nom": "George Walker Bush"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/51487.jpg",
-        "nom": "Salvador Allende"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26709.jpg",
-        "nom": "Sean Connery"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/11786.jpg",
-        "nom": "Federico Fellini"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/63299.jpg",
-        "nom": "Václav Havel"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20065598.jpg",
-        "nom": "Mohammad Reza Pahlavi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/65064.jpg",
-        "nom": "Lee Kuan Yew"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/63517.jpg",
-        "nom": "Bette Davis"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/387608.jpg",
-        "nom": "Louis de Funès"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/22468.jpg",
-        "nom": "Oussama ben Laden"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19903.jpg",
-        "nom": "Marlon Brando"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/47643.jpg",
-        "nom": "Michel Foucault"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/45380.jpg",
-        "nom": "Jean-Paul Belmondo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26683.jpg",
-        "nom": "Stanley Kubrick"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/144936.jpg",
-        "nom": "Jackie Chan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/44463.jpg",
-        "nom": "Sophia Loren"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/227696.jpg",
-        "nom": "Luciano Pavarotti"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/3747.jpg",
-        "nom": "Bill Gates"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16623.jpg",
-        "nom": "Karl Popper"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/14573.jpg",
-        "nom": "Isaac Asimov"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/872.jpg",
-        "nom": "Akira Kurosawa"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20238168.jpg",
-        "nom": "Tenzin Gyatso"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/104743.jpg",
-        "nom": "Carl XVI Gustaf de Suède"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/49522.jpg",
-        "nom": "Anouar el-Sadate"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2049120.jpg",
-        "nom": "Salmane ben Abdelaziz Al Saoud"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/104940.jpg",
-        "nom": "Danny DeVito"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16273.jpg",
-        "nom": "James Stewart"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/385653.jpg",
-        "nom": "Ali Khamenei"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/180568.jpg",
-        "nom": "Anni-Frid Lyngstad"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/62682.jpg",
-        "nom": "Avul Pakir Jainulabdeen Abdul Kalam"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/51884.jpg",
-        "nom": "Hosni Moubarak"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/7673195.jpg",
-        "nom": "Pablo Neruda"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/10277.jpg",
-        "nom": "Ennio Morricone"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/48422.jpg",
-        "nom": "José Saramago"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/11955.jpg",
-        "nom": "George Herbert Walker Bush"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/66068.jpg",
-        "nom": "Olav V de Norvège"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2017814.jpg",
-        "nom": "Xi Jinping"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/39764.jpg",
-        "nom": "Jacques Chirac"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/623737.jpg",
-        "nom": "Cristiano Ronaldo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1625.jpg",
-        "nom": "Alexandre Soljenitsyne"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/82981.jpg",
-        "nom": "Charles Lindbergh"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/97666.jpg",
-        "nom": "Michael Collins"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/43165.jpg",
-        "nom": "Toni Morrison"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/615788.jpg",
-        "nom": "Alfredo Di Stéfano"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/700574.jpg",
-        "nom": "Garrincha"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/169798.jpg",
-        "nom": "Sonia Gandhi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/50122.jpg",
-        "nom": "Iouri Andropov"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/154224.jpg",
-        "nom": "Romy Schneider"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/263914.jpg",
-        "nom": "Toto Cutugno"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/10286.jpg",
-        "nom": "Enver Hoxha"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/493900.jpg",
-        "nom": "Patrick Swayze"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/38567.jpg",
-        "nom": "Margaret, princesse du Royaume-Uni"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25914.jpg",
-        "nom": "Reinhard Heydrich"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/47473569.jpg",
-        "nom": "Bud Spencer"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/9210500.jpg",
-        "nom": "Eva Braun"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/3356.jpg",
-        "nom": "Bill Clinton"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/38367.jpg",
-        "nom": "Oskar Schindler"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/172313.jpg",
-        "nom": "Gerd Müller"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/86665.jpg",
-        "nom": "Jim Carrey"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/32901.jpg",
-        "nom": "Woody Allen"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/61797.jpg",
-        "nom": "Yul Brynner"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/23552524.jpg",
-        "nom": "Eusébio"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/301882.jpg",
-        "nom": "Abraham Maslow"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/65145.jpg",
-        "nom": "Paulo Coelho"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/471806.jpg",
-        "nom": "António Guterres"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/51584.jpg",
-        "nom": "Eva Perón"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/53242.jpg",
-        "nom": "Robin Williams"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/37998.jpg",
-        "nom": "François Mitterrand"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/125248.jpg",
-        "nom": "Charles, roi d'Angleterre"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/8520.jpg",
-        "nom": "Dmitri Chostakovitch"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/7407293.jpg",
-        "nom": "Rodrigo Duterte"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16844.jpg",
-        "nom": "Kofi Annan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26954.jpg",
-        "nom": "Stephen King"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/192196.jpg",
-        "nom": "Valentina Terechkova"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1714459.jpg",
-        "nom": "Ferruccio Lamborghini"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/42278.jpg",
-        "nom": "Sepp Blatter"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20584.jpg",
-        "nom": "Morgan Freeman"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/75795.jpg",
-        "nom": "Juan Carlos Ier d'Espagne"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/172395.jpg",
-        "nom": "Larry Ellison"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/43223.jpg",
-        "nom": "Alex Ferguson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20076.jpg",
-        "nom": "Martin Luther King"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/773158.jpg",
-        "nom": "Caitlyn Jenner"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/91345.jpg",
-        "nom": "Charles Aznavour"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/42635.jpg",
-        "nom": "Charles Manson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/229198.jpg",
-        "nom": "Haruki Murakami"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/12590.jpg",
-        "nom": "Grace Hopper"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/59765.jpg",
-        "nom": "Léopold III"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/82061.jpg",
-        "nom": "Tina Turner"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25428.jpg",
-        "nom": "Roman Polanski"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/18313.jpg",
-        "nom": "Louis Armstrong"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/52269.jpg",
-        "nom": "Edward Heath"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/99328.jpg",
-        "nom": "Luiz Inácio Lula da Silva"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/151210.jpg",
-        "nom": "Hu Jintao"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25493.jpg",
-        "nom": "Ridley Scott"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/90142.jpg",
-        "nom": "Moshe Dayan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/37782.jpg",
-        "nom": "Edward Teller"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/59600.jpg",
-        "nom": "Charles Bukowski"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19554473.jpg",
-        "nom": "Julio Iglesias"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/80830.jpg",
-        "nom": "Ahmed Yassine"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/17272.jpg",
-        "nom": "Konstantin Tchernenko"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/292315.jpg",
-        "nom": "Gina Lollobrigida"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25862556.jpg",
-        "nom": "Slobodan Milošević"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/8786.jpg",
-        "nom": "David Bowie"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/142528.jpg",
-        "nom": "Jeff Bezos"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/303951.jpg",
-        "nom": "Vince McMahon"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/30278.jpg",
-        "nom": "Terence Hill"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/41896.jpg",
-        "nom": "Helmut Kohl"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/80482.jpg",
-        "nom": "Beatrix"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5030380.jpg",
-        "nom": "Gerald Ford"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/75392.jpg",
-        "nom": "Anastasia Nikolaïevna de Russie"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/44059.jpg",
-        "nom": "Harrison Ford"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/211518.jpg",
-        "nom": "Warren Buffett"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16288.jpg",
-        "nom": "Jürgen Habermas"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/38253.jpg",
-        "nom": "Jean Reno"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/4637590.jpg",
-        "nom": "Bob Dylan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/5052197.jpg",
-        "nom": "Elton John"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/136763.jpg",
-        "nom": "Ingvar Kamprad"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/42897.jpg",
-        "nom": "Alexander Dubček"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/32788.jpg",
-        "nom": "Vivien Leigh"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/45379.jpg",
-        "nom": "Catherine Deneuve"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16153.jpg",
-        "nom": "Jacques Lacan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/145584.jpg",
-        "nom": "Dalida"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/168255.jpg",
-        "nom": "Pier Paolo Pasolini"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/43936684.jpg",
-        "nom": "Park Chung-hee"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/54533.jpg",
-        "nom": "Lyndon Baines Johnson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/372898.jpg",
-        "nom": "Adriano Celentano"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/11181.jpg",
-        "nom": "Frank Sinatra"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/221749.jpg",
-        "nom": "Raúl Castro"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/45238.jpg",
-        "nom": "Gérard Depardieu"
-      },
-      {
-        "type": "image",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/JohnvonNeumann-LosAlamos.jpg",
-        "nom": "John von Neumann"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/161870.jpg",
-        "nom": "Marcello Mastroianni"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21111.jpg",
-        "nom": "Nicolas Cage"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/415175.jpg",
-        "nom": "Vin Diesel"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/806188.jpg",
-        "nom": "Stepan Bandera"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/197967.jpg",
-        "nom": "Hans-Adam II"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/563975.jpg",
-        "nom": "François Hollande"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/23306893.jpg",
-        "nom": "Gerhard Schröder"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/352699.jpg",
-        "nom": "Shahrukh Khan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/175855.jpg",
-        "nom": "Karl Lagerfeld"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16095.jpg",
-        "nom": "Jimi Hendrix"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15135713.jpg",
-        "nom": "Jim Morrison"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/27640.jpg",
-        "nom": "Samuel Beckett"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/24095.jpg",
-        "nom": "Diana Spencer"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/235307.jpg",
-        "nom": "Claudia Cardinale"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/64372.jpg",
-        "nom": "Jacqueline Kennedy-Onassis"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/70315.jpg",
-        "nom": "Debbie Reynolds"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/23473348.jpg",
-        "nom": "Günter Grass"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/102567.jpg",
-        "nom": "John Forbes Nash"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/251388.jpg",
-        "nom": "Herbert von Karajan"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/101631.jpg",
-        "nom": "Yukio Mishima"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/50960.jpg",
-        "nom": "Joan Baez"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/677558.jpg",
-        "nom": "Mário Zagallo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/13947321.jpg",
-        "nom": "Sergio Mattarella"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/39879.jpg",
-        "nom": "Alan Rickman"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/62935.jpg",
-        "nom": "Claus von Stauffenberg"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/39768.jpg",
-        "nom": "Erich Honecker"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/592734.jpg",
-        "nom": "Demis Roussos"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/203756.jpg",
-        "nom": "Rama IX"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19535.jpg",
-        "nom": "Mikhaïl Kalachnikov"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/18617829.jpg",
-        "nom": "Jack Nicholson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/20767.jpg",
-        "nom": "Menahem Begin"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/15179.jpg",
-        "nom": "Indira Gandhi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/49240.jpg",
-        "nom": "Patrice Lumumba"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/77880.jpg",
-        "nom": "Zinédine Zidane"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2847.jpg",
-        "nom": "Aung San Suu Kyi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/49260.jpg",
-        "nom": "Willy Brandt"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19544151.jpg",
-        "nom": "Claude Lévi-Strauss"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2991932.jpg",
-        "nom": "Ursula von der Leyen"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/142056.jpg",
-        "nom": "Madonna"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/31341.jpg",
-        "nom": "Tupac Shakur"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21566.jpg",
-        "nom": "Noam Chomsky"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/12731.jpg",
-        "nom": "George Harrison"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19965375.jpg",
-        "nom": "Leonard Cohen"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/266108.jpg",
-        "nom": "Naruhito"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/18622157.jpg",
-        "nom": "James Dean"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2204067.jpg",
-        "nom": "Nicholas Winton"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/2786.jpg",
-        "nom": "Andreï Sakharov"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/143377.jpg",
-        "nom": "Ted Bundy"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/534366.jpg",
-        "nom": "Barack Obama"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/251592.jpg",
-        "nom": "Georges Pompidou"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/109275.jpg",
-        "nom": "Pierre Bourdieu"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/40486.jpg",
-        "nom": "Niki Lauda"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/38584473.jpg",
-        "nom": "Gueorgui Malenkov"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/105389.jpg",
-        "nom": "Jeff Beck"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/162617.jpg",
-        "nom": "Chuck Norris"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/410610.jpg",
-        "nom": "Simo Häyhä"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/43337.jpg",
-        "nom": "Katharine Hepburn"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19186951.jpg",
-        "nom": "Abdallah ben Abdelaziz Al Saoud"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/42148.jpg",
-        "nom": "Dustin Hoffman"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/6951166.jpg",
-        "nom": "George Soros"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/37256.jpg",
-        "nom": "Michel Ier, roi de Roumanie"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/8855.jpg",
-        "nom": "Dr. Seuss"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/676.jpg",
-        "nom": "Andreï Tarkovski"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/42357.jpg",
-        "nom": "Elizabeth Taylor"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/24742.jpg",
-        "nom": "Paul Dirac"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/63390.jpg",
-        "nom": "Meryl Streep"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/25523.jpg",
-        "nom": "Richard Feynman"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/954.jpg",
-        "nom": "Albert Speer"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/78781.jpg",
-        "nom": "Michael Douglas"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/72590.jpg",
-        "nom": "Eugène Ionesco"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1944176.jpg",
-        "nom": "Baba Vanga"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1470997.jpg",
-        "nom": "Joan Fuster"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/9505.jpg",
-        "nom": "Elias Canetti"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/17077.jpg",
-        "nom": "Konrad Lorenz"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/16252.jpg",
-        "nom": "Jacques-Yves Cousteau"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/54132.jpg",
-        "nom": "Olof Palme"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/22742941.jpg",
-        "nom": "Ratko Mladić"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/64673.jpg",
-        "nom": "Bruce Willis"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1142794.jpg",
-        "nom": "Carlo Ancelotti"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/232847.jpg",
-        "nom": "Aram Khatchatourian"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/30391.jpg",
-        "nom": "Theodor W. Adorno"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/21995.jpg",
-        "nom": "Naguib Mahfouz"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/19640.jpg",
-        "nom": "Milton Friedman"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/22995.jpg",
-        "nom": "Patti Smith"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/3854049.jpg",
-        "nom": "Annie Ernaux"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/614825.jpg",
-        "nom": "Montserrat Caballé"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/41562.jpg",
-        "nom": "Ingrid Bergman"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/163618.jpg",
-        "nom": "Michael Gambon"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/177316.jpg",
-        "nom": "Viktor Frankl"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/154698.jpg",
-        "nom": "Will Smith"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/143745.jpg",
-        "nom": "Albert II"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/17562.jpg",
-        "nom": "Leni Riefenstahl"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/206186.jpg",
-        "nom": "Francis Bacon"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/53494.jpg",
-        "nom": "Christopher Lee"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/64182.jpg",
-        "nom": "Liam Neeson"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/393805.jpg",
-        "nom": "Viktor Ianoukovytch"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/26458.jpg",
-        "nom": "Rosa Parks"
+        "nom": "Test API Wikidata SPARQL — Trouver la célébrité née au XXe siècle",
+        "type": "json-api",
+        "apiUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20WHERE%20%7B%20wd%3AQ937%20wdt%3AP31%20%3Fitem%20%7D%20LIMIT%201"
       }
-    ]
+    ],
+    "type": "json-api"
   },
   {
     "name": "Trouver la célébrité née au XXIe siècle",
+    "category": "celebrite",
     "path": "js/quiz/celebrite/quiz-celebrite_XXIe.js",
-    "baseUrl": "https://static.pantheon.world/profile/people/",
+    "baseUrl": "https://query.wikidata.org/sparql",
     "nextBaseUrl": "",
     "data": [
       {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/53100485.jpg",
-        "nom": "Olivia Rodrigo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/59214935.jpg",
-        "nom": "Greta Thunberg"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/61455772.jpg",
-        "nom": "Jude Bellingham"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/59100632.jpg",
-        "nom": "Antony"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/70281973.jpg",
-        "nom": "IShowSpeed"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/55689820.jpg",
-        "nom": "Rodrygo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/60029724.jpg",
-        "nom": "Khvicha Kvaratskhelia"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/39790655.jpg",
-        "nom": "Prince George de Cambridge"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/68382945.jpg",
-        "nom": "Gavi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/60061043.jpg",
-        "nom": "Jannik Sinner"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/52475014.jpg",
-        "nom": "Takefusa Kubo"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/60433163.jpg",
-        "nom": "Eduardo Camavinga"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/61557884.jpg",
-        "nom": "Pedri"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/62810909.jpg",
-        "nom": "Charli D'Amelio"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/61605140.jpg",
-        "nom": "Ansu Fati"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/63121147.jpg",
-        "nom": "Carlos Alcaraz"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/43771034.jpg",
-        "nom": "Princesse Charlotte de Cambridge"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/68519941.jpg",
-        "nom": "Arda Güler"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/64180169.jpg",
-        "nom": "Jamal Musiala"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/53785363.jpg",
-        "nom": "Billie Eilish"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/50229776.jpg",
-        "nom": "Jenna Ortega"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/41938992.jpg",
-        "nom": "Maddie Ziegler"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/59601577.jpg",
-        "nom": "Curtis Jones"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/71691936.jpg",
-        "nom": "Lamine Yamal"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/3041968.jpg",
-        "nom": "Leonor de Borbón y Ortiz"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/51838558.jpg",
-        "nom": "Iga Świątek"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/3823770.jpg",
-        "nom": "Hassan du Maroc"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/63879136.jpg",
-        "nom": "Xavi Simons"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/58933400.jpg",
-        "nom": "Lee Kang-in"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/10967745.jpg",
-        "nom": "Sofía de Borbón y Ortiz"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/62235661.jpg",
-        "nom": "Joško Gvardiol"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/65737018.jpg",
-        "nom": "Enzo Fernández"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/438962.jpg",
-        "nom": "Ingrid Alexandra de Norvège"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/68446141.jpg",
-        "nom": "Alejandro Balde"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/1122397.jpg",
-        "nom": "Aiko de Toshi"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/59155375.jpg",
-        "nom": "Jérémy Doku"
-      },
-      {
-        "type": "image",
-        "url": "https://static.pantheon.world/profile/people/65683140.jpg",
-        "nom": "Rasmus Højlund"
+        "nom": "Test API Wikidata SPARQL — Trouver la célébrité née au XXIe siècle",
+        "type": "json-api",
+        "apiUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20WHERE%20%7B%20wd%3AQ937%20wdt%3AP31%20%3Fitem%20%7D%20LIMIT%201"
       }
-    ]
+    ],
+    "type": "json-api"
   },
   {
     "name": "Quiz F-Zero X",
+    "category": "f-zero x",
     "path": "js/quiz/f-zero x/quiz-f_zero_x.js",
     "baseUrl": "https://static.wikia.nocookie.net/fzero/images/",
     "nextBaseUrl": "",
@@ -4284,6 +1561,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de F-Zero X",
+    "category": "f-zero x",
     "path": "js/quiz/f-zero x/quiz-musique_f_zero_x.js",
     "baseUrl": "https://jetta.vgmtreasurechest.com/soundtracks/f-zero-x-original-soundtrack/",
     "nextBaseUrl": "",
@@ -4372,6 +1650,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de Ghost Trick",
+    "category": "ghost trick",
     "path": "js/quiz/ghost trick/quiz-musique_ghost_trick.js",
     "baseUrl": "https://lambda.vgmtreasurechest.com/soundtracks/ghost-trick-phantom-detective-ds-gamerip-2010/",
     "nextBaseUrl": "",
@@ -4555,6 +1834,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Ghost Trick",
+    "category": "ghost trick",
     "path": "js/quiz/ghost trick/quiz-personnage_ghost_trick.js",
     "baseUrl": "https://static.wikia.nocookie.net/ghosttrick/images/",
     "nextBaseUrl": "",
@@ -4738,6 +2018,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de Professeur Layton et l'Héritage des Aslantes",
+    "category": "layton",
     "path": "js/quiz/layton/quiz-musique_layton_ha.js",
     "baseUrl": "https://lambda.vgmtreasurechest.com/soundtracks/professor-layton-and-the-azran-legacy/",
     "nextBaseUrl": "",
@@ -4901,6 +2182,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de Professeur Layton et le Masque des Miracles",
+    "category": "layton",
     "path": "js/quiz/layton/quiz-musique_layton_mm.js",
     "baseUrl": "https://nu.vgmtreasurechest.com/soundtracks/professor-layton-and-the-miracle-mask/",
     "nextBaseUrl": "",
@@ -5079,6 +2361,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le chanteur anglais",
+    "category": "musique",
     "path": "js/quiz/musique/musique_ang/quiz-chanteur_ang.js",
     "baseUrl": "",
     "nextBaseUrl": "",
@@ -5561,7 +2844,40 @@ window.QUIZ_DIAGNOSTIC = [
     ]
   },
   {
+    "name": "Musiques de Depeche Mode",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_ang/quiz-depeche_mode.js",
+    "baseUrl": "https://itunes.apple.com/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "itunes-api",
+        "nom": "Test API iTunes — Depeche Mode (FR)",
+        "artist": "Depeche Mode",
+        "country": "FR"
+      }
+    ],
+    "type": "itunes-api"
+  },
+  {
+    "name": "Musiques de Led Zeppelin",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_ang/quiz-led_zeppelin.js",
+    "baseUrl": "https://itunes.apple.com/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "itunes-api",
+        "nom": "Test API iTunes — Led Zeppelin (FR)",
+        "artist": "Led Zeppelin",
+        "country": "FR"
+      }
+    ],
+    "type": "itunes-api"
+  },
+  {
     "name": "Trouver la musique anglaise",
+    "category": "musique",
     "path": "js/quiz/musique/musique_ang/quiz-musique_ang.js",
     "baseUrl": "",
     "nextBaseUrl": "",
@@ -6069,7 +3385,72 @@ window.QUIZ_DIAGNOSTIC = [
     ]
   },
   {
+    "name": "Musiques de Olivia Rodrigo",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_ang/quiz-olivia_rodrigo.js",
+    "baseUrl": "https://itunes.apple.com/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "itunes-api",
+        "nom": "Test API iTunes — Olivia Rodrigo (FR)",
+        "artist": "Olivia Rodrigo",
+        "country": "FR"
+      }
+    ],
+    "type": "itunes-api"
+  },
+  {
+    "name": "Musiques de Pink Floyd",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_ang/quiz-pink_floyd.js",
+    "baseUrl": "https://itunes.apple.com/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "itunes-api",
+        "nom": "Test API iTunes — Pink Floyd (FR)",
+        "artist": "Pink Floyd",
+        "country": "FR"
+      }
+    ],
+    "type": "itunes-api"
+  },
+  {
+    "name": "Musiques de Queen",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_ang/quiz-queen.js",
+    "baseUrl": "https://itunes.apple.com/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "itunes-api",
+        "nom": "Test API iTunes — Queen (FR)",
+        "artist": "Queen",
+        "country": "FR"
+      }
+    ],
+    "type": "itunes-api"
+  },
+  {
+    "name": "Musiques de Calogero",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_fr/quiz-calogero.js",
+    "baseUrl": "https://itunes.apple.com/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "itunes-api",
+        "nom": "Test API iTunes — Calogero (FR)",
+        "artist": "Calogero",
+        "country": "FR"
+      }
+    ],
+    "type": "itunes-api"
+  },
+  {
     "name": "Trouver l'artiste (musiques françaises des années 2010)",
+    "category": "musique",
     "path": "js/quiz/musique/musique_fr/quiz-chanteur_fr_2010s.js",
     "baseUrl": "",
     "nextBaseUrl": "",
@@ -6212,7 +3593,55 @@ window.QUIZ_DIAGNOSTIC = [
     ]
   },
   {
+    "name": "Musiques de Jean-Jacques Goldman",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_fr/quiz-goldman.js",
+    "baseUrl": "https://itunes.apple.com/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "itunes-api",
+        "nom": "Test API iTunes — Jean-Jacques Goldman (FR)",
+        "artist": "Jean-Jacques Goldman",
+        "country": "FR"
+      }
+    ],
+    "type": "itunes-api"
+  },
+  {
+    "name": "Musiques de Grégory Lemarchal",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_fr/quiz-lemarchal.js",
+    "baseUrl": "https://itunes.apple.com/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "itunes-api",
+        "nom": "Test API iTunes — Grégory Lemarchal (FR)",
+        "artist": "Grégory Lemarchal",
+        "country": "FR"
+      }
+    ],
+    "type": "itunes-api"
+  },
+  {
+    "name": "Trouver la musique française des années 2000",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_fr/quiz-musique_fr_2000s.js",
+    "baseUrl": "",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "config-error",
+        "nom": "Tableau de données manquant",
+        "error": "Le quiz référence `items: data`, mais aucun tableau `data` n'est déclaré dans le fichier."
+      }
+    ],
+    "type": "config-error"
+  },
+  {
     "name": "Trouver la musique française des années 2010",
+    "category": "musique",
     "path": "js/quiz/musique/musique_fr/quiz-musique_fr_2010s.js",
     "baseUrl": "",
     "nextBaseUrl": "",
@@ -6385,7 +3814,24 @@ window.QUIZ_DIAGNOSTIC = [
     ]
   },
   {
+    "name": "Musiques de Niagara",
+    "category": "musique",
+    "path": "js/quiz/musique/musique_fr/quiz-niagara.js",
+    "baseUrl": "https://itunes.apple.com/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "itunes-api",
+        "nom": "Test API iTunes — Niagara (FR)",
+        "artist": "Niagara",
+        "country": "FR"
+      }
+    ],
+    "type": "itunes-api"
+  },
+  {
     "name": "Musiques de Pokémon Rouge, Vert, Bleu et Jaune",
+    "category": "pokémon",
     "path": "js/quiz/pokémon/quiz-musique_pokemon_gen_1.js",
     "baseUrl": "https://vgmtreasurechest.com/soundtracks/pokemon-red-green-blue-yellow/",
     "nextBaseUrl": "",
@@ -6614,6 +4060,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de Pokémon Noir et Blanc",
+    "category": "pokémon",
     "path": "js/quiz/pokémon/quiz-musique_pokemon_gen_5.js",
     "baseUrl": "https://vgmtreasurechest.com/soundtracks/pokemon-black-and-white/",
     "nextBaseUrl": "",
@@ -7536,9 +4983,9 @@ window.QUIZ_DIAGNOSTIC = [
     ]
   },
   {
-    "name": "trouver_pokemon",
+    "name": "Trouver le Pokémon (Gen 1–9)",
+    "category": "pokémon",
     "path": "js/quiz/pokémon/quiz-trouver_pokemon.js",
-    "type": "tyradex-api",
     "baseUrl": "https://tyradex.app/api/v1/",
     "nextBaseUrl": "",
     "data": [
@@ -7547,10 +4994,21 @@ window.QUIZ_DIAGNOSTIC = [
         "gen": 1,
         "type": "tyradex-api"
       }
-    ]
+    ],
+    "type": "tyradex-api"
+  },
+  {
+    "name": "Alan Turing",
+    "category": "Général",
+    "path": "js/quiz/quiz-alan_turing.js",
+    "baseUrl": "",
+    "nextBaseUrl": "",
+    "data": [],
+    "type": "text-only"
   },
   {
     "name": "Trouver l'album",
+    "category": "Général",
     "path": "js/quiz/quiz-album_ang.js",
     "baseUrl": "https://coverartarchive.org/release/",
     "nextBaseUrl": "",
@@ -7974,6 +5432,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver les joueurs du podium au ballon d'or (1980 – 2024)",
+    "category": "Général",
     "path": "js/quiz/quiz-ballon_or_1980_2024.js",
     "baseUrl": "",
     "nextBaseUrl": "",
@@ -8362,8 +5821,8 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver la capitale",
+    "category": "Général",
     "path": "js/quiz/quiz-capitale.js",
-    "type": "countries-api",
     "baseUrl": "",
     "nextBaseUrl": "",
     "data": [
@@ -8371,12 +5830,13 @@ window.QUIZ_DIAGNOSTIC = [
         "nom": "Test API Pays / Capitales",
         "type": "countries-api"
       }
-    ]
+    ],
+    "type": "countries-api"
   },
   {
     "name": "Conjugaison française",
+    "category": "Général",
     "path": "js/quiz/quiz-conjugaison.js",
-    "type": "json-api",
     "baseUrl": "https://raw.githubusercontent.com/Drulac/Verbes-Francais-Conjugues/refs/heads/master/verbes_lowercase.json",
     "nextBaseUrl": "",
     "data": [
@@ -8385,10 +5845,12 @@ window.QUIZ_DIAGNOSTIC = [
         "type": "json-api",
         "apiUrl": "https://raw.githubusercontent.com/Drulac/Verbes-Francais-Conjugues/refs/heads/master/verbes_lowercase.json"
       }
-    ]
+    ],
+    "type": "json-api"
   },
   {
     "name": "Trouver la console Nintendo",
+    "category": "Général",
     "path": "js/quiz/quiz-console_nintendo.js",
     "baseUrl": "https://upload.wikimedia.org/wikipedia/commons/",
     "nextBaseUrl": "",
@@ -8537,8 +5999,8 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le département",
+    "category": "Général",
     "path": "js/quiz/quiz-departement.js",
-    "type": "departements-api",
     "baseUrl": "",
     "nextBaseUrl": "",
     "data": [
@@ -8546,12 +6008,13 @@ window.QUIZ_DIAGNOSTIC = [
         "nom": "Test API Départements",
         "type": "departements-api"
       }
-    ]
+    ],
+    "type": "departements-api"
   },
   {
     "name": "Trouver le drapeau",
+    "category": "Général",
     "path": "js/quiz/quiz-drapeau.js",
-    "type": "flag-api",
     "baseUrl": "https://flagcdn.com/",
     "nextBaseUrl": "",
     "data": [
@@ -8561,10 +6024,30 @@ window.QUIZ_DIAGNOSTIC = [
         "type": "flag-api",
         "image": "https://flagcdn.com/160x120/fr.png"
       }
-    ]
+    ],
+    "type": "flag-api"
+  },
+  {
+    "name": "Littérature française du XXe siècle",
+    "category": "Général",
+    "path": "js/quiz/quiz-litterature_fr_XXe.js",
+    "baseUrl": "",
+    "nextBaseUrl": "",
+    "data": [],
+    "type": "text-only"
+  },
+  {
+    "name": "Mathématiques",
+    "category": "Général",
+    "path": "js/quiz/quiz-maths.js",
+    "baseUrl": "",
+    "nextBaseUrl": "",
+    "data": [],
+    "type": "text-only"
   },
   {
     "name": "Musiques de Geist",
+    "category": "Général",
     "path": "js/quiz/quiz-musique_geist.js",
     "baseUrl": "https://lambda.vgmtreasurechest.com/soundtracks/geist-ost-gamecube/",
     "nextBaseUrl": "",
@@ -8668,6 +6151,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de Spartan Total Warrior",
+    "category": "Général",
     "path": "js/quiz/quiz-musique_spartan.js",
     "baseUrl": "",
     "nextBaseUrl": "",
@@ -8910,7 +6394,17 @@ window.QUIZ_DIAGNOSTIC = [
     ]
   },
   {
+    "name": "Opérations mathématiques",
+    "category": "Général",
+    "path": "js/quiz/quiz-operation_maths.js",
+    "baseUrl": "",
+    "nextBaseUrl": "",
+    "data": [],
+    "type": "text-only"
+  },
+  {
     "name": "Trouver le pays",
+    "category": "Général",
     "path": "js/quiz/quiz-pays.js",
     "baseUrl": "https://worldplacestour.com/sites/worldplacestour/files/cshapes/",
     "nextBaseUrl": "",
@@ -9904,6 +7398,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Clash Royal",
+    "category": "Général",
     "path": "js/quiz/quiz-personnage_clash_royal.js",
     "baseUrl": "https://www.deckshop.pro/img/card_ed/",
     "nextBaseUrl": "",
@@ -10506,7 +8001,26 @@ window.QUIZ_DIAGNOSTIC = [
     ]
   },
   {
+    "name": "Stephen King",
+    "category": "Général",
+    "path": "js/quiz/quiz-stephen_king.js",
+    "baseUrl": "",
+    "nextBaseUrl": "",
+    "data": [],
+    "type": "text-only"
+  },
+  {
+    "name": "Tableau périodique des éléments",
+    "category": "Général",
+    "path": "js/quiz/quiz-tableau_periodique.js",
+    "baseUrl": "",
+    "nextBaseUrl": "",
+    "data": [],
+    "type": "text-only"
+  },
+  {
     "name": "Logos de YouTubers français",
+    "category": "Général",
     "path": "js/quiz/quiz-ytb_fr.js",
     "baseUrl": "https://yt3.",
     "nextBaseUrl": "-c-k-c0x00ffffff-no-rj",
@@ -10899,7 +8413,750 @@ window.QUIZ_DIAGNOSTIC = [
     ]
   },
   {
+    "name": "Lieux de Majora's Mask",
+    "category": "zelda",
+    "path": "js/quiz/zelda/quiz-lieu_zelda_mm.js",
+    "baseUrl": "",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bourg-Clocher Nord",
+        "gameTag": "MM",
+        "en": "North Clock Town"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bourg-Clocher Est",
+        "gameTag": "MM",
+        "en": "East Clock Town"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bourg-Clocher Ouest",
+        "gameTag": "MM",
+        "en": "West Clock Town"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bourg-Clocher Sud",
+        "gameTag": "MM",
+        "en": "South Clock Town"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Lavoir",
+        "gameTag": "MM",
+        "en": "Laundry Pool"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Tour de l'Horloge",
+        "gameTag": "MM",
+        "en": "Clock Tower"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Auberge du Pont",
+        "gameTag": "MM",
+        "en": "Stock Pot Inn"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Milk Bar",
+        "gameTag": "MM",
+        "en": "Milk Bar"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Mairie de Bourg-Clocher",
+        "gameTag": "MM",
+        "en": "Mayor's Residence"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Stand de Tir (Bourg-Clocher)",
+        "gameTag": "MM",
+        "en": "Town Shooting Gallery"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Salle des Jeux de Miel & Piment",
+        "gameTag": "MM",
+        "en": "Honey & Darling's Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Salle aux Trésors",
+        "gameTag": "MM",
+        "en": "Treasure Chest Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bazar",
+        "gameTag": "MM",
+        "en": "Trading Post"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Boutique de Bombes",
+        "gameTag": "MM",
+        "en": "Bomb Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bazar de la Nuit",
+        "gameTag": "MM",
+        "en": "Curiosity Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bureau de Poste",
+        "gameTag": "MM",
+        "en": "Post Office"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Banque de Bourg-Clocher",
+        "gameTag": "MM",
+        "en": "Clock Town Bank"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Salle d'Armes",
+        "gameTag": "MM",
+        "en": "Swordsman's School"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Loterie",
+        "gameTag": "MM",
+        "en": "Lottery Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Observatoire Astral",
+        "gameTag": "MM",
+        "en": "Astral Observatory"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Plaine de Termina",
+        "gameTag": "MM",
+        "en": "Termina Field"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Route du Lait",
+        "gameTag": "MM",
+        "en": "Milk Road"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Ranch Romani",
+        "gameTag": "MM",
+        "en": "Romani Ranch"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Piste Gorman",
+        "gameTag": "MM",
+        "en": "Gorman Track"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Étable",
+        "gameTag": "MM",
+        "en": "Barn"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Poulailler (Cucco Shack)",
+        "gameTag": "MM",
+        "en": "Cucco Shack"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Piste de Chiens",
+        "gameTag": "MM",
+        "en": "Doggy Racetrack"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Marais du Sud",
+        "gameTag": "MM",
+        "en": "Southern Swamp"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Route du Marais",
+        "gameTag": "MM",
+        "en": "Road to Southern Swamp"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Stand de Tir du Marais",
+        "gameTag": "MM",
+        "en": "Swamp Shooting Gallery"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Office de Tourisme",
+        "gameTag": "MM",
+        "en": "Tourist Information"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Boutique de Potions",
+        "gameTag": "MM",
+        "en": "Magic Hags' Potion Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bois Mystères",
+        "gameTag": "MM",
+        "en": "Woods of Mystery"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Palais Mojo",
+        "gameTag": "MM",
+        "en": "Deku Palace"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Sanctuaire Mojo",
+        "gameTag": "MM",
+        "en": "Deku Shrine"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison des Skulltulas du Marais",
+        "gameTag": "MM",
+        "en": "Swamp Spider House"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bois-Cascade",
+        "gameTag": "MM",
+        "en": "Woodfall"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple de Bois-Cascade",
+        "gameTag": "MM",
+        "en": "Woodfall Temple"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Route des Montagnes",
+        "gameTag": "MM",
+        "en": "Mountain Village"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Village de la Montagne",
+        "gameTag": "MM",
+        "en": "Mountain Village"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Forge de la Montagne",
+        "gameTag": "MM",
+        "en": "Mountain Smithy"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Village Goron",
+        "gameTag": "MM",
+        "en": "Goron Village"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Sanctuaire Goron",
+        "gameTag": "MM",
+        "en": "Goron Shrine"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Cimetière Goron",
+        "gameTag": "MM",
+        "en": "Goron Graveyard"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Piste Goron",
+        "gameTag": "MM",
+        "en": "Goron Racetrack"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Pic des Neiges",
+        "gameTag": "MM",
+        "en": "Snowhead"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple du Pic des Neiges",
+        "gameTag": "MM",
+        "en": "Snowhead Temple"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Grande Baie",
+        "gameTag": "MM",
+        "en": "Great Bay Coast"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Laboratoire Marin",
+        "gameTag": "MM",
+        "en": "Marine Research Lab"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison des Skulltulas de la Baie",
+        "gameTag": "MM",
+        "en": "Oceanside Spider House"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Rocher du Pinacle",
+        "gameTag": "MM",
+        "en": "Pinnacle Rock"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Forteresse des Pirates",
+        "gameTag": "MM",
+        "en": "Pirates' Fortress"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Cap Zora",
+        "gameTag": "MM",
+        "en": "Zora Cape"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Hall Zora",
+        "gameTag": "MM",
+        "en": "Zora Hall"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Cascade des Castors",
+        "gameTag": "MM",
+        "en": "Waterfall Rapids"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple de la Grande Baie",
+        "gameTag": "MM",
+        "en": "Great Bay Temple"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Canyon Ikana",
+        "gameTag": "MM",
+        "en": "Ikana Canyon"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Cimetière d'Ikana",
+        "gameTag": "MM",
+        "en": "Ikana Graveyard"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison à Boîte à Musique",
+        "gameTag": "MM",
+        "en": "Music Box House"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Puits (Ikana)",
+        "gameTag": "MM",
+        "en": "Beneath the Well"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Ancien Château d'Ikana",
+        "gameTag": "MM",
+        "en": "Ancient Castle of Ikana"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Repaire de Sakon",
+        "gameTag": "MM",
+        "en": "Sakon's Hideout"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Forteresse de Pierre",
+        "gameTag": "MM",
+        "en": "Stone Tower"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple de la Forteresse de Pierre",
+        "gameTag": "MM",
+        "en": "Stone Tower Temple"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Fontaine de la Grande Fée",
+        "gameTag": "MM",
+        "en": "Great Fairy Fountain"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "La Lune",
+        "gameTag": "MM",
+        "en": "The Moon"
+      }
+    ],
+    "type": "zelda-wiki-api"
+  },
+  {
+    "name": "Lieux d'Ocarina of Time",
+    "category": "zelda",
+    "path": "js/quiz/zelda/quiz-lieu_zelda_oot.js",
+    "baseUrl": "",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Forêt Kokiri",
+        "en": "Kokiri Forest"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Boutique Kokiri",
+        "en": "Kokiri Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison de Link",
+        "fileName": "Intérieur_maison_link_oot.jpg",
+        "source": "fandom"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison de Saria",
+        "fileName": "OoT_Saria's_House_Interior.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison des Frères Je-Sais-Tout",
+        "fileName": "OoT_House_of_the_Know-It-All_Brothers_Interior.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison des Jumelles",
+        "fileName": "OoT_House_of_the_Twins_Interior.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison du Grand Mido",
+        "fileName": "OoT_House_of_the_Great_Mido_Interior.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Arbre Mojo",
+        "en": "Inside the Deku Tree"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bois Perdus",
+        "en": "Lost Woods"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Théâtre Sylvestre",
+        "en": "Forest Stage"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bosquet Sacré",
+        "en": "Sacred Forest Meadow"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple de la Forêt",
+        "en": "Forest Temple"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Plaine d'Hyrule",
+        "en": "Hyrule Field"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Ranch Lon Lon",
+        "en": "Lon Lon Ranch"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Place du Marché",
+        "fileName": "OoT Market.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Ruelle",
+        "en": "Back Alley"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bazar",
+        "en": "Bazaar"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Boutique de Missiles Teigneux",
+        "fileName": "Bombchushop.jpg",
+        "source": "fandom"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Bowling Teigneux",
+        "en": "Bombchu Bowling Alley"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Chasse aux Trésors",
+        "en": "Treasure Chest Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Foire aux Masques",
+        "en": "Happy Mask Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Stand de Tir",
+        "en": "Shooting Gallery"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple du Temps",
+        "en": "Temple of Time",
+        "fileName": "OoT_Temple_of_Time_Interior.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Château d'Hyrule",
+        "en": "Hyrule Castle"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Cour du château",
+        "en": "Castle Courtyard"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Château de Ganon",
+        "en": "Ganon's Castle"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Tour de Ganon",
+        "en": "Ganon's Tower",
+        "fileName": "Tour_Ganon_OoT.png",
+        "source": "fandom"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Village Cocorico",
+        "en": "Kakariko Village"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Apothicaire",
+        "en": "Medicine Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Boutique de Granny",
+        "en": "Granny's Cauldron"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison d'Impa",
+        "fileName": "Impa's_House_Interior.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Maison des Skulltulas",
+        "en": "House of Skulltula"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Moulin",
+        "en": "Kakariko Windmill"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Puits",
+        "en": "Bottom of the Well"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Cimetière",
+        "en": "Kakariko Graveyard"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Cabane d'Igor",
+        "fileName": "Gravekeeper's_Hut.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Tombe d'Igor",
+        "en": "Dampé's Grave"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Tombe Royale",
+        "en": "Royal Family's Tomb"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple de l'Ombre",
+        "fileName": "Temple_de_l'Ombre_Intérieur_OOT.jpg",
+        "source": "fandom"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Chemin du Péril",
+        "en": "Death Mountain Trail"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Cratère du Péril",
+        "en": "Death Mountain Crater"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Village Goron",
+        "en": "Goron City"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Boutique Goron",
+        "en": "Goron Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Caverne Dodongo",
+        "en": "Dodongo's Cavern"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple du Feu",
+        "en": "Fire Temple"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Rivière Zora",
+        "en": "Zora's River"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Domaine Zora",
+        "en": "Zora's Domain"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Boutique Zora",
+        "en": "Zora Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Fontaine Zora",
+        "en": "Zora's Fountain"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Caverne Polaire",
+        "en": "Ice Cavern"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Ventre de Jabu-Jabu",
+        "en": "Inside Jabu-Jabu's Belly"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Lac Hylia",
+        "en": "Lake Hylia"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Étang",
+        "en": "Fishing Pond"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Laboratoire du Lac",
+        "fileName": "Lakesidelaboratoryinside.jpg"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple de l'Eau",
+        "en": "Water Temple"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Vallée Gerudo",
+        "en": "Gerudo Valley"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Forteresse Gerudo",
+        "en": "Gerudo Fortress"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Gymnase Gerudo",
+        "en": "Gerudo Training Ground"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Repaire des voleuses",
+        "en": "Thieves' Hideout"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Désert Hanté",
+        "en": "Haunted Wasteland"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Colosse du Désert",
+        "en": "Desert Colossus"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Temple de l'Esprit",
+        "en": "Spirit Temple"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Fontaine de la Grande Fée",
+        "en": "Great Fairy Fountain"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Sanctuaire des Sages",
+        "en": "Chamber of Sages"
+      }
+    ],
+    "type": "zelda-wiki-api"
+  },
+  {
     "name": "Musiques de Zelda Majora's Mask",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-musique_zelda_mm.js",
     "baseUrl": "https://jetta.vgmtreasurechest.com/soundtracks/legend-of-zelda-the-majora-s-mask-3d-original-sound-track/",
     "nextBaseUrl": "",
@@ -11268,6 +9525,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de Zelda Ocarina of Time",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-musique_zelda_oot.js",
     "baseUrl": "https://lambda.vgmtreasurechest.com/soundtracks/legend-of-zelda-the-ocarina-of-time-original-sound-track-1998/",
     "nextBaseUrl": "",
@@ -11516,6 +9774,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de Zelda Skyward Sword",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-musique_zelda_ss.js",
     "baseUrl": "https://lambda.vgmtreasurechest.com/soundtracks/the-legend-of-zelda-skyward-sword-wii-gamerip-2011/",
     "nextBaseUrl": "",
@@ -12114,6 +10373,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de Zelda Spirit Tracks",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-musique_zelda_st.js",
     "baseUrl": "https://jetta.vgmtreasurechest.com/soundtracks/the-legend-of-zelda-spirit-tracks/",
     "nextBaseUrl": "",
@@ -12537,6 +10797,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Musiques de Zelda Wind Waker",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-musique_zelda_ww.js",
     "baseUrl": "https://nu.vgmtreasurechest.com/soundtracks/legend-of-zelda-takt-of-wind-original-sound-tracks/",
     "nextBaseUrl": "",
@@ -12920,6 +11181,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Zelda Majora's Mask",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-personnage_zelda_mm.js",
     "baseUrl": "https://cdn.wikimg.net/",
     "nextBaseUrl": "/zeldawiki/images/",
@@ -13863,6 +12125,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Zelda Ocarina of Time",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-personnage_zelda_oot.js",
     "baseUrl": "https://cdn.wikimg.net/",
     "nextBaseUrl": "/zeldawiki/images/",
@@ -14626,6 +12889,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Zelda Skyward Sword",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-personnage_zelda_ss.js",
     "baseUrl": "https://cdn.wikimg.net/",
     "nextBaseUrl": "/zeldawiki/images/",
@@ -15319,6 +13583,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Zelda Spirit Tracks",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-personnage_zelda_st.js",
     "baseUrl": "https://cdn.wikimg.net/en/zeldawiki/images/",
     "nextBaseUrl": "",
@@ -15942,6 +14207,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Zelda Twilight Princess",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-personnage_zelda_tp.js",
     "baseUrl": "https://cdn.wikimg.net/",
     "nextBaseUrl": "/zeldawiki/images/",
@@ -16820,6 +15086,7 @@ window.QUIZ_DIAGNOSTIC = [
   },
   {
     "name": "Trouver le personnage de Zelda The Wind Waker",
+    "category": "zelda",
     "path": "js/quiz/zelda/quiz-personnage_zelda_ww.js",
     "baseUrl": "https://cdn.wikimg.net/",
     "nextBaseUrl": "/zeldawiki/images/",

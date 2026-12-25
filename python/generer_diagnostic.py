@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """
-Génère l'inventaire des ressources des quiz pour diagnostic.html.
+Génère l'inventaire complet des quiz et de leurs ressources pour diagnostic.html.
+
+Couvre :
+- les médias (images, audio distants et locaux, fallbacks Wikipédia / notfound)
+- les API externes (iTunes JSONP, Wikidata SPARQL, Zelda Wiki / Fandom, Tyradex,
+  FlagCDN, RestCountries, API Gouv Départements, JSON Conjugaison)
+- les erreurs de structure détectées en statique (ex: tableau `data` manquant)
+- les quiz texte / procéduraux sans média externe
 
 À lancer depuis la racine du projet :
     python python/generer_diagnostic.py
@@ -9,21 +16,27 @@ Génère l'inventaire des ressources des quiz pour diagnostic.html.
 from __future__ import annotations
 
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 import json
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 JS_DIR = ROOT / "js"
-OUTPUT = ROOT / "js" / "diagnostic-data.js"
-ACE_ATTORNEY_UTILS = JS_DIR / "quiz" / "ace attorney" / "utilsAceAttorney.js"
+QUIZ_DIR = JS_DIR / "quiz"
+OUTPUT = JS_DIR / "diagnostic-data.js"
+ACE_ATTORNEY_UTILS = QUIZ_DIR / "ace attorney" / "utilsAceAttorney.js"
 
 ATTRIBUTES = ("image", "music", "imageV")
 ABSOLUTE_URL_RE = re.compile(r"^(https?:|file:|data:|blob:)", re.IGNORECASE)
-DATA_DECL_RE = re.compile(r"\b(?:const|let|var)\s+data\s*=\s*")
+DATA_DECL_RE = re.compile(r"\b(?:const|let|var)\s+(?:data|LIEUX_[A-Z0-9_]+)\s*=\s*")
 WIKI_URL_RE = re.compile(r"^https?://[a-z-]+\.wikipedia\.org/wiki/", re.IGNORECASE)
 EXCLUDE_FILES = {"quiz-personnage_ace_attorney_TEMP.js"}
+
+WIKIDATA_PROBE_URL = (
+    "https://query.wikidata.org/sparql?format=json&query="
+    "SELECT%20%3Fitem%20WHERE%20%7B%20wd%3AQ937%20wdt%3AP31%20%3Fitem%20%7D%20LIMIT%201"
+)
 
 # Sondes uniques pour les quiz 100 % API (sans tableau `data` en brut)
 API_PROBES = [
@@ -220,8 +233,19 @@ def extract_call_string_arg(clean_source: str, fn_name: str, arg_index: int) -> 
     return _strip_js_quotes(args[arg_index])
 
 
-def extract_quiz_name(clean_source: str, fallback: str) -> str:
+def extract_quiz_category(path: Path) -> str:
+    """Détermine la catégorie d'affichage à partir du sous-dossier dans js/quiz/."""
+    rel_parts = path.relative_to(QUIZ_DIR).parts
+    if len(rel_parts) <= 1:
+        return "Général"
+    return rel_parts[0]
+
+
+def extract_quiz_name(clean_source: str, slug: str) -> str:
     """Extrait le titre du quiz depuis `name:` ou les helpers `register*Quiz`."""
+    if slug == "trouver_pokemon":
+        return "Trouver le Pokémon (Gen 1–9)"
+
     name = extract_string_field(clean_source, "name")
     if name:
         return name
@@ -250,7 +274,7 @@ def extract_quiz_name(clean_source: str, fallback: str) -> str:
     if zelda_title:
         return f"Musiques de Zelda {zelda_title}"
 
-    return fallback
+    return slug.replace("_", " ").capitalize()
 
 
 def load_ace_attorney_base_url() -> str:
@@ -273,7 +297,6 @@ def extract_base_urls(clean_source: str, ace_base_url: str) -> tuple[str | None,
     - helper `registerAceAttorneyQuiz`
     - template literals `getImage: (...) => `https://...${...}...`` ou `imgUrl = (...) => `https://...${...}``
     """
-    # 1. Helpers avec baseUrl en argument direct
     for fn_name, arg_idx in (
         ("registerLaytonMusicQuiz", 2),
         ("registerZeldaMusicQuiz", 2),
@@ -286,25 +309,18 @@ def extract_base_urls(clean_source: str, ace_base_url: str) -> tuple[str | None,
     if re.search(r"\bregisterAceAttorneyQuiz\s*\(", clean_source) and ace_base_url:
         return ace_base_url, ""
 
-    # 2. Propriété `baseUrl: "..."` ou constante `const baseUrl = "..."`
     base_url = extract_string_field(clean_source, "baseUrl") or extract_constant(clean_source, "baseUrl")
     next_base_url = extract_constant(clean_source, "nextBaseUrl") or ""
     if base_url is not None:
         return base_url, next_base_url
 
-    # 3. Templates inline dans `imgUrl` ou `getImage` (URL absolue https://...)
-    #    Ex: `https://cdn.wikimg.net/${p.lang}/zeldawiki/images/${p.image}`
-    #    Ex: `https://yt3.${y.image}-c-k-c0x00ffffff-no-rj`
-    #    Ex: `https://coverartarchive.org/release/${album.image}`
     for tpl_match in re.finditer(r"`(https?://[^`]*\$\{[^`]+)`", clean_source):
         tpl = tpl_match.group(1)
 
-        # Cas `https://host/${x.lang}/middle/${x.image}`
         lang_match = re.match(r"^(https?://[^$]+)\$\{[^}]+\.lang\}([^$]+)\$\{[^}]+\}$", tpl)
         if lang_match:
             return lang_match.group(1), lang_match.group(2)
 
-        # Cas `https://prefix${x.image}suffix`
         simple_match = re.match(r"^(https?://[^$]+)\$\{[^}]+\}([^$]*)$", tpl)
         if simple_match:
             return simple_match.group(1), simple_match.group(2)
@@ -313,7 +329,7 @@ def extract_base_urls(clean_source: str, ace_base_url: str) -> tuple[str | None,
 
 
 def extract_array(clean_source: str) -> str | None:
-    """Extrait le tableau suivant const/let/var data = [...]."""
+    """Extrait le tableau suivant `const/let/var data = [...]` ou `LIEUX_* = [...]`."""
     match = DATA_DECL_RE.search(clean_source)
     if not match:
         return None
@@ -397,25 +413,24 @@ def extract_object_properties(obj_source: str, target_keys: set[str]) -> dict[st
     return props
 
 
-def extract_local_music_pattern(clean_source: str) -> tuple[str, str] | None:
+def extract_local_music_pattern(clean_source: str) -> str | None:
     r"""
-    Retourne `(template, mode)` pour les quiz musicaux locaux :
-    - `registerLocalMusicQuiz(..., { folder, ext })` -> `("sounds/{folder}/{artist}/{music}.{ext}", "local")`
-    - `getMusic: (item) => `sounds/.../${item.title}.opus`` -> `("sounds/.../{title}.opus", "template")`
+    Retourne le template de chemin local pour les quiz musicaux :
+    - `registerLocalMusicQuiz(..., { folder, ext })` -> `"sounds/{folder}/{artist}/{music}.{ext}"`
+    - `getMusic: (item) => `sounds/.../${item.title}.opus`` -> `"sounds/.../{title}.opus"`
     """
     if re.search(r"\bregisterLocalMusicQuiz\s*\(", clean_source):
         folder = extract_string_field(clean_source, "folder")
         if folder:
             ext = extract_string_field(clean_source, "ext") or "opus"
-            return f"sounds/{folder}/{{artist}}/{{music}}.{ext}", "local"
+            return f"sounds/{folder}/{{artist}}/{{music}}.{ext}"
 
     match = re.search(
         r"\bgetMusic\s*:\s*\([^)]*\)\s*=>\s*`(sounds/[^`]+)`",
         clean_source,
     )
     if match:
-        tpl = re.sub(r"\$\{\w+\.(\w+)\}", r"{\1}", match.group(1))
-        return tpl, "local"
+        return re.sub(r"\$\{\w+\.(\w+)\}", r"{\1}", match.group(1))
 
     return None
 
@@ -446,12 +461,37 @@ def build_url(value: str, lang: str | None, base_url: str, next_base_url: str) -
     return urljoin(base_url.rstrip("/") + "/", value.lstrip("/"))
 
 
-def get_entry_label(props: dict[str, str]) -> str | None:
+def get_entry_label(props: dict[str, str], fallback_url: str = "") -> str | None:
     """Retourne un libellé lisible pour l'affichage dans diagnostic.html."""
-    for key in ("nom", "titre", "circuit", "music", "title"):
+    for key in ("nom", "fr", "titre", "circuit", "music", "title"):
         if props.get(key):
             return props[key]
+    if fallback_url:
+        filename = unquote(fallback_url.split("?")[0].rstrip("/").split("/")[-1])
+        return Path(filename).stem if filename else None
     return None
+
+
+def make_quiz_entry(
+    quiz_name: str,
+    rel: str,
+    category: str,
+    data: list[dict],
+    quiz_type: str = "",
+    base_url: str = "",
+    next_base_url: str = "",
+) -> dict:
+    entry = {
+        "name": quiz_name,
+        "category": category,
+        "path": rel,
+        "baseUrl": base_url,
+        "nextBaseUrl": next_base_url,
+        "data": data,
+    }
+    if quiz_type:
+        entry["type"] = quiz_type
+    return entry
 
 
 def process_quiz_file(path: Path, ace_base_url: str) -> tuple[dict | None, str | None]:
@@ -468,36 +508,143 @@ def process_quiz_file(path: Path, ace_base_url: str) -> tuple[dict | None, str |
     if not clean_source.strip():
         return None, "fichier entièrement commenté"
 
-    quiz_name = extract_quiz_name(clean_source, path.stem.removeprefix("quiz-"))
+    slug = path.stem.removeprefix("quiz-")
+    quiz_name = extract_quiz_name(clean_source, slug)
+    category = extract_quiz_category(path)
     rel = path.relative_to(ROOT).as_posix()
 
-    # Quiz iTunes (chargés dynamiquement en JSONP côté navigateur)
-    if re.search(r"\bregisterItunesQuiz\s*\(", clean_source):
-        return None, "quiz dynamique via API iTunes (JSONP)"
+    # 1. Quiz iTunes (API testée via JSONP dans diagnostic.js)
+    itunes_artist = extract_call_string_arg(clean_source, "registerItunesQuiz", 1)
+    if itunes_artist:
+        country = extract_call_string_arg(clean_source, "registerItunesQuiz", 2) or "FR"
+        return make_quiz_entry(
+            quiz_name,
+            rel,
+            category,
+            [
+                {
+                    "type": "itunes-api",
+                    "nom": f"Test API iTunes — {itunes_artist} ({country})",
+                    "artist": itunes_artist,
+                    "country": country,
+                }
+            ],
+            quiz_type="itunes-api",
+            base_url="https://itunes.apple.com/",
+        ), None
 
-    # Cas des quiz 100 % API (sans tableau `data` en brut) : 1 seule entrée de test
+    # 2. Quiz célébrités dynamiques (Wikidata SPARQL)
+    if re.search(r"\bregisterCelebriteQuiz\s*\(", clean_source):
+        return make_quiz_entry(
+            quiz_name,
+            rel,
+            category,
+            [
+                {
+                    "nom": f"Test API Wikidata SPARQL — {quiz_name}",
+                    "type": "json-api",
+                    "apiUrl": WIKIDATA_PROBE_URL,
+                }
+            ],
+            quiz_type="json-api",
+            base_url="https://query.wikidata.org/sparql",
+        ), None
+
+    # 3. Quiz 100 % API (sans tableau `data` en brut)
     for marker, api_type, api_base, sample in API_PROBES:
         if marker in clean_source:
-            return {
-                "name": quiz_name,
-                "path": rel,
-                "type": api_type,
-                "baseUrl": api_base,
-                "nextBaseUrl": "",
-                "data": [sample],
-            }, None
+            return make_quiz_entry(
+                quiz_name,
+                rel,
+                category,
+                [sample],
+                quiz_type=api_type,
+                base_url=api_base,
+            ), None
 
+    # 4. Extraction du tableau de données (`data` ou `LIEUX_*`)
     array = extract_array(clean_source)
     if not array:
-        return None, "aucun tableau data détecté"
+        # Détecte un quiz qui référence `items: data` sans déclarer `data`
+        if re.search(r"\bitems\s*:\s*data\b", clean_source):
+            return make_quiz_entry(
+                quiz_name,
+                rel,
+                category,
+                [
+                    {
+                        "type": "config-error",
+                        "nom": "Tableau de données manquant",
+                        "error": "Le quiz référence `items: data`, mais aucun tableau `data` n'est déclaré dans le fichier.",
+                    }
+                ],
+                quiz_type="config-error",
+            ), None
+
+        return make_quiz_entry(
+            quiz_name,
+            rel,
+            category,
+            [],
+            quiz_type="text-only",
+        ), None
+
+    # 5. Quiz de lieux Zelda résolus via Zelda Wiki EN / Fandom FR
+    is_zelda_location_api = "resolveZeldaLocationImage" in clean_source
+    if is_zelda_location_api:
+        default_tag_match = re.search(
+            r"""resolveZeldaLocationImage\s*\(\s*\{[^}]*\bgameTag\s*:\s*['"]([^'"]+)['"]""",
+            clean_source,
+        )
+        default_game_tag = default_tag_match.group(1) if default_tag_match else None
+        target_keys = {"fr", "en", "fileName", "source", "image", "gameTag", "fileMatch"}
+        resources = []
+        seen = set()
+
+        for obj in extract_objects(array):
+            props = extract_object_properties(obj, target_keys)
+            nom = props.get("fr")
+            if not nom:
+                continue
+
+            if props.get("image"):
+                entry = {"type": "image", "nom": nom, "url": props["image"]}
+                key = ("image", props["image"])
+            else:
+                entry = {"type": "zelda-wiki-api", "nom": nom}
+                if default_game_tag and not props.get("gameTag"):
+                    entry["gameTag"] = default_game_tag
+                for opt in ("en", "fileName", "source", "gameTag", "fileMatch"):
+                    if props.get(opt):
+                        entry[opt] = props[opt]
+                key = ("zelda-wiki-api", nom)
+
+            if key in seen:
+                continue
+            seen.add(key)
+            resources.append(entry)
+
+        return make_quiz_entry(
+            quiz_name,
+            rel,
+            category,
+            resources,
+            quiz_type="zelda-wiki-api",
+        ), None
 
     base_url, next_base_url = extract_base_urls(clean_source, ace_base_url)
-    local_music = extract_local_music_pattern(clean_source)
+    local_music_tpl = extract_local_music_pattern(clean_source)
     local_circuit_prefix = extract_local_circuit_prefix(clean_source)
     has_wiki_links = "fetchWikiImage" in clean_source
 
-    if base_url is None and not local_music and not has_wiki_links:
-        return None, "aucune source média (baseUrl, audio local ou Wikipédia) détectée"
+    if base_url is None and not local_music_tpl and not has_wiki_links:
+        return make_quiz_entry(
+            quiz_name,
+            rel,
+            category,
+            [],
+            quiz_type="text-only",
+        ), None
 
     target_keys = set(ATTRIBUTES) | {
         "lang",
@@ -516,14 +663,12 @@ def process_quiz_file(path: Path, ace_base_url: str) -> tuple[dict | None, str |
     for obj in extract_objects(array):
         props = extract_object_properties(obj, target_keys)
         lang = props.get("lang")
-        label = get_entry_label(props)
         found_media = False
 
-        # 1. Quiz musicaux locaux (registerLocalMusicQuiz / Spartan Total Warrior)
-        if local_music:
-            tpl, _ = local_music
+        # Audio local (`registerLocalMusicQuiz` / Spartan Total Warrior)
+        if local_music_tpl:
             try:
-                local_url = tpl.format(**props)
+                local_url = local_music_tpl.format(**props)
             except KeyError:
                 local_url = None
             if local_url:
@@ -534,14 +679,16 @@ def process_quiz_file(path: Path, ace_base_url: str) -> tuple[dict | None, str |
                     entry = {"type": "music", "url": local_url}
                     if props.get("artist") and props.get("music"):
                         entry["nom"] = f"{props['artist']} — {props['music']}"
-                    elif label:
-                        entry["nom"] = label
+                    else:
+                        label = get_entry_label(props, local_url)
+                        if label:
+                            entry["nom"] = label
                     resources.append(entry)
 
-        # 2. Attributs classiques (image, music, imageV)
+        # Attributs classiques (`image`, `music`, `imageV`)
         for attribute in ATTRIBUTES:
             value = props.get(attribute)
-            if not value or (attribute == "music" and local_music):
+            if not value or (attribute == "music" and local_music_tpl):
                 continue
 
             if attribute == "image" and props.get("circuit") and local_circuit_prefix:
@@ -559,43 +706,53 @@ def process_quiz_file(path: Path, ace_base_url: str) -> tuple[dict | None, str |
 
             seen.add(unique_key)
             entry = {"type": attribute, "url": url}
+            label = get_entry_label(props, url)
             if label:
                 entry["nom"] = label
             resources.append(entry)
 
-        # 3. Fallback `notfound` si image absente (Ace Attorney / Ghost Trick)
+        # Fallback `notfound` si image absente (Ace Attorney / Ghost Trick)
         notfound = props.get("notfound")
         if not found_media and notfound and ABSOLUTE_URL_RE.match(notfound):
             unique_key = ("image", notfound)
             if unique_key not in seen:
                 seen.add(unique_key)
                 entry = {"type": "image", "url": notfound}
+                label = get_entry_label(props, notfound)
                 if label:
                     entry["nom"] = label
                 resources.append(entry)
             found_media = True
 
-        # 4. Cas Wikipédia (ex: Ballon d'or) : propriété `lien` sans image statique
+        # Cas Wikipédia (ex: Ballon d'or)
         lien = props.get("lien")
         if not found_media and lien and WIKI_URL_RE.match(lien):
             unique_key = ("wikipedia-api", lien)
             if unique_key not in seen:
                 seen.add(unique_key)
                 entry = {"type": "wikipedia-api", "lien": lien}
+                label = get_entry_label(props)
                 if label:
                     entry["nom"] = label
                 resources.append(entry)
 
     if not resources:
-        return None, "aucune ressource exploitable dans data"
+        return make_quiz_entry(
+            quiz_name,
+            rel,
+            category,
+            [],
+            quiz_type="text-only",
+        ), None
 
-    return {
-        "name": quiz_name,
-        "path": rel,
-        "baseUrl": base_url or "",
-        "nextBaseUrl": next_base_url,
-        "data": resources,
-    }, None
+    return make_quiz_entry(
+        quiz_name,
+        rel,
+        category,
+        resources,
+        base_url=base_url or "",
+        next_base_url=next_base_url,
+    ), None
 
 
 def main():
@@ -608,8 +765,13 @@ def main():
 
     quizzes = []
     skipped = []
-    total_images = 0
-    total_audio = 0
+    stats = {
+        "image": 0,
+        "music": 0,
+        "api": 0,
+        "error": 0,
+        "text_only": 0,
+    }
 
     for path in files:
         quiz_data, skip_reason = process_quiz_file(path, ace_base_url)
@@ -620,13 +782,22 @@ def main():
 
         quizzes.append(quiz_data)
 
-        for res in quiz_data["data"]:
-            if res["type"] == "music":
-                total_audio += 1
-            else:
-                total_images += 1
+        if quiz_data.get("type") == "text-only":
+            stats["text_only"] += 1
+            continue
 
-    total_resources = total_images + total_audio
+        for res in quiz_data["data"]:
+            rtype = res.get("type", "")
+            if rtype == "music":
+                stats["music"] += 1
+            elif rtype == "config-error":
+                stats["error"] += 1
+            elif rtype.endswith("-api"):
+                stats["api"] += 1
+            else:
+                stats["image"] += 1
+
+    total_resources = stats["image"] + stats["music"] + stats["api"] + stats["error"]
 
     content = (
         "/* Fichier généré automatiquement par generer_diagnostic.py */\n"
@@ -643,17 +814,20 @@ def main():
         sys.exit(1)
 
     print("\n" + "=" * 50)
-    print("GÉNÉRATION TERMINÉE")
+    print("GÉNÉRATION DU DIAGNOSTIC TERMINÉE")
     print("=" * 50)
     print(f"Fichiers quiz trouvés : {len(files)}")
-    print(f"Quiz ajoutés : {len(quizzes)}")
-    print(f"Images / API extraites : {total_images}")
-    print(f"Fichiers audio extraits : {total_audio}")
-    print(f"Total des ressources : {total_resources}")
+    print(f"Quiz inclus dans le diagnostic : {len(quizzes)}")
+    print(f" - Images statiques : {stats['image']}")
+    print(f" - Fichiers audio : {stats['music']}")
+    print(f" - Sondes API (iTunes, Wikidata, Zelda Wiki, etc.) : {stats['api']}")
+    print(f" - Erreurs de config détectées : {stats['error']}")
+    print(f" - Quiz texte / procéduraux (sans média) : {stats['text_only']}")
+    print(f"Total des contrôles : {total_resources}")
     print(f"Fichier généré : {OUTPUT.relative_to(ROOT)}")
 
     if skipped:
-        print("\nFichiers ignorés :")
+        print("\nFichiers exclus (brouillons / commentés) :")
         for skipped_path, reason in skipped:
             print(f" - {skipped_path.relative_to(ROOT)} : {reason}")
 

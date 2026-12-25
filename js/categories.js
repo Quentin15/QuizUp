@@ -77,9 +77,10 @@ const categories = [
       },
       {
         nom: "Lieux de Zelda",
-        image: "personnage_zelda_oot",
+        image: "lieu_zelda_oot",
         sousCategories: [
-          { nom: "Zelda Ocarina Of Time", lien: "lieu_zelda_oot"}
+          { nom: "Zelda Ocarina Of Time", lien: "lieu_zelda_oot"},
+          { nom: "Zelda Majora's Mask", lien: "lieu_zelda_mm"}
         ]
       },
     ]

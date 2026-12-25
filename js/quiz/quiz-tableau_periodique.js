@@ -119,39 +119,34 @@ const data = [
 {numeroAtomique:"118",elementLabel:"oganesson",symbol:"Og"}
 ];
 
+const formatElementName = (str) =>
+  str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
 
+// Pour chaque élément, on tire aléatoirement le sens de la question :
+// 'nom' -> donner le symbole | 'symbole' -> donner le nom
+const elementItems = data.map((e) => ({
+  ...e,
+  _mode: Math.random() < 0.5 ? "nom" : "symbole"
+}));
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.tableau_periodique = {
-    name: "Tableau périodique des éléments",
-    async generateQuizQuestions() {
-        // On charge la liste une seule fois
-        if (!window.allQuizzes.tableau_periodique._elementList) {
-            window.allQuizzes.tableau_periodique._elementList = data;
-        }
-        // On génère un tableau de questions avec un mode aléatoire pour chaque élément
-        const quizQuestionsData = window.allQuizzes.tableau_periodique._elementList.map(e => {
-            const _mode = Math.random() < 0.5 ? 'nom' : 'symbole';
-            return { ...e, _mode };
-        });
-        window.quizQuestions = generateQuiz(
-            quizQuestionsData,
-            {
-                getQuestion: e =>
-                    e._mode === 'nom'
-                        ? `Quel est le symbole chimique de l’élément <b>${capitalizeFirst(e.elementLabel)}</b> ?`
-                        : `Quel est le nom de l’élément de symbole <b>${e.symbol}</b> ?`,
-                getCorrectAnswer: e => e._mode === 'nom' ? e.symbol : capitalizeFirst(e.elementLabel),
-                getWrongPool: (list, e) =>
-                    e._mode === 'nom'
-                        ? list.map(x => x.symbol)
-                        : list.map(x => capitalizeFirst(x.elementLabel))
-            }
-        );
+registerMultiQuiz("tableau_periodique", {
+  name: "Tableau périodique des éléments",
+  items: elementItems,
+  questionTypes: [
+    {
+      applies: (e) => e._mode === "nom",
+      getQuestion: (e) =>
+        `Quel est le symbole chimique de l’élément <b>${formatElementName(e.elementLabel)}</b>\u00a0?`,
+      getCorrectAnswer: (e) => e.symbol,
+      getWrongPool: (list) => list.map((x) => x.symbol)
+    },
+    {
+      applies: (e) => e._mode === "symbole",
+      getQuestion: (e) =>
+        `Quel est le nom de l’élément de symbole <b>${e.symbol}</b>\u00a0?`,
+      getCorrectAnswer: (e) => formatElementName(e.elementLabel),
+      getWrongPool: (list) => list.map((x) => formatElementName(x.elementLabel))
     }
-};
-
-function capitalizeFirst(str) {
-    return str.charAt(0).toUpperCase() + str.slice(1);
-}
+  ]
+});
 
