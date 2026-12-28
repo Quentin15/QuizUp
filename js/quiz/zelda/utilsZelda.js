@@ -338,3 +338,45 @@ async function resolveZeldaLocationImage(lieu) {
 
   return null;
 }
+
+/**
+ * Construit l'URL brute d'une mini-map hébergée sur GitHub.
+ *
+ * @param {string} baseUrl - URL raw.githubusercontent.com jusqu'au dossier Minimap/
+ * @param {object} item - L'objet lieu (map, en, mapFolder optionnel)
+ * @param {object} options - Config propre au jeu (overworldFolder, dungeonsFolder, prefix, suffix)
+ */
+function buildZeldaMapUrl(baseUrl, item, options = {}) {
+  if (!baseUrl || !item?.map) return null;
+
+  const {
+    overworldFolder = "Overworld",
+    dungeonsFolder = "Dungeon Map",
+    prefix = "THE LEGEND OF ZELDA",
+    suffix = "_all.png",
+  } = options;
+
+  const cleanBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+
+  let folder = item.mapFolder;
+  if (!folder) {
+    const typeCode = item.map.split("#")[2]; // "#HASH#3#0" -> ["", "HASH", "3", "0"]
+
+    if (typeCode === "3") {
+      folder = overworldFolder;
+    } else if (typeCode === "4" && item.en) {
+      folder = `${dungeonsFolder}/${item.en}`;
+    } else {
+      return null;
+    }
+  }
+
+  const folderPath = folder
+    .split("/")
+    .map((part) => encodeURIComponent(part))
+    .join("/");
+
+  const fileName = encodeURIComponent(`${prefix}${item.map}${suffix}`);
+
+  return `${cleanBase}${folderPath}/${fileName}`;
+}

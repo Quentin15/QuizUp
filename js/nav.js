@@ -56,13 +56,9 @@
 
       // Lien simple
       const isActive = currentPage === item.href ? ' class="active"' : "";
-      return `<a href="${item.href}"${isActive}>${labelOr(item)}</a>`;
+      return `<a href="${item.href}"${isActive}>${item.label}</a>`;
     })
     .join("\n      ");
-
-  function labelOr(item) {
-    return item.label;
-  }
 
   const navHtml = `
   <nav class="topnav" id="myTopnav">

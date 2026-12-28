@@ -116,27 +116,10 @@
   </main>
 
   <!-- Scripts : ordre important -->
+  <script src="js/utils.js"></script>
+  <script src="js/quiz/zelda/utilsZelda.js"></script>
   <script src="js/diagnostic-data.js"></script>
   <script src="js/diagnostic.js"></script>
-
-  <!-- Menu mobile -->
-  <script>
-    (() => {
-      const nav = document.getElementById("myTopnav");
-      const button = document.getElementById("menu-toggle");
-
-      if (!nav || !button) return;
-
-      button.addEventListener("click", () => {
-        const opened = nav.classList.toggle("open");
-        button.setAttribute("aria-expanded", String(opened));
-        button.setAttribute(
-          "aria-label",
-          opened ? "Fermer le menu" : "Ouvrir le menu"
-        );
-      });
-    })();
-  </script>
 
 </body>
 </html>

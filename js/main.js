@@ -18,6 +18,7 @@ const soundShows   = createAudio('sounds/questionShows.opus', 0.3);
  * @param {HTMLElement} container - Élément HTML où afficher le quiz.
  */
 function startQuiz(container) {
+  console.log(`[Quiz: ${QuizApp.quizId}] ${window.quizQuestions.length} questions`, window.quizQuestions);
   // --- Initialisation de la musique d’ambiance si besoin ---
   if (!QuizApp.hasMusic) {
     const ambianceAudio = document.getElementById('quiz-ambiance');
@@ -56,7 +57,6 @@ function startQuiz(container) {
 
     const timeLimit = 10; // secondes par question
     const q = window.quizQuestions[current];
-    console.log(window.quizQuestions);
     const quiz = QuizApp.quiz;
 
     // Précharge les médias des prochaines questions (glissant)

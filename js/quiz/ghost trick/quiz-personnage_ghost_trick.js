@@ -42,38 +42,26 @@ const data = [
   { type: "job", nom: "Membre d'équipage du Yonoa", image:"img/Ghost Trick/Yonoa crew.png"}
 ];
 
-window.allQuizzes = window.allQuizzes || {};
-window.allQuizzes.personnage_ghost_trick = {
-    name: "Trouver le personnage de Ghost Trick",
-    layout: "gd-img",
-    async generateQuizQuestions() {
-        // S'assure que la liste des personnages est chargée
-        if (!window.allQuizzes.personnage_ghost_trick._personnageList) {
-            window.allQuizzes.personnage_ghost_trick._personnageList = data;
-        }
-        window.quizQuestions = generateQuiz(
-            window.allQuizzes.personnage_ghost_trick._personnageList,
-            {
-                getQuestion: personnage => {
-                    if (personnage.question) return personnage.question;
-                        switch (personnage.type) {
-                            case "job": return "Quelle est sa profession ?";
-                            case "personnage": return "Qui est-ce ?";
-                            default: return "Qui est-ce ?";
-                        }
-                    },
-                getCorrectAnswer: personnage => personnage.nom,
-                getWrongPool: (list, item) => {
-                    if (item.wrongs) return item.wrongs;
-
-                    return list
-                        .filter(i => i.type === item.type)
-                        .map(i => i.nom)
-                        .filter(nom => nom !== item.nom && !(item.excluded || []).includes(nom));
-                    },
-                getImage: personnage => personnage.image ? personnage.image.includes('img') ? personnage.image : `https://static.wikia.nocookie.net/ghosttrick/images/${personnage.image}` : personnage.notfound
-            }
-        );
-    }
-};
+registerImageQuiz("personnage_ghost_trick", {
+  name: "Trouver le personnage de Ghost Trick",
+  layout: "gd-img",
+  baseUrl: "https://static.wikia.nocookie.net/ghosttrick/images/",
+  items: data,
+  questionsByType: {
+    job: "Quelle est sa profession ?",
+    personnage: "Qui est-ce ?"
+  },
+  getWrongPool: (list, item) => {
+    if (item.wrongs) return item.wrongs;
+    return list
+      .filter((i) => i.type === item.type && i.nom !== item.nom && !(item.excluded || []).includes(i.nom))
+      .map((i) => i.nom);
+  },
+  getImage: (personnage) =>
+    personnage.image
+      ? personnage.image.includes("img")
+        ? personnage.image
+        : `https://static.wikia.nocookie.net/ghosttrick/images/${personnage.image}`
+      : personnage.notfound
+});
 

@@ -1,6 +1,9 @@
-const OFFICIAL_COUNTRY_CODES = [
+const OFFICIAL_COUNTRY_CODES = new Set([
   "af","al","dz","ad","ao","ag","ar","am","au","at","az","bs","bh","bd","bb","by","be","bz","bj","bt","bo","ba","bw","br","bn","bg","bf","bi","cv","kh","cm","ca","cf","td","cl","cn","co","km","cd","cg","cr","ci","hr","cu","cy","cz","dk","dj","dm","do","ec","eg","sv","gq","er","ee","sz","et","fj","fi","fr","ga","gm","ge","de","gh","gr","gd","gt","gn","gw","gy","ht","hn","hu","is","in","id","ir","iq","ie","il","it","jm","jp","jo","kz","ke","ki","kp","kr","kw","kg","la","lv","lb","ls","lr","ly","li","lt","lu","mk","mg","mw","my","mv","ml","mt","mh","mr","mu","mx","fm","md","mc","mn","me","ma","mz","mm","na","nr","np","nl","nz","ni","ne","ng","no","om","pk","pw","ps","pa","pg","py","pe","ph","pl","pt","qa","ro","ru","rw","kn","lc","vc","ws","sm","st","sa","sn","rs","sc","sl","sg","sk","si","sb","so","za","ss","es","lk","sd","sr","se","ch","sy","tw","tj","tz","th","tl","tg","to","tt","tn","tr","tm","tv","ug","ua","ae","gb","us","uy","uz","vu","va","ve","vn","ye","zm","zw","xk"
-];
+]);
+
+const FR_REGION_NAMES = new Intl.DisplayNames(['fr'], { type: 'region' });
+const countriesCache = new Map();
 
 const capitalesFr = {
   "Abu Dhabi": "Abou Dabi",
@@ -286,278 +289,62 @@ const COUNTRY_NAME_CORRECTIONS = {
   "São Tomé et Príncipe": "Sao Tomé-et-Principe"
 };
 
-const nomsPays = {
-  "Afghanistan": "Afghanistan",
-  "Albania": "Albanie",
-  "Algeria": "Algérie",
-  "Andorra": "Andorre",
-  "Angola": "Angola",
-  "Antigua and Barbuda": "Antigua-et-Barbuda",
-  "Argentina": "Argentine",
-  "Armenia": "Arménie",
-  "Australia": "Australie",
-  "Austria": "Autriche",
-  "Azerbaijan": "Azerbaïdjan",
-  "Bahamas": "Bahamas",
-  "Bahrain": "Bahreïn",
-  "Bangladesh": "Bangladesh",
-  "Barbados": "Barbade",
-  "Belarus": "Biélorussie",
-  "Belgium": "Belgique",
-  "Belize": "Belize",
-  "Benin": "Bénin",
-  "Bhutan": "Bhoutan",
-  "Bolivia": "Bolivie",
-  "Bosnia and Herzegovina": "Bosnie-Herzégovine",
-  "Botswana": "Botswana",
-  "Brazil": "Brésil",
-  "Brunei": "Brunei",
-  "Bulgaria": "Bulgarie",
-  "Burkina Faso": "Burkina Faso",
-  "Burundi": "Burundi",
-  "Cabo Verde": "Cap-Vert",
-  "Cambodia": "Cambodge",
-  "Cameroon": "Cameroun",
-  "Canada": "Canada",
-  "Central African Republic": "République centrafricaine",
-  "Chad": "Tchad",
-  "Chile": "Chili",
-  "China": "Chine",
-  "Colombia": "Colombie",
-  "Comoros": "Comores",
-  "Democratic Republic of the Congo": "République démocratique du Congo",
-  "Republic of the Congo": "République du Congo",
-  "Costa Rica": "Costa Rica",
-  "Ivory Coast": "Côte d'Ivoire",
-  "Croatia": "Croatie",
-  "Cuba": "Cuba",
-  "Cyprus": "Chypre",
-  "Czechia": "Tchéquie",
-  "Denmark": "Danemark",
-  "Djibouti": "Djibouti",
-  "Dominica": "Dominique",
-  "Dominican Republic": "République dominicaine",
-  "Ecuador": "Équateur",
-  "Egypt": "Égypte",
-  "El Salvador": "Salvador",
-  "Equatorial Guinea": "Guinée équatoriale",
-  "Eritrea": "Érythrée",
-  "Estonia": "Estonie",
-  "Eswatini": "Eswatini",
-  "Ethiopia": "Éthiopie",
-  "Fiji": "Fidji",
-  "Finland": "Finlande",
-  "France": "France",
-  "Gabon": "Gabon",
-  "Gambia": "Gambie",
-  "Georgia": "Géorgie",
-  "Germany": "Allemagne",
-  "Ghana": "Ghana",
-  "Greece": "Grèce",
-  "Grenada": "Grenade",
-  "Guatemala": "Guatemala",
-  "Guinea": "Guinée",
-  "Guinea-Bissau": "Guinée-Bissau",
-  "Guyana": "Guyane",
-  "Haiti": "Haïti",
-  "Honduras": "Honduras",
-  "Hungary": "Hongrie",
-  "Iceland": "Islande",
-  "India": "Inde",
-  "Indonesia": "Indonésie",
-  "Iran": "Iran",
-  "Iraq": "Irak",
-  "Ireland": "Irlande",
-  "Israel": "Israël",
-  "Italy": "Italie",
-  "Jamaica": "Jamaïque",
-  "Japan": "Japon",
-  "Jordan": "Jordanie",
-  "Kazakhstan": "Kazakhstan",
-  "Kenya": "Kenya",
-  "Kiribati": "Kiribati",
-  "North Korea": "Corée du Nord",
-  "South Korea": "Corée du Sud",
-  "Kuwait": "Koweït",
-  "Kyrgyzstan": "Kirghizistan",
-  "Laos": "Laos",
-  "Latvia": "Lettonie",
-  "Lebanon": "Liban",
-  "Lesotho": "Lesotho",
-  "Liberia": "Libéria",
-  "Libya": "Libye",
-  "Liechtenstein": "Liechtenstein",
-  "Lithuania": "Lituanie",
-  "Luxembourg": "Luxembourg",
-  "North Macedonia": "Macédoine du Nord",
-  "Madagascar": "Madagascar",
-  "Malawi": "Malawi",
-  "Malaysia": "Malaisie",
-  "Maldives": "Maldives",
-  "Mali": "Mali",
-  "Malta": "Malte",
-  "Marshall Islands": "Îles Marshall",
-  "Mauritania": "Mauritanie",
-  "Mauritius": "Maurice",
-  "Mexico": "Mexique",
-  "Micronesia": "Micronésie",
-  "Moldova": "Moldavie",
-  "Monaco": "Monaco",
-  "Mongolia": "Mongolie",
-  "Montenegro": "Monténégro",
-  "Morocco": "Maroc",
-  "Mozambique": "Mozambique",
-  "Myanmar": "Myanmar",
-  "Namibia": "Namibie",
-  "Nauru": "Nauru",
-  "Nepal": "Népal",
-  "Netherlands": "Pays-Bas",
-  "New Zealand": "Nouvelle-Zélande",
-  "Nicaragua": "Nicaragua",
-  "Niger": "Niger",
-  "Nigeria": "Nigéria",
-  "Norway": "Norvège",
-  "Oman": "Oman",
-  "Pakistan": "Pakistan",
-  "Palau": "Palaos",
-  "Palestine": "Palestine",
-  "Panama": "Panama",
-  "Papua New Guinea": "Papouasie-Nouvelle-Guinée",
-  "Paraguay": "Paraguay",
-  "Peru": "Pérou",
-  "Philippines": "Philippines",
-  "Poland": "Pologne",
-  "Portugal": "Portugal",
-  "Qatar": "Qatar",
-  "Romania": "Roumanie",
-  "Russia": "Russie",
-  "Rwanda": "Rwanda",
-  "Saint Kitts and Nevis": "Saint-Christophe-et-Niévès",
-  "Saint Lucia": "Sainte-Lucie",
-  "Saint Vincent and the Grenadines": "Saint-Vincent-et-les-Grenadines",
-  "Samoa": "Samoa",
-  "San Marino": "Saint-Marin",
-  "Sao Tome and Principe": "Sao Tomé-et-Principe",
-  "Saudi Arabia": "Arabie saoudite",
-  "Senegal": "Sénégal",
-  "Serbia": "Serbie",
-  "Seychelles": "Seychelles",
-  "Sierra Leone": "Sierra Leone",
-  "Singapore": "Singapour",
-  "Slovakia": "Slovaquie",
-  "Slovenia": "Slovénie",
-  "Solomon Islands": "Îles Salomon",
-  "Somalia": "Somalie",
-  "South Africa": "Afrique du Sud",
-  "South Sudan": "Soudan du Sud",
-  "Spain": "Espagne",
-  "Sri Lanka": "Sri Lanka",
-  "Sudan": "Soudan",
-  "Suriname": "Suriname",
-  "Sweden": "Suède",
-  "Switzerland": "Suisse",
-  "Syria": "Syrie",
-  "Taiwan": "Taïwan",
-  "Tajikistan": "Tadjikistan",
-  "Tanzania": "Tanzanie",
-  "Thailand": "Thaïlande",
-  "Timor-Leste": "Timor oriental",
-  "Togo": "Togo",
-  "Tonga": "Tonga",
-  "Trinidad and Tobago": "Trinité-et-Tobago",
-  "Tunisia": "Tunisie",
-  "Turkey": "Turquie",
-  "Turkmenistan": "Turkménistan",
-  "Tuvalu": "Tuvalu",
-  "Uganda": "Ouganda",
-  "Ukraine": "Ukraine",
-  "United Arab Emirates": "Émirats arabes unis",
-  "United Kingdom": "Royaume-Uni",
-  "United States": "États-Unis",
-  "Uruguay": "Uruguay",
-  "Uzbekistan": "Ouzbékistan",
-  "Vanuatu": "Vanuatu",
-  "Vatican City": "Vatican",
-  "Venezuela": "Venezuela",
-  "Vietnam": "Viêt Nam",
-  "Yemen": "Yémen",
-  "Zambia": "Zambie",
-  "Zimbabwe": "Zimbabwe",
-  "Kosovo": "Kosovo"
-};
-
-
 /**
- * Récupère la liste des pays avec les champs souhaités.
+ * Récupère la liste des pays avec les champs souhaités (avec cache mémoire).
  * @param {string[]} fields - Les champs à extraire ('code', 'name', 'capital', 'flag', etc.)
  * @returns {Promise<Object[]>}
  */
 async function getAllCountries(fields = ['code', 'name']) {
+  const fieldMapping = {
+    code: 'alpha2Code',
+    name: 'name,translations',
+    capital: 'capital',
+    flag: 'flag'
+  };
+
+  const apiFields = [
+    ...new Set(fields.flatMap(f => (fieldMapping[f] || f).split(',')))
+  ].join(',');
+
+  if (countriesCache.has(apiFields)) {
+    return countriesCache.get(apiFields);
+  }
+
   try {
-    const fieldMapping = {
-      code: 'alpha2Code',
-      name: 'name,translations',
-      capital: 'capital',
-      flag: 'flag'
-    };
-
-    const apiFields = [
-      ...new Set(fields.flatMap(f =>
-        (fieldMapping[f] || f).split(',')
-      ))
-    ].join(',');
-
-    const url = `https://countries.dev/countries?fields=${encodeURIComponent(apiFields)}`;
-
-    const response = await fetch(url);
-
+    const response = await fetch(`https://countries.dev/countries?fields=${encodeURIComponent(apiFields)}`);
     if (!response.ok) {
       throw new Error(`Erreur lors du chargement des pays (${response.status}).`);
     }
 
     const data = await response.json();
+    const includeCode = fields.includes('code');
+    const includeName = fields.includes('name');
+    const includeCapital = fields.includes('capital');
+    const includeFlag = fields.includes('flag');
 
-    return data.map(country => {
-      const countryNames = new Intl.DisplayNames(['fr'], {
-        type: 'region'
-      });
-
-      let name = country.alpha2Code
-        ? countryNames.of(country.alpha2Code.toUpperCase())
+    const result = data.map(country => {
+      const code = country.alpha2Code ? country.alpha2Code.toLowerCase() : '';
+      let name = code
+        ? FR_REGION_NAMES.of(code.toUpperCase())
         : country.name || '';
 
       if (COUNTRY_NAME_CORRECTIONS[name]) {
         name = COUNTRY_NAME_CORRECTIONS[name];
       }
 
-      const result = {};
-
-      if (fields.includes('code')) {
-        result.code = country.alpha2Code
-          ? country.alpha2Code.toLowerCase()
-          : '';
-      }
-
-      if (fields.includes('name')) {
-        result.name = name;
-      }
-
-      if (fields.includes('capital')) {
-        result.capital = country.capital || '';
-      }
-
-      if (fields.includes('flag')) {
-        result.flag = country.flag || '';
-      }
-
-      return result;
+      const entry = {};
+      if (includeCode) entry.code = code;
+      if (includeName) entry.name = name;
+      if (includeCapital) entry.capital = country.capital || '';
+      if (includeFlag) entry.flag = country.flag || '';
+      return entry;
     }).filter(c =>
-      (!fields.includes('code') || c.code) &&
-      (!fields.includes('name') || c.name) &&
-      (!fields.includes('code') ||
-        OFFICIAL_COUNTRY_CODES.includes(c.code))
+      (!includeCode || (c.code && OFFICIAL_COUNTRY_CODES.has(c.code))) &&
+      (!includeName || c.name)
     );
 
+    countriesCache.set(apiFields, result);
+    return result;
   } catch (e) {
     console.error(e);
     alert(e.message);

@@ -229,25 +229,41 @@ async function fetchWikiImage(wikiUrl, apiBase = typeof baseUrl !== 'undefined' 
  * @param {string} url - L'URL complète de l'API iTunes (sans le paramètre &callback=).
  * @returns {Promise<Object>} Les données JSON retournées par l'API.
  */
-function fetchItunesJSONP(url) {
+function fetchItunesJSONP(url, timeoutMs = 15000) {
     return new Promise((resolve, reject) => {
         const callbackName = "itunesCallback_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
         const script = document.createElement("script");
         script.id = callbackName;
+        let settled = false;
 
-        window[callbackName] = function (response) {
+        const cleanup = () => {
+            clearTimeout(timer);
             delete window[callbackName];
             script.remove();
+        };
+
+        const timer = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            reject(new Error("timeout"));
+        }, timeoutMs);
+
+        window[callbackName] = function (response) {
+            if (settled) return;
+            settled = true;
+            cleanup();
             resolve(response);
         };
 
-        script.src = `${url}&callback=${callbackName}`;
         script.onerror = function () {
-            delete window[callbackName];
-            script.remove();
+            if (settled) return;
+            settled = true;
+            cleanup();
             reject(new Error("Erreur réseau lors de l'appel à l'API iTunes"));
         };
 
+        script.src = `${url}&callback=${callbackName}`;
         document.body.appendChild(script);
     });
 }
@@ -528,7 +544,24 @@ function registerMultiQuiz(id, { name, items, questionTypes }) {
           }
         )
       );
-      window.quizQuestions = shuffleArray(quizQuestions);
+
+      // Si une image est une Promise (fonction async comme resolveZeldaLocationImage), on la résout ici
+      const resolvedQuestions = await Promise.all(
+        quizQuestions.map(async (q) => {
+          const img =
+            q.image && typeof q.image.then === "function"
+              ? await q.image
+              : q.image;
+
+          // Si resolveZeldaLocationImage renvoie un objet { image: "..." } ou { url: "..." }
+          const imageUrl =
+            typeof img === "string" ? img : img?.image || img?.url || img?.src || img;
+
+          return { ...q, image: imageUrl };
+        })
+      );
+
+      window.quizQuestions = shuffleArray(resolvedQuestions);
     }
   };
 }

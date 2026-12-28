@@ -223,6 +223,7 @@ const createCard = ({ nom, image, lien, itunesArtist }, onClick) => {
 
   const img = document.createElement('img');
   img.alt = nom;
+  img.loading = 'lazy';
 
   if (itunesArtist && typeof getImageArtisteItunes === 'function') {
     // On ne charge pas le .webp local pour éviter ERR_FILE_NOT_FOUND

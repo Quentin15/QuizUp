@@ -33,20 +33,11 @@
   const AUDIO_EXT_RE = /\.(mp3|wav|ogg|m4a|aac|flac|opus)(\?.*)?(#.*)?$/i;
   const WIKI_PAGE_RE = /^https?:\/\/([a-z-]+)\.wikipedia\.org\/wiki\/([^#?]+)/i;
 
-  const HTML_ESC = {
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  };
-
   // --------------------------------------------------
-  // UTILITAIRES
+  // UTILITAIRES (réutilise escapeHTML de utils.js)
   // --------------------------------------------------
 
-  const esc = value =>
-    String(value ?? "").replace(/[&<>"']/g, ch => HTML_ESC[ch]);
+  const esc = value => escapeHTML(value ?? "");
 
   const getName = (item, index) =>
     item?.nom ?? item?.name ?? item?.title ?? item?.question ?? `Entrée ${index + 1}`;
@@ -106,135 +97,10 @@
   }
 
   // --------------------------------------------------
-  // API WIKIPÉDIA, TYRADEX, ZELDA WIKI & ITUNES (JSONP)
+  // API WIKIPÉDIA & TYRADEX
+  // (Zelda Wiki via resolveZeldaLocationImage dans utilsZelda.js,
+  //  iTunes JSONP via fetchItunesJSONP dans utils.js)
   // --------------------------------------------------
-
-  const ZELDA_API_EN = "https://zeldawiki.wiki/w/api.php";
-  const ZELDA_API_FR = "https://zelda.fandom.com/fr/api.php";
-  const ZELDA_BASE_EXCLUDE = [
-    "map", "carte", "icon", "icône", "sprite", "logo",
-    "artwork", "concept", "render", "model", "modèle",
-    "remake", "hd", "badge", "thumb", "key"
-  ];
-  const ZELDA_GAME_TAGS = {
-    OoT: { primary: ["OoT"], fallback: ["OoT3D"] },
-    MM: { primary: ["MM"], fallback: ["MM3D"] },
-    WW: { primary: ["TWW", "WW"], fallback: ["TWWHD", "WWHD"] },
-    TWW: { primary: ["TWW", "WW"], fallback: ["TWWHD", "WWHD"] },
-    TP: { primary: ["TP"], fallback: ["TPHD"] },
-    SS: { primary: ["SS"], fallback: ["SSHD"] },
-    ST: { primary: ["ST"], fallback: [] },
-    PH: { primary: ["PH"], fallback: [] },
-    BotW: { primary: ["BotW"], fallback: [] },
-    TotK: { primary: ["TotK"], fallback: [] },
-    ALttP: { primary: ["ALttP"], fallback: [] },
-    ALBW: { primary: ["ALBW"], fallback: [] },
-    TMC: { primary: ["TMC"], fallback: [] },
-    LA: { primary: ["LA"], fallback: ["LANS"] },
-    EoW: { primary: ["EoW"], fallback: [] }
-  };
-  const ZELDA_ALL_TAGS = [
-    ...new Set(Object.values(ZELDA_GAME_TAGS).flatMap(c => [...c.primary, ...c.fallback]))
-  ].map(t => t.toLowerCase());
-
-  function getZeldaTagConfig(gameTag = "OoT") {
-    const key = Object.keys(ZELDA_GAME_TAGS).find(k => k.toLowerCase() === String(gameTag).toLowerCase());
-    if (key) return ZELDA_GAME_TAGS[key];
-    const base = String(gameTag).replace(/(3D|HD)$/i, "");
-    return { primary: [base], fallback: [`${base}3D`, `${base}HD`] };
-  }
-
-  async function resolveZeldaFileUrl(apiBase, fileName) {
-    if (!fileName) return null;
-    const prefix = apiBase === ZELDA_API_FR ? "Fichier:" : "File:";
-    const fileTitle = /^(Fichier|File):/i.test(fileName) ? fileName : `${prefix}${fileName}`;
-    try {
-      const url = `${apiBase}?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&titles=${encodeURIComponent(fileTitle)}`;
-      const data = await (await fetch(url)).json();
-      return Object.values(data.query?.pages || {})[0]?.imageinfo?.[0]?.url || null;
-    } catch {
-      return null;
-    }
-  }
-
-  async function resolveZeldaLocationImage(loc) {
-    const useFandom = loc.source === "fandom";
-    if (loc.fileName) {
-      const url = await resolveZeldaFileUrl(useFandom ? ZELDA_API_FR : ZELDA_API_EN, loc.fileName);
-      if (url) return url;
-    }
-    if (!loc.en || useFandom) return null;
-
-    const { primary, fallback } = getZeldaTagConfig(loc.gameTag || "OoT");
-    const allowed = new Set([...primary, ...fallback].map(t => t.toLowerCase()));
-    const excludeRe = new RegExp(`(\\b|_)(${[...ZELDA_BASE_EXCLUDE, ...ZELDA_ALL_TAGS.filter(t => !allowed.has(t))].join("|")})(\\b|_)`, "i");
-    const primaryRes = primary.map(t => new RegExp(`^File:${t}[_\\s]`, "i"));
-    const fallbackRes = fallback.map(t => new RegExp(`^File:${t}[_\\s]`, "i"));
-    const matchesPrimary = t => primaryRes.some(re => re.test(t));
-    const matchesFallback = t => fallbackRes.some(re => re.test(t));
-    const matchRe = loc.fileMatch ? new RegExp(loc.fileMatch, "i") : null;
-    const words = loc.en.toLowerCase().replace(/'s\b/g, "").replace(/[^a-z0-9\s]/g, " ")
-      .split(/\s+/).filter(w => w.length > 2 && !["the", "inside", "bottom"].includes(w));
-    const matchesPlace = t => words.some(w => t.toLowerCase().includes(w));
-
-    try {
-      const listUrl = `${ZELDA_API_EN}?action=query&format=json&origin=*&prop=images&imlimit=500&redirects=1&titles=${encodeURIComponent(loc.en)}`;
-      const listData = await (await fetch(listUrl)).json();
-      const imgs = (Object.values(listData.query?.pages || {})[0]?.images || []).filter(
-        img => /\.(png|jpe?g|webp)$/i.test(img.title) && !excludeRe.test(img.title)
-      );
-      const rules = [
-        t => matchRe && matchesPrimary(t) && matchRe.test(t),
-        t => matchRe && matchesFallback(t) && matchRe.test(t),
-        t => matchesPrimary(t) && matchesPlace(t),
-        t => matchesFallback(t) && matchesPlace(t),
-        t => matchesPrimary(t),
-        t => matchesFallback(t)
-      ];
-      const candidate = rules.map(r => imgs.find(i => r(i.title))).find(Boolean);
-      return candidate ? await resolveZeldaFileUrl(ZELDA_API_EN, candidate.title) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function testItunesJsonp(url, timeoutMs) {
-    return new Promise((resolve, reject) => {
-      const cb = `diagItunes_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
-      const script = document.createElement("script");
-      let settled = false;
-
-      const cleanup = () => {
-        clearTimeout(timer);
-        delete window[cb];
-        script.remove();
-      };
-
-      const timer = setTimeout(() => {
-        if (settled) return;
-        settled = true;
-        cleanup();
-        reject(new Error("timeout"));
-      }, timeoutMs);
-
-      window[cb] = response => {
-        if (settled) return;
-        settled = true;
-        cleanup();
-        resolve(Array.isArray(response?.results) && response.results.length > 0);
-      };
-
-      script.onerror = () => {
-        if (settled) return;
-        settled = true;
-        cleanup();
-        reject(new Error("network"));
-      };
-
-      script.src = `${url}&callback=${cb}`;
-      document.body.appendChild(script);
-    });
-  }
 
   async function resolveWikiImage(wikiUrl) {
     const match = String(wikiUrl || "").match(WIKI_PAGE_RE);
@@ -624,9 +490,9 @@
         });
       } else if (image.zeldaLoc) {
         resolveZeldaLocationImage(image.zeldaLoc).then(resolved => {
-          if (!resolved) return finish("error");
-          image.url = resolved;
-          startLoad(resolved);
+          if (!resolved?.image) return finish("error");
+          image.url = resolved.image;
+          startLoad(resolved.image);
         });
       } else {
         startLoad(image.url);
@@ -722,8 +588,8 @@
       }
 
       if (apiRes.isItunesJsonp) {
-        testItunesJsonp(apiRes.url, API_TIMEOUT)
-          .then(ok => finish(ok ? "ok" : "error"))
+        fetchItunesJSONP(apiRes.url, API_TIMEOUT)
+          .then(res => finish(Array.isArray(res?.results) && res.results.length > 0 ? "ok" : "error"))
           .catch(err => finish(err?.message === "timeout" ? "timeout" : "error"));
         return;
       }

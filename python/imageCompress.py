@@ -1,7 +1,7 @@
 import os
 import subprocess
 
-input_folder = "./images/"
+input_folder = "./img/Zelda Ocarina of Time/"
 quality = 85  # qualité WebP lossy (0-100)
 
 for filename in os.listdir(input_folder):

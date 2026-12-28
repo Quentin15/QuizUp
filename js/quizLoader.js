@@ -89,15 +89,19 @@ async function quizLoader(quizScriptName, quizId) {
           return;
         }
 
-        window.currentQuiz = quizObj;
-        await window.currentQuiz.generateQuizQuestions();
+        try {
+          window.currentQuiz = quizObj;
+          await window.currentQuiz.generateQuizQuestions();
 
-        const questions = window.quizQuestions;
-        if (Array.isArray(questions) && questions.length > 0) {
-          await preloadMediaBatch(questions.slice(0, PRELOAD_BUFFER));
-          setTimeout(() => preloadBufferMedia(questions, PRELOAD_BUFFER), 0);
+          const questions = window.quizQuestions;
+          if (Array.isArray(questions) && questions.length > 0) {
+            await preloadMediaBatch(questions.slice(0, PRELOAD_BUFFER));
+            setTimeout(() => preloadBufferMedia(questions, PRELOAD_BUFFER), 0);
+          }
+          resolve();
+        } catch (err) {
+          reject(err);
         }
-        resolve();
       }, 0);
     };
 

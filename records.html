@@ -7,51 +7,14 @@
   <link rel="icon" type="image/x-icon" href="images/quizup.webp">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<script>
-function displayRecords() {
-  const records = JSON.parse(localStorage.getItem('quizup-records') || '[]');
-  const tbody = document.querySelector('.records-table tbody');
-  tbody.innerHTML = ''; // Vide le tableau
-
-  if (records.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3">Aucun record pour le moment.</td></tr>';
-    return;
-  }
-
-  records.forEach(record => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${record.categorie}</td>
-      <td>${record.score}</td>
-      <td>${record.date}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-function resetRecords() {
-  if (confirm("Voulez-vous vraiment réinitialiser tous les records ?")) {
-    localStorage.removeItem('quizup-records');
-    displayRecords();
-  }
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  displayRecords();
-  document.getElementById('reset-records-btn').addEventListener('click', resetRecords);
-});
-</script>
-
-
 <body>
-
   <!-- Navigation -->
   <script src="js/nav.js"></script>
 
   <main>
     <h1>Records des joueurs</h1>
-    <p>Voici les meilleurs scores réalisés sur QuizUp :</p>
-    <button id="reset-records-btn">Réinitialiser les records</button>
+    <p>Voici les meilleurs scores réalisés sur QuizUp :</p>
+    <button id="reset-records-btn" type="button">Réinitialiser les records</button>
     <table class="records-table">
       <thead>
         <tr>
@@ -60,16 +23,57 @@ window.addEventListener('DOMContentLoaded', () => {
           <th>Date</th>
         </tr>
       </thead>
-      <tbody>
-        <!-- Ajoute d'autres records ici -->
-      </tbody>
+      <tbody></tbody>
     </table>
   </main>
- <script>
-    function toggleMenu() {
-    var nav = document.getElementById("myTopnav");
-    nav.classList.toggle("responsive");
+
+  <script>
+    function displayRecords() {
+      let records = [];
+      try {
+        records = JSON.parse(localStorage.getItem('quizup-records') || '[]');
+        if (!Array.isArray(records)) records = [];
+      } catch {
+        records = [];
+      }
+
+      const tbody = document.querySelector('.records-table tbody');
+      tbody.textContent = '';
+
+      if (records.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 3;
+        td.textContent = 'Aucun record pour le moment.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      records.forEach(record => {
+        const tr = document.createElement('tr');
+        [record.categorie, record.score, record.date].forEach(val => {
+          const td = document.createElement('td');
+          td.textContent = val ?? '';
+          tr.appendChild(td);
+        });
+        fragment.appendChild(tr);
+      });
+      tbody.appendChild(fragment);
     }
-    </script>
+
+    function resetRecords() {
+      if (confirm("Voulez-vous vraiment réinitialiser tous les records ?")) {
+        localStorage.removeItem('quizup-records');
+        displayRecords();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      displayRecords();
+      document.getElementById('reset-records-btn').addEventListener('click', resetRecords);
+    });
+  </script>
 </body>
 </html>

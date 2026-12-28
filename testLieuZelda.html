@@ -332,16 +332,22 @@
       return new Promise((resolve, reject) => {
         let captured = null;
 
-        // Intercepte registerImageQuiz() appelé par quiz-lieu_zelda_*.js
-        window.registerImageQuiz = (id, config) => {
+        const capture = (id, config) => {
           captured = { id, name: config.name, items: config.items || [] };
         };
+
+        // Intercepte les deux formats (Majora's Mask en ImageQuiz, OoT en MultiQuiz)
+        window.registerImageQuiz = capture;
+        window.registerMultiQuiz = capture;
 
         const script = document.createElement("script");
         script.src = scriptPath;
         script.onload = () => {
-          if (!captured) reject(new Error(`Aucun appel registerImageQuiz trouvé dans ${scriptPath}`));
-          else resolve(captured);
+          if (!captured) {
+            reject(new Error(`Aucun appel registerImageQuiz / registerMultiQuiz trouvé dans ${scriptPath}`));
+          } else {
+            resolve(captured);
+          }
         };
         script.onerror = () => reject(new Error(`Impossible de charger ${scriptPath}`));
         document.head.appendChild(script);

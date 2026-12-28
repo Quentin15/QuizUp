@@ -410,11 +410,6 @@ console.log(formatted);</code></pre>
   </main>
 
   <script>
-    function toggleMenu() {
-      var nav = document.getElementById("myTopnav");
-      nav.classList.toggle("responsive");
-    }
-
     document.querySelectorAll('.copy-script-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const code = btn.nextElementSibling?.querySelector('code')?.textContent || '';
