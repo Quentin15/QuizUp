@@ -18,7 +18,7 @@
     </p>
 
     <div style="margin: 2em 0;">
-      <ul style="list-style: none; padding: 0; color: #333; line-height: 1.8;">
+      <ul style="list-style: none; padding: 0; color: var(--text); line-height: 1.8;">
         <li>10 secondes par question pour répondre ou écouter l'extrait</li>
         <li>Pochettes et aperçus audio chargés depuis iTunes pour les artistes</li>
         <li>Records enregistrés pour pouvoir se challenger et battre ses scores</li>
@@ -26,54 +26,41 @@
     </div>
 
     <p>
-      <a href="categories.html" class="cta-btn" style="
-        display:inline-block;
-        font-size:1.1em;
-        padding:0.8em 2em;
-        background:#4a90e2;
-        color:#fff;
-        border-radius:30px;
-        text-decoration:none;
-        box-shadow:0 2px 8px #0002;
-        transition: background 0.2s;
-      " onmouseover="this.style.background='#357ab8'" onmouseout="this.style.background='#4a90e2'">
-        Voir les catégories
-      </a>
+      <a href="categories.html" class="start-btn">Voir les catégories</a>
     </p>
 
     <!-- Ressources API -->
-    <section style="margin-top:3em; padding:1em; background:#f6f8fa; border-radius:12px; font-size:0.95em; color:#555;">
+    <section style="margin-top:3em; padding:1em; background:var(--bg); border:1px solid var(--border); border-radius:12px; font-size:0.95em; color:var(--muted);">
       <strong>Ressources utilisées :</strong>
       <ul style="margin:0.5em 0 0; padding-left:1.2em;">
         <li>
-          <a href="https://opentdb.com/" target="_blank" rel="noopener" style="color:#4a90e2;">Open Trivia DB</a> – base de questions ouverte
+          <a href="https://opentdb.com/" target="_blank" rel="noopener" style="color:var(--accent);">Open Trivia DB</a> – base de questions ouverte
         </li>
         <li>
-          <a href="https://gadhagod.github.io/Hyrule-Compendium-API/#/compendium-api" target="_blank" rel="noopener" style="color:#4a90e2;">Hyrule Compendium API</a> – données Zelda (BotW / TotK)
+          <a href="https://gadhagod.github.io/Hyrule-Compendium-API/#/compendium-api" target="_blank" rel="noopener" style="color:var(--accent);">Hyrule Compendium API</a> – données Zelda (BotW / TotK)
         </li>
       </ul>
     </section>
 
     <!-- Mention Zelda Wiki -->
-    <section style="margin-top:1.5em; padding:0.8em; background:#eef6fa; border-radius:10px; font-size:0.93em; color:#456;">
-      <strong>Sources Zelda :</strong> images issues de <a href="https://fr.zeldawiki.wiki/wiki/Zelda_Wiki" target="_blank" rel="noopener" style="color:#4a90e2;">Zelda Wiki</a>, bandes-son issues de <a href="https://downloads.khinsider.com/game-soundtracks/album/legend-of-zelda-the-ocarina-of-time-original-sound-track-1998" target="_blank" rel="noopener" style="color:#4a90e2;">KHInsider</a>.
+    <section style="margin-top:1.5em; padding:0.8em; background:var(--accent-soft); border-radius:10px; font-size:0.93em; color:var(--text);">
+      <strong>Sources Zelda :</strong> images issues de <a href="https://fr.zeldawiki.wiki/wiki/Zelda_Wiki" target="_blank" rel="noopener" style="color:var(--accent);">Zelda Wiki</a>, bandes-son issues de <a href="https://downloads.khinsider.com/game-soundtracks/album/legend-of-zelda-the-ocarina-of-time-original-sound-track-1998" target="_blank" rel="noopener" style="color:var(--accent);">KHInsider</a>.
     </section>
 
     <!-- Pense-bête -->
-    <section style="margin-top:1.5em; padding:0.8em; background:#eef6fa; border-radius:10px; font-size:0.93em; color:#456;">
+    <section style="margin-top:1.5em; padding:0.8em; background:var(--accent-soft); border-radius:10px; font-size:0.93em; color:var(--text);">
       <details>
         <summary style="cursor:pointer;"><strong>Idées &amp; TODO</strong></summary>
         <ul style="margin:0.6em 0 0; padding-left:1.2em;">
           <li>Mode difficile : disparition de l'image ou extrait musical après une seconde</li>
           <li>Questions aléatoires en réponse manuscrite et liste déroulante parmi les propositions possibles</li>
-          <li>Réparer le déplacement de l'image à l'affichage des réponses (<code>gd-img</code>)</li>
         </ul>
       </details>
     </section>
 
     <!-- Boîte à outils dev (repliable) -->
-    <hr>
-    <details style="margin:2em 0; background:#f6f8fa; border-radius:8px; padding:1em;">
+    <hr style="border:none; border-top:1px solid var(--border);">
+    <details style="margin:2em 0; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:1em;">
       <summary style="cursor:pointer; font-size:1.05em;">
         <strong>Scripts utiles (console navigateur)</strong>
       </summary>

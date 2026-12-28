@@ -357,18 +357,20 @@ function buildZeldaMapUrl(baseUrl, item, options = {}) {
   } = options;
 
   const cleanBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  const typeCode = item.map.split("#")[2]; // "#HASH#3#0" -> ["", "HASH", "3", "0"]
 
-  let folder = item.mapFolder;
-  if (!folder) {
-    const typeCode = item.map.split("#")[2]; // "#HASH#3#0" -> ["", "HASH", "3", "0"]
+  let folder;
+  if (typeCode === "3") {
+    folder = overworldFolder;
+  } else if (typeCode === "4" && item.en) {
+    folder = `${dungeonsFolder}/${item.en}`;
+  } else {
+    return null;
+  }
 
-    if (typeCode === "3") {
-      folder = overworldFolder;
-    } else if (typeCode === "4" && item.en) {
-      folder = `${dungeonsFolder}/${item.en}`;
-    } else {
-      return null;
-    }
+  // Ajoute le sous-dossier optionnel (ex: "1F", "B1", etc.)
+  if (item.mapFolder) {
+    folder = `${folder}/${item.mapFolder}`;
   }
 
   const folderPath = folder

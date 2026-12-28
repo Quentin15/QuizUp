@@ -44,7 +44,7 @@ const data = [
   { fr: "Cabane d'Igor", fileName: "Gravekeeper's_Hut.png", excluded: ["Cimetière"] },
   { fr: "Tombe d'Igor", en: "Dampé's Grave", excluded: ["Cimetière"] },
   { fr: "Tombe Royale", en: "Royal Family's Tomb", excluded: ["Cimetière"] },
-  { fr: "Temple de l'Ombre", fileName: "Temple_de_l'Ombre_Intérieur_OOT.jpg", source: "fandom", map: "#7BBF1C62#4#0" },
+  { fr: "Temple de l'Ombre", en:"Shadow Temple", fileName: "Temple_de_l'Ombre_Intérieur_OOT.jpg", source: "fandom", map: "#7BBF1C62#4#0" },
 
   // Mont du Péril & Village Goron
   { fr: "Chemin du Péril", en: "Death Mountain Trail", map: "#2C7A1944#3#0" },

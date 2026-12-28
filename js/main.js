@@ -251,15 +251,17 @@ function startQuiz(container) {
       setTimeout(showAnswers, (quiz.moreTime ? 2000 : 1200));
     }
 
-    // --- Gestion du média prêt ---
+    // --- Gestion du média prêt (y compris en cas d'erreur de chargement) ---
     if (q.image) {
       const img = container.querySelector('.quiz-image-large') ||
         container.querySelector('.quiz-image');
       img.onload = onMediaReady;
-      if (img.complete) img.onload();
+      img.onerror = onMediaReady;
+      if (img.complete) onMediaReady();
     } else if (q.music) {
       const audioEl = container.querySelector('.quiz-audio');
       audioEl.oncanplaythrough = onMediaReady;
+      audioEl.onerror = onMediaReady;
       if (audioEl.readyState >= 3) onMediaReady();
     } else {
       onMediaReady();
@@ -279,7 +281,7 @@ function startQuiz(container) {
             ? `Bravo, tu as répondu correctement à toutes les questions !`
             : `Tu as obtenu <strong>${score}</strong> bonne${score > 1 ? 's' : ''} réponse${score > 1 ? 's' : ''}.`}
         </div>
-        <a href="quiz-questions.html?quiz=${QuizApp.quizId}" class="quiz-next-btn" style="margin-top:30px; display:block; text-decoration: none;">Réessayer</a>
+        <a href="quiz-questions.html?quiz=${encodeURIComponent(QuizApp.quizId)}" class="quiz-next-btn" style="margin-top:30px; display:block; text-decoration: none;">Réessayer</a>
         <a href="categories.html" class="quiz-next-btn" style="margin-top:30px; display:block; text-decoration: none;">Retour aux catégories</a>
       </div>
     `;
@@ -297,7 +299,7 @@ function startQuiz(container) {
       return `
         <div class="quiz-media-row">
           <div class="quiz-image-col">
-            <img src="${q.image}" class="quiz-image-large" alt="Image du joueur">
+            <img src="${q.image}" class="quiz-image-large" alt="Image de la question">
           </div>
           <div class="quiz-answers-col">
             <div id="answers-grid"></div>
@@ -310,10 +312,10 @@ function startQuiz(container) {
     } else if (q.image) {
       return `<img src="${q.image}" class="quiz-image" alt="Image de la question">`;
     } else if (q.music) {
-      let url = q.music.url || q.music;
+      const url = q.music.url || q.music;
       return `
-        <audio id="quiz-audio" class="quiz-audio">
-          <source src="${url}" type="audio/mp3">
+        <audio id="quiz-audio" class="quiz-audio" preload="auto">
+          <source src="${url}">
           Votre navigateur ne supporte pas l'audio.
         </audio>
       `;
@@ -335,11 +337,15 @@ function startQuiz(container) {
       duree = q.music.duree || null;
     }
 
-    audio.addEventListener('loadedmetadata', function handler() {
+    const startAudio = () => {
       audio.currentTime = start;
       audio.play().catch(() => {});
-      audio.removeEventListener('loadedmetadata', handler);
-    });
+    };
+    if (audio.readyState >= 1) {
+      startAudio();
+    } else {
+      audio.addEventListener('loadedmetadata', startAudio, { once: true });
+    }
 
     if (duree !== null) {
       audio.addEventListener('timeupdate', function stopAt() {
@@ -356,14 +362,15 @@ function startQuiz(container) {
    * @param {number} progress - Progrès entre 1 et 0.
    * @param {number} secondsLeft - Secondes restantes.
    */
+  const TIMER_RADIUS = 30;
+  const TIMER_CIRCUMFERENCE = 2 * Math.PI * TIMER_RADIUS;
+
   function updateTimerDisplay(progress, secondsLeft) {
     const timerValue = document.getElementById('timer-value');
     if (timerValue) timerValue.textContent = secondsLeft;
     const timerBar = container.querySelector('.quiz-timer-bar');
     if (timerBar) {
-      const radius = 30;
-      const circumference = 2 * Math.PI * radius;
-      timerBar.setAttribute('stroke-dashoffset', circumference * (1 - progress));
+      timerBar.setAttribute('stroke-dashoffset', TIMER_CIRCUMFERENCE * (1 - progress));
       timerBar.setAttribute('stroke', getTimerColor(progress));
     }
   }
@@ -373,19 +380,17 @@ function startQuiz(container) {
    * @param {number} seconds - Durée en secondes.
    */
   function renderTimer(seconds) {
-    const radius = 30;
     const center = 40;
-    const circumference = 2 * Math.PI * radius;
     const timerContainer = container.querySelector('#quiz-timer-container');
     timerContainer.innerHTML = `
-      <svg class="quiz-timer-svg" width="80" height="80" viewbox="0 0 80 80">
-        <circle class="quiz-timer-bg" cx="${center}" cy="${center}" r="${radius}" fill="none"/>
+      <svg class="quiz-timer-svg" width="80" height="80" viewBox="0 0 80 80">
+        <circle class="quiz-timer-bg" cx="${center}" cy="${center}" r="${TIMER_RADIUS}" fill="none"/>
         <circle
             class="quiz-timer-bar"
-            cx="${center}" cy="${center}" r="${radius}"
+            cx="${center}" cy="${center}" r="${TIMER_RADIUS}"
             fill="none"
             stroke="#28a745"
-            stroke-dasharray="${circumference}"
+            stroke-dasharray="${TIMER_CIRCUMFERENCE}"
             stroke-dashoffset="0"
         />
       </svg>
@@ -407,11 +412,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   if (document.getElementById('quiz-questions')) {
     const quizContainer = document.getElementById('quiz-questions');
+    if (!QuizApp.quiz) {
+      quizContainer.innerHTML = `<h2>Quiz introuvable.</h2>`;
+      return;
+    }
     try {
       await quizLoader(QuizApp.quiz.jsFile, QuizApp.quizId);
       showQuizPreparation();
     } catch (e) {
-      quizContainer.innerHTML = `<h2>${e}</h2>`;
+      quizContainer.innerHTML = `<h2>${escapeHTML(e)}</h2>`;
     }
   }
 });
