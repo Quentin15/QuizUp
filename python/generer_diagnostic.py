@@ -89,6 +89,16 @@ API_PROBES = [
             "type": "departements-api",
         },
     ),
+    (
+        "site.api.espn.com/apis/site/v2/sports/soccer/",
+        "json-api",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/",
+        {
+            "nom": "Test API ESPN — Clubs Ligue 1 & 2",
+            "type": "json-api",
+            "apiUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams?limit=100",
+        },
+    ),
 ]
 
 

@@ -1,6 +1,8 @@
 const BASE_LINK = "category.html?quiz=";
 const BASE_IMAGE = "images/";
 const IMAGE_EXT = ".webp";
+const STORAGE_PATH_KEY = "quizup_nav_path";
+const STORAGE_SCROLL_KEY = "quizup_scroll_y";
 
 // =========================
 // Données
@@ -32,7 +34,7 @@ const categories = [
         sousCategories: [
           { nom: "Pokémon Rouge, Vert, Jaune et Bleu", lien: "musique_pokemon_gen_1" }
         ]
-      },
+      }
     ]
   },
   {
@@ -61,7 +63,7 @@ const categories = [
           { nom: "Zelda The Wind Waker", lien: "personnage_zelda_ww" },
           { nom: "Zelda Spirit Tracks", lien: "personnage_zelda_st" },
           { nom: "Zelda Skyward Sword", lien: "personnage_zelda_ss" },
-          { nom: "Zelda Twilight Princess", lien: "personnage_zelda_tp" },
+          { nom: "Zelda Twilight Princess", lien: "personnage_zelda_tp" }
         ]
       },
       {
@@ -72,17 +74,17 @@ const categories = [
           { nom: "Zelda Majora's Mask", lien: "musique_zelda_mm" },
           { nom: "Zelda The Wind Waker", lien: "musique_zelda_ww" },
           { nom: "Zelda Skyward Sword", lien: "musique_zelda_ss" },
-          { nom: "Zelda Spirit Tracks", lien: "musique_zelda_st" },
+          { nom: "Zelda Spirit Tracks", lien: "musique_zelda_st" }
         ]
       },
       {
         nom: "Lieux de Zelda",
         image: "lieu_zelda_oot",
         sousCategories: [
-          { nom: "Zelda Ocarina Of Time", lien: "lieu_zelda_oot"},
-          { nom: "Zelda Majora's Mask", lien: "lieu_zelda_mm"}
+          { nom: "Zelda Ocarina Of Time", lien: "lieu_zelda_oot" },
+          { nom: "Zelda Majora's Mask", lien: "lieu_zelda_mm" }
         ]
-      },
+      }
     ]
   },
   {
@@ -117,7 +119,7 @@ const categories = [
     image: "f_zero_x",
     sousCategories: [
       { nom: "F-Zero X", lien: "f_zero_x" },
-      { nom: "Musiques de F-Zero X", lien: "musique_f_zero_x" },
+      { nom: "Musiques de F-Zero X", lien: "musique_f_zero_x" }
     ]
   },
   {
@@ -133,7 +135,7 @@ const categories = [
     image: "personnage_ghost_trick",
     sousCategories: [
       { nom: "Musiques de Ghost Trick", lien: "musique_ghost_trick" },
-      { nom: "Personnages de Ghost Trick", lien: "personnage_ghost_trick"}
+      { nom: "Personnages de Ghost Trick", lien: "personnage_ghost_trick" }
     ]
   },
   {
@@ -142,7 +144,7 @@ const categories = [
     sousCategories: [
       { nom: "0 – 2023", lien: "celebrite" },
       { nom: "XXe siècle", lien: "celebrite_XXe" },
-      { nom: "XXIe siècle", lien: "celebrite_XXIe" },
+      { nom: "XXIe siècle", lien: "celebrite_XXIe" }
     ]
   },
   {
@@ -193,123 +195,190 @@ const categories = [
     ]
   },
   {
+    nom: "Football",
+    image: "ballon_or_1980_2024",
+    sousCategories: [
+      { nom: "Joueurs du podium du ballon d'or (1980 – 2024)", lien: "ballon_or_1980_2024" },
+      { nom: "Clubs français de Ligue 1 & Ligue 2", lien: "club_ligue_1_2_fr" }
+    ]
+  },
+  {
     nom: "Autres",
     image: "alan_turing",
     sousCategories: [
       { nom: "Alan Turing", lien: "alan_turing" },
-      { nom: "Joueurs du podium du ballon d'or (1980 – 2024)", lien: "ballon_or_1980_2024" },
       { nom: "Personnages de Clash Royal", lien: "personnage_clash_royal" },
-      { nom: "Logos de YouTubers français", lien: "ytb_fr" },
+      { nom: "Logos de YouTubers français", lien: "ytb_fr" }
     ]
   }
 ];
 
 // =========================
-// Sélecteurs
+// Tri alphabétique des grandes catégories ("Autres" en dernier)
 // =========================
-const grid = document.querySelector('.quizup-grid');
-const backBtn = document.getElementById('back-btn');
-const title = document.querySelector('h1');
+const frCollator = new Intl.Collator("fr", { sensitivity: "base" });
+
+categories.sort((a, b) => {
+  if (a.nom === "Autres") return 1;
+  if (b.nom === "Autres") return -1;
+  return frCollator.compare(a.nom, b.nom);
+});
 
 // =========================
-// Helpers
+// Sélecteurs & état
+// =========================
+const grid = document.querySelector(".quizup-grid");
+const backBtn = document.getElementById("back-btn");
+const title = document.querySelector("h1");
+const historyStack = [];
+
+// =========================
+// Helpers stockage & navigation
+// =========================
+const saveNavState = () => {
+  try {
+    sessionStorage.setItem(
+      STORAGE_PATH_KEY,
+      JSON.stringify(historyStack.map((c) => c.nom))
+    );
+  } catch {
+    // Ignore si sessionStorage est indisponible
+  }
+};
+
+const loadSavedPath = () => {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_PATH_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const findCategoryByPath = (pathNames) => {
+  let currentList = categories;
+  const resolved = [];
+  for (const name of pathNames) {
+    const found = currentList.find((c) => c.nom === name);
+    if (!found || !Array.isArray(found.sousCategories)) break;
+    resolved.push(found);
+    currentList = found.sousCategories;
+  }
+  return resolved;
+};
+
+const getLocalImagePath = (name) => `${BASE_IMAGE}${name}${IMAGE_EXT}`;
+
+// =========================
+// Création des cartes & rendu
 // =========================
 const createCard = ({ nom, image, lien, itunesArtist }, onClick) => {
-  const card = document.createElement('a');
-  card.className = 'quizup-card';
-
-  const imgName = image || lien;
+  const card = document.createElement("a");
+  card.className = "quizup-card";
   card.href = lien ? BASE_LINK + lien : "#";
 
-  const img = document.createElement('img');
+  const img = document.createElement("img");
   img.alt = nom;
-  img.loading = 'lazy';
+  img.loading = "lazy";
+  img.decoding = "async";
 
-  if (itunesArtist && typeof getImageArtisteItunes === 'function') {
-    // On ne charge pas le .webp local pour éviter ERR_FILE_NOT_FOUND
-    getImageArtisteItunes(itunesArtist).then(url => {
-      if (url) {
-        img.src = url;
-      } else {
-        img.src = BASE_IMAGE + imgName + IMAGE_EXT;
-      }
-    });
+  const fallbackSrc = getLocalImagePath(image || lien);
+
+  if (itunesArtist && typeof getImageArtisteItunes === "function") {
+    getImageArtisteItunes(itunesArtist)
+      .then((url) => { img.src = url || fallbackSrc; })
+      .catch(() => { img.src = fallbackSrc; });
   } else {
-    img.src = BASE_IMAGE + imgName + IMAGE_EXT;
+    img.src = fallbackSrc;
   }
 
-  const titleDiv = document.createElement('div');
-  titleDiv.className = 'quizup-title';
+  const titleDiv = document.createElement("div");
+  titleDiv.className = "quizup-title";
   titleDiv.textContent = nom;
 
-  card.appendChild(img);
-  card.appendChild(titleDiv);
+  card.append(img, titleDiv);
 
   if (onClick) {
-    card.addEventListener('click', onClick);
+    card.addEventListener("click", (e) => {
+      e.preventDefault();
+      onClick();
+    });
+  } else if (lien) {
+    card.addEventListener("click", () => {
+      saveNavState();
+      try {
+        sessionStorage.setItem(STORAGE_SCROLL_KEY, String(window.scrollY));
+      } catch {
+        // Ignore si sessionStorage est indisponible
+      }
+    });
   }
 
   return card;
 };
 
-const clearGrid = () => {
-  grid.textContent = '';
+const renderGrid = (items, pageTitle, showBack) => {
+  grid.textContent = "";
+  title.textContent = pageTitle;
+  backBtn.style.display = showBack ? "inline-block" : "none";
+
+  const fragment = document.createDocumentFragment();
+
+  for (const item of items) {
+    const hasSub = Array.isArray(item.sousCategories) && item.sousCategories.length > 0;
+    const onClick = hasSub ? () => showSubcategories(item) : null;
+    fragment.appendChild(createCard(item, onClick));
+  }
+
+  grid.appendChild(fragment);
 };
 
 // =========================
-// Affichage catégories
+// Navigation
 // =========================
-function showCategories() {
-  clearGrid();
-  backBtn.style.display = 'none';
-  title.textContent = "Choisir une catégorie de quiz";
-
-  const fragment = document.createDocumentFragment();
-
-  categories.forEach(cat => {
-    const card = createCard(
-      { nom: cat.nom, image: cat.image },
-      (e) => {
-        e.preventDefault();
-        showSubcategories(cat);
-      }
-    );
-    fragment.appendChild(card);
-  });
-
-  grid.appendChild(fragment);
+function showCategories(resetScroll = true) {
+  historyStack.length = 0;
+  saveNavState();
+  renderGrid(categories, "Choisir une catégorie de quiz", false);
+  if (resetScroll) window.scrollTo(0, 0);
 }
 
-// =========================
-// Affichage sous-catégories
-// =========================
-function showSubcategories(cat) {
-  clearGrid();
-  backBtn.style.display = 'inline-block';
-  title.textContent = cat.nom;
-
-  const fragment = document.createDocumentFragment();
-
-  cat.sousCategories.forEach(sub => {
-    const hasSub = sub.sousCategories && sub.sousCategories.length > 0;
-    fragment.appendChild(createCard(
-      { nom: sub.nom, image: sub.image, lien: sub.lien, itunesArtist: sub.itunesArtist },
-      hasSub ? (e) => {
-        e.preventDefault();
-        showSubcategories(sub);
-      } : null
-    ));
-  });
-
-  grid.appendChild(fragment);
+function showSubcategories(cat, pushToHistory = true, resetScroll = true) {
+  if (pushToHistory) historyStack.push(cat);
+  saveNavState();
+  renderGrid(cat.sousCategories, cat.nom, true);
+  if (resetScroll) window.scrollTo(0, 0);
 }
 
-// =========================
-// Events
-// =========================
-backBtn.addEventListener('click', showCategories);
+backBtn.addEventListener("click", () => {
+  historyStack.pop();
+  const previous = historyStack[historyStack.length - 1];
+  if (previous) {
+    showSubcategories(previous, false, true);
+  } else {
+    showCategories(true);
+  }
+});
 
 // =========================
-// Init
+// Init (restaure sous-catégorie + scroll au retour)
 // =========================
-showCategories();
+const restored = findCategoryByPath(loadSavedPath());
+
+if (restored.length > 0) {
+  historyStack.push(...restored);
+  showSubcategories(restored[restored.length - 1], false, false);
+} else {
+  showCategories(false);
+}
+
+try {
+  const savedScroll = Number(sessionStorage.getItem(STORAGE_SCROLL_KEY));
+  if (!Number.isNaN(savedScroll) && savedScroll > 0) {
+    requestAnimationFrame(() => window.scrollTo(0, savedScroll));
+    sessionStorage.removeItem(STORAGE_SCROLL_KEY);
+  }
+} catch {
+  // Ignore si sessionStorage est indisponible
+}

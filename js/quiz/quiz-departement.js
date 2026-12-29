@@ -1,29 +1,26 @@
-window.allQuizzes = window.allQuizzes || {};
-
-window.allQuizzes.departement = {
+registerMultiQuiz("departement", {
   name: "Trouver le département",
-  async generateQuizQuestions() {
-    if (!this._departementList) {
-      const departementList = await getDepartements();
-      if (!departementList || departementList.length === 0) {
-        alert("Impossible de charger la liste des départements.");
-        return;
-      }
-      this._departementList = departementList.map(({ nom, code }) => ({ nom, code }));
-    }
-
-    const quizQuestionsData = this._departementList.map((dep) => ({
-      ...dep,
+  loadItems: async () => {
+    const list = await getDepartements();
+    if (!list?.length) return [];
+    return list.map(({ nom, code }) => ({
+      nom,
+      code,
       _mode: Math.random() < 0.5 ? "nom" : "code"
     }));
-
-    window.quizQuestions = generateQuiz(quizQuestionsData, {
-      getQuestion: (d) =>
-        d._mode === "nom"
-          ? `Quel département a pour numéro <strong>${d.code}</strong> ?`
-          : `Quel est le numéro du département <strong>${d.nom}</strong> ?`,
-      getCorrectAnswer: (d) => (d._mode === "code" ? d.code : d.nom),
-      getWrongPool: (list, d) => list.map((x) => x[d._mode === "code" ? "code" : "nom"])
-    });
-  }
-};
+  },
+  questionTypes: [
+    {
+      applies: (d) => d._mode === "nom",
+      getQuestion: (d) => `Quel département a pour numéro <strong>${d.code}</strong> ?`,
+      getCorrectAnswer: (d) => d.nom,
+      getWrongPool: (list) => list.map((x) => x.nom)
+    },
+    {
+      applies: (d) => d._mode === "code",
+      getQuestion: (d) => `Quel est le numéro du département <strong>${d.nom}</strong> ?`,
+      getCorrectAnswer: (d) => d.code,
+      getWrongPool: (list) => list.map((x) => x.code)
+    }
+  ]
+});

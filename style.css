@@ -1342,3 +1342,12 @@ pre {
     font-size: 1.4rem;
   }
 }
+
+.quiz-logo-blur {
+  filter: blur(8px);
+  transition: filter 0.35s ease;
+}
+
+.quiz-logo-blur.revealed {
+  filter: none;
+}

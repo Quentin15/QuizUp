@@ -49,8 +49,8 @@ def main() -> None:
         "folder",
         nargs="?",
         type=Path,
-        default=Path("./img/Zelda Ocarina of Time/"),
-        help="Dossier contenant les images (défaut : ./img/Zelda Ocarina of Time/).",
+        default=Path("./images/"),
+        help="Dossier contenant les images (défaut : ./images/).",
     )
     parser.add_argument("-q", "--quality", type=int, default=85, help="Qualité WebP 0–100 (défaut : 85).")
     args = parser.parse_args()

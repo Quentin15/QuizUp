@@ -5834,6 +5834,21 @@ window.QUIZ_DIAGNOSTIC = [
     "type": "countries-api"
   },
   {
+    "name": "Clubs français de Ligue 1 & Ligue 2",
+    "category": "Général",
+    "path": "js/quiz/quiz-club_ligue_1_2_fr.js",
+    "baseUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/",
+    "nextBaseUrl": "",
+    "data": [
+      {
+        "nom": "Test API ESPN — Clubs Ligue 1 & 2",
+        "type": "json-api",
+        "apiUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams?limit=100"
+      }
+    ],
+    "type": "json-api"
+  },
+  {
     "name": "Conjugaison française",
     "category": "Général",
     "path": "js/quiz/quiz-conjugaison.js",
@@ -8421,31 +8436,37 @@ window.QUIZ_DIAGNOSTIC = [
     "data": [
       {
         "type": "zelda-wiki-api",
-        "nom": "Bourg-Clocher Nord",
+        "nom": "Nord de Bourg-Clocher",
         "gameTag": "MM",
         "en": "North Clock Town"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Bourg-Clocher Est",
+        "nom": "Aire de jeu des Pestes Mojos",
+        "gameTag": "MM",
+        "en": "Deku Scrub Playground"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Est de Bourg-Clocher",
         "gameTag": "MM",
         "en": "East Clock Town"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Bourg-Clocher Ouest",
+        "nom": "Ouest de Bourg-Clocher",
         "gameTag": "MM",
-        "en": "West Clock Town"
+        "fileName": "MM West Clock Town.png"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Bourg-Clocher Sud",
+        "nom": "Sud de Bourg-Clocher",
         "gameTag": "MM",
-        "en": "South Clock Town"
+        "fileName": "MM South Clock Town.png"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Lavoir",
+        "nom": "Lavoir de Bourg-Clocher",
         "gameTag": "MM",
         "en": "Laundry Pool"
       },
@@ -8453,11 +8474,11 @@ window.QUIZ_DIAGNOSTIC = [
         "type": "zelda-wiki-api",
         "nom": "Tour de l'Horloge",
         "gameTag": "MM",
-        "en": "Clock Tower"
+        "fileName": "MM Clock Tower Interior.jpg"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Auberge du Pont",
+        "nom": "Auberge de Bourg-Clocher",
         "gameTag": "MM",
         "en": "Stock Pot Inn"
       },
@@ -8469,45 +8490,52 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Mairie de Bourg-Clocher",
+        "nom": "Résidence du Maire",
         "gameTag": "MM",
         "en": "Mayor's Residence"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Stand de Tir (Bourg-Clocher)",
+        "nom": "Stand de Tir de Bourg-Clocher",
         "gameTag": "MM",
-        "en": "Town Shooting Gallery"
+        "fileName": "Shooting Gallery.jpg"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Salle des Jeux de Miel & Piment",
+        "nom": "Manège des Amoureux",
         "gameTag": "MM",
         "en": "Honey & Darling's Shop"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Salle aux Trésors",
+        "nom": "Chasse au Trésor",
         "gameTag": "MM",
         "en": "Treasure Chest Shop"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Bazar",
+        "nom": "Troc en Trop",
         "gameTag": "MM",
         "en": "Trading Post"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Boutique de Bombes",
+        "nom": "Boutique de bombes",
         "gameTag": "MM",
         "en": "Bomb Shop"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Bazar de la Nuit",
+        "nom": "Bazar",
         "gameTag": "MM",
         "en": "Curiosity Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Arrière-salle du Bazar",
+        "gameTag": "MM",
+        "fileName": "Arrière-Salle_du_Bazar.png",
+        "source": "fandom"
       },
       {
         "type": "zelda-wiki-api",
@@ -8523,7 +8551,7 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Salle d'Armes",
+        "nom": "École du Maître d'Armes",
         "gameTag": "MM",
         "en": "Swordsman's School"
       },
@@ -8535,9 +8563,9 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Observatoire Astral",
+        "nom": "Observatoire Céleste",
         "gameTag": "MM",
-        "en": "Astral Observatory"
+        "fileName": "MM Astral Observatory Interior.png"
       },
       {
         "type": "zelda-wiki-api",
@@ -8547,7 +8575,7 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Route du Lait",
+        "nom": "Route du lait",
         "gameTag": "MM",
         "en": "Milk Road"
       },
@@ -8559,25 +8587,19 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Piste Gorman",
+        "nom": "Piste des Gorman",
         "gameTag": "MM",
         "en": "Gorman Track"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Étable",
-        "gameTag": "MM",
-        "en": "Barn"
-      },
-      {
-        "type": "zelda-wiki-api",
-        "nom": "Poulailler (Cucco Shack)",
+        "nom": "Hutte des cocottes",
         "gameTag": "MM",
         "en": "Cucco Shack"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Piste de Chiens",
+        "nom": "Course de Chiens",
         "gameTag": "MM",
         "en": "Doggy Racetrack"
       },
@@ -8585,35 +8607,29 @@ window.QUIZ_DIAGNOSTIC = [
         "type": "zelda-wiki-api",
         "nom": "Marais du Sud",
         "gameTag": "MM",
-        "en": "Southern Swamp"
+        "fileName": "MM Southern Swamp.png"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Route du Marais",
+        "nom": "Stand de Tir des Marais",
         "gameTag": "MM",
-        "en": "Road to Southern Swamp"
+        "fileName": "MM3D Swamp Shooting Gallery.png"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Stand de Tir du Marais",
+        "nom": "Office de tourisme des Marais",
         "gameTag": "MM",
-        "en": "Swamp Shooting Gallery"
+        "fileName": "MM Swamp Tourist Center.png"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Office de Tourisme",
+        "nom": "Boutique de potions des sorcières",
         "gameTag": "MM",
-        "en": "Tourist Information"
+        "fileName": "Magic Hags Potion Shop Interior Deserted.png"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Boutique de Potions",
-        "gameTag": "MM",
-        "en": "Magic Hags' Potion Shop"
-      },
-      {
-        "type": "zelda-wiki-api",
-        "nom": "Bois Mystères",
+        "nom": "Bois-Mystère",
         "gameTag": "MM",
         "en": "Woods of Mystery"
       },
@@ -8625,6 +8641,12 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
+        "nom": "Salle du trône Mojo",
+        "gameTag": "MM",
+        "en": "Royal Chamber"
+      },
+      {
+        "type": "zelda-wiki-api",
         "nom": "Sanctuaire Mojo",
         "gameTag": "MM",
         "en": "Deku Shrine"
@@ -8633,29 +8655,24 @@ window.QUIZ_DIAGNOSTIC = [
         "type": "zelda-wiki-api",
         "nom": "Maison des Skulltulas du Marais",
         "gameTag": "MM",
-        "en": "Swamp Spider House"
+        "fileName": "Swamp Spider House Central Room1.png"
       },
       {
         "type": "zelda-wiki-api",
         "nom": "Bois-Cascade",
         "gameTag": "MM",
-        "en": "Woodfall"
+        "fileName": "Bog of Woodfall2.png"
       },
       {
         "type": "zelda-wiki-api",
         "nom": "Temple de Bois-Cascade",
         "gameTag": "MM",
-        "en": "Woodfall Temple"
+        "en": "Woodfall Temple",
+        "fileName": "Woodfall_Temple_Room_Platform.png"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Route des Montagnes",
-        "gameTag": "MM",
-        "en": "Mountain Village"
-      },
-      {
-        "type": "zelda-wiki-api",
-        "nom": "Village de la Montagne",
+        "nom": "Village dans la Montagne",
         "gameTag": "MM",
         "en": "Mountain Village"
       },
@@ -8669,7 +8686,7 @@ window.QUIZ_DIAGNOSTIC = [
         "type": "zelda-wiki-api",
         "nom": "Village Goron",
         "gameTag": "MM",
-        "en": "Goron Village"
+        "fileName": "MM Goron Village.png"
       },
       {
         "type": "zelda-wiki-api",
@@ -8679,13 +8696,19 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Cimetière Goron",
+        "nom": "Boutique Goron",
+        "gameTag": "MM",
+        "en": "Goron Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Cimetière des Gorons",
         "gameTag": "MM",
         "en": "Goron Graveyard"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Piste Goron",
+        "nom": "Course des Gorons",
         "gameTag": "MM",
         "en": "Goron Racetrack"
       },
@@ -8693,35 +8716,42 @@ window.QUIZ_DIAGNOSTIC = [
         "type": "zelda-wiki-api",
         "nom": "Pic des Neiges",
         "gameTag": "MM",
-        "en": "Snowhead"
+        "fileName": "MM Snowhead.png"
       },
       {
         "type": "zelda-wiki-api",
         "nom": "Temple du Pic des Neiges",
         "gameTag": "MM",
-        "en": "Snowhead Temple"
+        "en": "Snowhead Temple",
+        "fileName": "MM Snowhead Temple Interior.png"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Grande Baie",
+        "nom": "Côte de la Grande Baie",
         "gameTag": "MM",
         "en": "Great Bay Coast"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Laboratoire Marin",
+        "nom": "Hutte du Pêcheur",
         "gameTag": "MM",
-        "en": "Marine Research Lab"
+        "en": "Fisherman's Hut"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Maison des Skulltulas de la Baie",
+        "nom": "Laboratoire de recherche océanique",
         "gameTag": "MM",
-        "en": "Oceanside Spider House"
+        "fileName": "MM Marine Research Lab Interior.jpg"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Rocher du Pinacle",
+        "nom": "Maison des Skulltulas de la Grande Baie",
+        "gameTag": "MM",
+        "fileName": "Oceanside Spider House Table with Stalchildren.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Puits de pierre",
         "gameTag": "MM",
         "en": "Pinnacle Rock"
       },
@@ -8739,13 +8769,43 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Hall Zora",
+        "nom": "Théâtre des Zoras",
         "gameTag": "MM",
         "en": "Zora Hall"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Cascade des Castors",
+        "nom": "Boutique Zora",
+        "gameTag": "MM",
+        "en": "Zora Shop"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Chambre de Japas",
+        "gameTag": "MM",
+        "en": "Japas's_Room"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Chambre d'Evan",
+        "gameTag": "MM",
+        "en": "Evan's_Room"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Chambre de Tijo et Mikau",
+        "gameTag": "MM",
+        "fileName": "MM Tijo and Mikau's Room.png"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Chambre de Lulu",
+        "gameTag": "MM",
+        "en": "Lulu's Room"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Rapides de la cascade",
         "gameTag": "MM",
         "en": "Waterfall Rapids"
       },
@@ -8757,9 +8817,15 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Canyon Ikana",
+        "nom": "Vallée d'Ikana",
         "gameTag": "MM",
-        "en": "Ikana Canyon"
+        "en": "Music Box House"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Hutte des fantômes",
+        "gameTag": "MM",
+        "en": "Spirit House"
       },
       {
         "type": "zelda-wiki-api",
@@ -8769,19 +8835,37 @@ window.QUIZ_DIAGNOSTIC = [
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Maison à Boîte à Musique",
+        "nom": "Source souterraine",
         "gameTag": "MM",
-        "en": "Music Box House"
+        "en": "Spring Water Cave"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Puits (Ikana)",
+        "nom": "Sous le cimetière",
+        "gameTag": "MM",
+        "en": "Beneath the Graveyard"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Sanctuaire secret",
+        "gameTag": "MM",
+        "en": "Secret Shrine"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Moulin à musique",
+        "gameTag": "MM",
+        "fileName": "Pemela2.jpg"
+      },
+      {
+        "type": "zelda-wiki-api",
+        "nom": "Au fond du puits",
         "gameTag": "MM",
         "en": "Beneath the Well"
       },
       {
         "type": "zelda-wiki-api",
-        "nom": "Ancien Château d'Ikana",
+        "nom": "Vestiges du Château d'Ikana",
         "gameTag": "MM",
         "en": "Ancient Castle of Ikana"
       },
@@ -8789,7 +8873,8 @@ window.QUIZ_DIAGNOSTIC = [
         "type": "zelda-wiki-api",
         "nom": "Repaire de Sakon",
         "gameTag": "MM",
-        "en": "Sakon's Hideout"
+        "fileName": "Repaire_de_Sakon_MM_(2).png",
+        "source": "fandom"
       },
       {
         "type": "zelda-wiki-api",
@@ -8801,19 +8886,8 @@ window.QUIZ_DIAGNOSTIC = [
         "type": "zelda-wiki-api",
         "nom": "Temple de la Forteresse de Pierre",
         "gameTag": "MM",
-        "en": "Stone Tower Temple"
-      },
-      {
-        "type": "zelda-wiki-api",
-        "nom": "Fontaine de la Grande Fée",
-        "gameTag": "MM",
-        "en": "Great Fairy Fountain"
-      },
-      {
-        "type": "zelda-wiki-api",
-        "nom": "La Lune",
-        "gameTag": "MM",
-        "en": "The Moon"
+        "en": "Stone Tower Temple",
+        "fileName": "MM Stone Tower Temple Entrance.png"
       }
     ],
     "type": "zelda-wiki-api"
@@ -9023,6 +9097,7 @@ window.QUIZ_DIAGNOSTIC = [
       {
         "type": "zelda-wiki-api",
         "nom": "Temple de l'Ombre",
+        "en": "Shadow Temple",
         "fileName": "Temple_de_l'Ombre_Intérieur_OOT.jpg",
         "source": "fandom"
       },

@@ -15,6 +15,7 @@
         { href: "testLieuZelda.html", label: "Lieux Zelda" },
         { href: "testmario.html", label: "Persos Mario" },
         { href: "testsimpson.html", label: "Persos Simpson" },
+        { href: "test_logos_ligue_1_ligue_2.html", label: "Clubs Ligue 1 & Ligue 2"}
         // Ajoute tes autres pages de test ici :
         // { href: "test-ghost-trick.html", label: "Galerie Ghost Trick" },
       ],

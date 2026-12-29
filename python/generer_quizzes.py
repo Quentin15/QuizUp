@@ -165,6 +165,9 @@ def extract_quiz_info(clean_source: str, slug: str, rel_path: str) -> dict:
     if re.search(r"\bmoreTime\s*:\s*true\b", quiz_block):
         info["moreTime"] = True
 
+    if re.search(r"""(?:["']blur["']|\bblur\b)\s*:\s*true\b""", quiz_block):
+        info["blur"] = True
+
     return info
 
 

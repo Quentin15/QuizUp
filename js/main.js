@@ -14,8 +14,8 @@ const soundWrong   = createAudio('sounds/wrong.opus', 0.15);
 const soundShows   = createAudio('sounds/questionShows.opus', 0.3);
 
 /**
- * Démarre le quiz dans le conteneur donné.
- * @param {HTMLElement} container - Élément HTML où afficher le quiz.
+- Démarre le quiz dans le conteneur donné.
+- @param {HTMLElement} container - Élément HTML où afficher le quiz.
  */
 function startQuiz(container) {
   console.log(`[Quiz: ${QuizApp.quizId}] ${window.quizQuestions.length} questions`, window.quizQuestions);
@@ -47,7 +47,15 @@ function startQuiz(container) {
   }
 
   /**
-   * Affiche la question courante et gère toute la logique d'affichage/réponse.
+   * Révèle l'image floutée (si le quiz utilise blur: true).
+   */
+  function revealImage() {
+    const img = container.querySelector('.quiz-image-large, .quiz-image');
+    if (img) img.classList.add('revealed');
+  }
+
+  /**
+- Affiche la question courante et gère toute la logique d'affichage/réponse.
    */
   function renderQuestion() {
     if (finished) return;
@@ -115,7 +123,7 @@ function startQuiz(container) {
     const duration = timeLimit * 1000;
 
     /**
-     * Affiche les boutons de réponse et gère les clics.
+- Affiche les boutons de réponse et gère les clics.
      */
     function showAnswers() {
       const answersGrid =
@@ -194,14 +202,15 @@ function startQuiz(container) {
     document.addEventListener('visibilitychange', onVisibility);
 
     /**
-     * Gère la bonne réponse.
-     * @param {HTMLElement} btn - Le bouton cliqué.
+- Gère la bonne réponse.
+- @param {HTMLElement} btn - Le bouton cliqué.
      */
     function handleCorrectAnswer(btn) {
       document.removeEventListener('visibilitychange', onVisibility);
       soundCorrect.currentTime = 0;
       soundCorrect.play().catch(() => {});
       btn.classList.add('correct');
+      revealImage();
       score++;
       container.querySelector('.quiz-score').textContent = `Score : ${score} / ${window.quizQuestions.length}`;
 
@@ -216,7 +225,7 @@ function startQuiz(container) {
     }
 
     /**
-     * Gère la mauvaise réponse ou le temps écoulé.
+- Gère la mauvaise réponse ou le temps écoulé.
      */
     function handleWrongAnswer() {
       if (timerFinished) return;
@@ -237,6 +246,7 @@ function startQuiz(container) {
 
       setTimeout(() => {
         answersGrid.querySelectorAll('button')[q.correct].classList.add('correct');
+        revealImage();
       }, 1500);
 
       setTimeout(() => {
@@ -245,7 +255,7 @@ function startQuiz(container) {
     }
 
     /**
-     * Gère la disponibilité du média (image ou audio).
+- Gère la disponibilité du média (image ou audio).
      */
     function onMediaReady() {
       setTimeout(showAnswers, (quiz.moreTime ? 2000 : 1200));
@@ -269,8 +279,8 @@ function startQuiz(container) {
   }
 
   /**
-   * Affiche le résultat du quiz.
-   * @param {boolean} allCorrect - Vrai si toutes les réponses sont correctes.
+- Affiche le résultat du quiz.
+- @param {boolean} allCorrect - Vrai si toutes les réponses sont correctes.
    */
   function showQuizResult(allCorrect) {
     container.innerHTML = `
@@ -289,17 +299,19 @@ function startQuiz(container) {
   }
 
   /**
-   * Génère le HTML pour l'image, l'audio ou la partition de la question.
-   * @param {Object} q - Question courante.
-   * @returns {string} - HTML du média.
+- Génère le HTML pour l'image, l'audio ou la partition de la question.
+- @param {Object} q - Question courante.
+- @returns {string} - HTML du média.
    */
   function getMediaHtml(q) {
     const quiz = QuizApp.quiz;
+    const blurClass = quiz.blur ? ' quiz-logo-blur' : '';
+
     if (quiz.layout === "gd-img" && q.image) {
       return `
         <div class="quiz-media-row">
           <div class="quiz-image-col">
-            <img src="${q.image}" class="quiz-image-large" alt="Image de la question">
+            <img src="${q.image}" class="quiz-image-large${blurClass}" alt="Image de la question">
           </div>
           <div class="quiz-answers-col">
             <div id="answers-grid"></div>
@@ -310,7 +322,7 @@ function startQuiz(container) {
     if (q.partition) {
       return `<div class="quiz-partition"></div>`;
     } else if (q.image) {
-      return `<img src="${q.image}" class="quiz-image" alt="Image de la question">`;
+      return `<img src="${q.image}" class="quiz-image${blurClass}" alt="Image de la question">`;
     } else if (q.music) {
       const url = q.music.url || q.music;
       return `
@@ -324,8 +336,8 @@ function startQuiz(container) {
   }
 
   /**
-   * Joue un segment audio pour la question si besoin.
-   * @param {Object} q - Question courante.
+- Joue un segment audio pour la question si besoin.
+- @param {Object} q - Question courante.
    */
   function playAudioSegment(q) {
     const audio = document.getElementById('quiz-audio');
@@ -358,9 +370,9 @@ function startQuiz(container) {
   }
 
   /**
-   * Met à jour l'affichage du timer circulaire.
-   * @param {number} progress - Progrès entre 1 et 0.
-   * @param {number} secondsLeft - Secondes restantes.
+- Met à jour l'affichage du timer circulaire.
+- @param {number} progress - Progrès entre 1 et 0.
+- @param {number} secondsLeft - Secondes restantes.
    */
   const TIMER_RADIUS = 30;
   const TIMER_CIRCUMFERENCE = 2 * Math.PI * TIMER_RADIUS;
@@ -376,8 +388,8 @@ function startQuiz(container) {
   }
 
   /**
-   * Affiche le timer SVG.
-   * @param {number} seconds - Durée en secondes.
+- Affiche le timer SVG.
+- @param {number} seconds - Durée en secondes.
    */
   function renderTimer(seconds) {
     const center = 40;

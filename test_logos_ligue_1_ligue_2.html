@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test des 36 logos – Ligue 1 & Ligue 2</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="images/quizup.webp">
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    /* Styles des logos selon le mode actif */
+    .logo-img {
+      transition: filter 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+      will-change: filter, transform;
+    }
+
+    /* Mode Flouté (blur 8px) */
+    .mode-blur-8 .club-card:not(.revealed) .logo-img {
+      filter: blur(8px);
+    }
+
+    /* Mode Flouté léger (blur 5px) */
+    .mode-blur-5 .club-card:not(.revealed) .logo-img {
+      filter: blur(5px);
+    }
+
+    /* Mode Silhouette (brightness 0) */
+    .mode-silhouette .club-card:not(.revealed) .logo-img {
+      filter: brightness(0) invert(0.85);
+    }
+
+    /* Mode Zoom (scale 2.2) */
+    .mode-zoom .club-card:not(.revealed) .logo-img {
+      transform: scale(2.2);
+    }
+
+    /* État actif des boutons de filtre */
+    .filter-btn.active {
+      background-color: #3b82f6;
+      color: #ffffff;
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <!-- Navigation -->
+  <script src="js/nav.js"></script>
+  <!-- Conteneur principal -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- En-tête -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-800">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          Test des logos – Ligue 1 & Ligue 2
+        </h1>
+        <p class="mt-1 text-sm text-slate-400">
+          Clique sur un filtre pour tester le masquage, puis clique sur une carte pour révéler ou masquer un logo individuellement.
+        </p>
+      </div>
+      <!-- Compteur total -->
+      <div class="inline-flex items-center gap-2 self-start md:self-auto bg-slate-900 border border-slate-800 px-4 py-2 rounded-xl">
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+        <span id="club-count" class="text-sm font-semibold text-slate-200">36 clubs</span>
+      </div>
+    </header>
+
+    <!-- Barre de filtres CSS -->
+    <section class="py-6 flex flex-wrap items-center gap-2.5" aria-label="Filtres de prévisualisation">
+      <button type="button" data-mode="mode-normal" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800 transition cursor-pointer">
+        Normal
+      </button>
+      <button type="button" data-mode="mode-blur-8" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800 transition cursor-pointer">
+        Flouté (blur 8px)
+      </button>
+      <button type="button" data-mode="mode-blur-5" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800 transition cursor-pointer">
+        Flouté léger (blur 5px)
+      </button>
+      <button type="button" data-mode="mode-silhouette" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800 transition cursor-pointer">
+        Silhouette (brightness 0)
+      </button>
+      <button type="button" data-mode="mode-zoom" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800 transition cursor-pointer">
+        Zoom (scale 2.2)
+      </button>
+
+      <!-- Bouton pour réinitialiser les révélations individuelles -->
+      <button type="button" id="reset-revealed" class="ml-auto px-4 py-2 rounded-xl text-sm font-medium bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-600 transition cursor-pointer">
+        Tout remasquer
+      </button>
+    </section>
+
+    <!-- Grille des logos -->
+    <main id="clubs-grid" class="mode-normal grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"></main>
+  </div>
+
+  <script>
+    // Liste exacte des 36 clubs (ESPN CDN)
+    const CLUBS = [
+      { nom: "AJ Auxerre", id: 172 },
+      { nom: "AS Monaco", id: 174 },
+      { nom: "Angers", id: 7868 },
+      { nom: "Brest", id: 6997 },
+      { nom: "Le Havre AC", id: 3236 },
+      { nom: "Le Mans", id: 2697 },
+      { nom: "Lens", id: 175 },
+      { nom: "Lille", id: 166 },
+      { nom: "Lorient", id: 273 },
+      { nom: "Lyon", id: 167 },
+      { nom: "Marseille", id: 176 },
+      { nom: "Nice", id: 2502 },
+      { nom: "Paris FC", id: 6851 },
+      { nom: "Paris Saint-Germain", id: 160 },
+      { nom: "Stade Rennais", id: 169 },
+      { nom: "Strasbourg", id: 180 },
+      { nom: "Toulouse", id: 179 },
+      { nom: "Troyes", id: 170 },
+      { nom: "AS Nancy Lorraine", id: 3267 },
+      { nom: "Annecy", id: 18066 },
+      { nom: "Boulogne", id: 7869 },
+      { nom: "Clermont Foot", id: 3171 },
+      { nom: "Dijon FCO", id: 3170 },
+      { nom: "Dunkerque", id: 7732 },
+      { nom: "Grenoble", id: 6994 },
+      { nom: "Guingamp", id: 171 },
+      { nom: "Metz", id: 177 },
+      { nom: "Montpellier", id: 274 },
+      { nom: "Nantes", id: 165 },
+      { nom: "Pau", id: 10678 },
+      { nom: "Red Star FC 93", id: 11884 },
+      { nom: "Rodez Aveyron", id: 7719 },
+      { nom: "Saint-Étienne", id: 178 },
+      { nom: "Sochaux", id: 272 },
+      { nom: "Stade Laval", id: 3266 },
+      { nom: "Stade de Reims", id: 3243 }
+    ];
+
+    const gridEl = document.getElementById("clubs-grid");
+    const countEl = document.getElementById("club-count");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const resetBtn = document.getElementById("reset-revealed");
+
+    // Mise à jour du compteur total
+    countEl.textContent = `${CLUBS.length} clubs`;
+
+    // Génération des cartes
+    CLUBS.forEach((club) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className =
+        "club-card group flex flex-col items-center justify-between bg-slate-900/90 border border-slate-800 rounded-2xl p-4 hover:border-slate-600 hover:bg-slate-800/80 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/60";
+      card.setAttribute("aria-label", `Révéler ou masquer ${club.nom}`);
+
+      const imgWrap = document.createElement("div");
+      imgWrap.className =
+        "w-full aspect-square flex items-center justify-center overflow-hidden rounded-xl bg-slate-950/60 p-3";
+
+      const img = document.createElement("img");
+      img.src = `https://a.espncdn.com/i/teamlogos/soccer/500/${club.id}.png`;
+      img.alt = club.nom;
+      img.loading = "lazy";
+      img.className = "logo-img max-w-full max-h-full object-contain select-none";
+      img.onerror = () => {
+        img.src = `https://placehold.co/200x200/1e293b/94a3b8?text=${encodeURIComponent(club.nom)}`;
+      };
+
+      const label = document.createElement("span");
+      label.className =
+        "mt-3 text-xs sm:text-sm font-medium text-slate-200 text-center leading-snug";
+      label.textContent = club.nom;
+
+      imgWrap.appendChild(img);
+      card.appendChild(imgWrap);
+      card.appendChild(label);
+
+      // Clic individuel pour révéler/masquer le logo
+      card.addEventListener("click", () => {
+        card.classList.toggle("revealed");
+      });
+
+      gridEl.appendChild(card);
+    });
+
+    // Gestion des boutons de filtre
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.mode;
+        gridEl.classList.remove(
+          "mode-normal",
+          "mode-blur-8",
+          "mode-blur-5",
+          "mode-silhouette",
+          "mode-zoom"
+        );
+        gridEl.classList.add(mode);
+
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // Tout remasquer (retire la classe .revealed sur toutes les cartes)
+    resetBtn.addEventListener("click", () => {
+      document.querySelectorAll(".club-card.revealed").forEach((card) => {
+        card.classList.remove("revealed");
+      });
+    });
+  </script>
+</body>
+</html>
